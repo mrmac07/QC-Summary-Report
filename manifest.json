@@ -1,0 +1,24 @@
+{
+  "name": "QC Summary Report",
+  "short_name": "QC Report",
+  "description": "Mobile-first QC Daily Summary Report (OPRP & CCP Verification) & Outlook EML Generator",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#065f46",
+  "theme_color": "#059669",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
