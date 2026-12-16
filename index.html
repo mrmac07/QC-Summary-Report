@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0d4a45">
+<meta name="theme-color" content="#0f5132">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QC Summary Report">
@@ -11,92 +11,518 @@
 <link rel="manifest" href="./manifest.json">
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
-<link rel="stylesheet" href="./styles.css">
+<style>
+  /* ================= 6 CURATED DESIGNER THEMES ================= */
+  :root, [data-theme="emerald"] {
+    --primary: #0f766e; --primary-dark: #115e59; --primary-light: #e6f4f1; --primary-glow: rgba(15,118,110,0.16);
+    --header-bg: linear-gradient(135deg, #0d4a45 0%, #0f766e 100%);
+    --bg: #f4f7f6; --card: #ffffff; --surface: #f8faf9; --text: #111827; --muted: #64748b;
+    --border: #e2e8e6; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+    --radius: 14px; --shadow: 0 2px 10px rgba(15,23,42,0.05);
+  }
+  [data-theme="ocean"] {
+    --primary: #0369a1; --primary-dark: #075985; --primary-light: #e6f2fa; --primary-glow: rgba(3,105,161,0.16);
+    --header-bg: linear-gradient(135deg, #0f2942 0%, #0369a1 100%);
+    --bg: #f3f6f9; --card: #ffffff; --surface: #f8fafc; --text: #0f172a; --muted: #64748b;
+    --border: #dde6ee; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+  }
+  [data-theme="indigo"] {
+    --primary: #4338ca; --primary-dark: #3730a3; --primary-light: #ecebfe; --primary-glow: rgba(67,56,202,0.16);
+    --header-bg: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
+    --bg: #f5f5fa; --card: #ffffff; --surface: #f9f9fd; --text: #111827; --muted: #64748b;
+    --border: #e2e3f0; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+  }
+  [data-theme="stone"] {
+    --primary: #b45309; --primary-dark: #92400e; --primary-light: #fef3e2; --primary-glow: rgba(180,83,9,0.16);
+    --header-bg: linear-gradient(135deg, #451a03 0%, #92400e 100%);
+    --bg: #f7f5f2; --card: #ffffff; --surface: #fbfaf8; --text: #1c1917; --muted: #78716c;
+    --border: #e7e2da; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+  }
+  [data-theme="graphite"] {
+    --primary: #334155; --primary-dark: #1e293b; --primary-light: #edf1f5; --primary-glow: rgba(51,65,85,0.16);
+    --header-bg: linear-gradient(135deg, #111827 0%, #334155 100%);
+    --bg: #f4f5f7; --card: #ffffff; --surface: #f9fafb; --text: #111827; --muted: #6b7280;
+    --border: #e5e7eb; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+  }
+  [data-theme="obsidian"] {
+    --primary: #10b981; --primary-dark: #059669; --primary-light: rgba(16,185,129,0.14); --primary-glow: rgba(16,185,129,0.22);
+    --header-bg: linear-gradient(135deg, #0b111e 0%, #162033 100%);
+    --bg: #0c111b; --card: #141b29; --surface: #1b2436; --text: #f1f5f9; --muted: #94a3b8;
+    --border: #25324a; --input-bg: #0f1623; --danger: #f87171; --danger-bg: rgba(239,68,68,0.14);
+    --shadow: 0 4px 16px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); padding-bottom: 92px; transition: background 0.2s, color 0.2s;
+  }
+
+  /* Compact Fixed Top Header */
+  .topbar {
+    position: sticky; top: 0; z-index: 60; background: var(--header-bg); color: #fff;
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+  }
+  .topbar-left { display: flex; align-items: center; gap: 8px; }
+  .topbar-logo { width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
+  .topbar-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+  .size-pill {
+    font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.18); backdrop-filter: blur(4px);
+    color: #fff; padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+  }
+  .topbar-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24); color: #fff;
+    border-radius: 9px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px;
+  }
+  .icon-btn:active { transform: scale(0.96); }
+
+  /* Scrollable Date & Shift Bar */
+  .shift-bar {
+    background: var(--card); border-bottom: 1px solid var(--border);
+    padding: 10px 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+  }
+  .shift-bar input[type="date"] {
+    flex: 1; min-width: 135px; padding: 8px 10px; border: 1.5px solid var(--border);
+    border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--input-bg); color: var(--text);
+  }
+  .seg-shift {
+    display: flex; background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 10px; padding: 2px; gap: 2px;
+  }
+  .seg-shift button {
+    border: none; background: transparent; padding: 7px 12px; border-radius: 8px;
+    font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.15s;
+  }
+  .seg-shift button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px var(--primary-glow); }
+
+  /* Sticky Tabs Bar */
+  .tabs-sticky {
+    position: sticky; top: 48px; z-index: 50; background: var(--card);
+    border-bottom: 1.5px solid var(--border); padding: 8px 10px;
+    display: grid; grid-template-columns: 0.85fr 1.08fr 1.08fr; gap: 7px;
+    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
+  }
+  .tab-pill {
+    display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 8px 9px; border-radius: 11px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700;
+    cursor: pointer; transition: all 0.15s; user-select: none;
+  }
+  .tab-pill.center { justify-content: center; }
+  .tab-pill.active {
+    background: var(--primary-light); border-color: var(--primary); color: var(--primary);
+    box-shadow: 0 2px 8px var(--primary-glow);
+  }
+  .tab-pill.disabled-tab { opacity: 0.48; cursor: not-allowed; }
+  .tab-label { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+  .dot-active { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+  .dot-active.on { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.22); }
+
+  /* Mini Toggle Switch */
+  .mini-switch {
+    position: relative; width: 34px; height: 20px; border-radius: 99px;
+    background: #cbd5e1; transition: 0.2s; flex-shrink: 0; cursor: pointer;
+  }
+  [data-theme="obsidian"] .mini-switch { background: #334155; }
+  .mini-switch.on { background: #10b981; }
+  .mini-switch::after {
+    content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
+    border-radius: 50%; background: #fff; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  }
+  .mini-switch.on::after { transform: translateX(14px); }
+
+  /* Main Container & Cards */
+  .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+  .tab-pane { display: none; }
+  .tab-pane.active { display: block; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+  }
+  .card-title {
+    font-size: 13px; font-weight: 800; color: var(--primary); text-transform: uppercase;
+    letter-spacing: 0.5px; margin: 0 0 12px 0; display: flex; align-items: center;
+    justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+  }
+  .collapsible-head {
+    cursor: pointer; user-select: none; margin-bottom: 0; padding-bottom: 0; border-bottom: none;
+  }
+  .collapsible-head.open { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+
+  /* Inputs & Labels */
+  label.lbl {
+    display: block; font-size: 12px; font-weight: 700; color: var(--muted);
+    margin: 10px 0 5px 0;
+  }
+  input[type="text"], input[type="number"], textarea, select {
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+    font-size: 14px; font-weight: 500; background: var(--input-bg); color: var(--text);
+    outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  input:focus, textarea:focus, select:focus {
+    border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow);
+  }
+  textarea { resize: vertical; min-height: 58px; font-family: inherit; }
+
+  .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+
+  /* Quick Chips */
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
+  .chip {
+    padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
+    cursor: pointer; transition: 0.15s;
+  }
+  .chip.active, .chip:active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+  }
+
+  /* Dynamic Box Lists */
+  .dyn-row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
+  .dyn-row input { flex: 1; }
+  .btn-x {
+    width: 34px; height: 38px; border-radius: 9px; border: 1.5px solid var(--border);
+    background: var(--danger-bg); color: var(--danger); font-weight: 800; font-size: 16px;
+    cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
+  }
+  .btn-add-sm {
+    display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px;
+    border-radius: 9px; border: 1.5px dashed var(--primary); background: var(--primary-light);
+    color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 2px;
+  }
+
+  /* Batch Range Row */
+  .batch-row {
+    display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 6px; align-items: center; margin-bottom: 7px;
+  }
+  .batch-preview {
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-light);
+    padding: 7px 10px; border-radius: 8px; margin-top: 6px; word-break: break-word;
+  }
+
+  /* Work Order Card */
+  .wo-card {
+    background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
+    padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); position: relative;
+  }
+  .wo-head {
+    display: flex; align-items: center; justify-content: space-between;
+    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border);
+  }
+  .wo-badge {
+    background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
+  }
+
+  /* One-Shot Photo Upload & Drag-and-Drop Tray (Option B) */
+  .oneshot-box {
+    margin-top: 14px; padding: 12px; border-radius: 12px;
+    background: var(--surface); border: 1.5px solid var(--border);
+  }
+  .btn-oneshot {
+    width: 100%; padding: 11px; border-radius: 10px; border: none;
+    background: var(--primary); color: #fff; font-size: 13px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+    box-shadow: 0 3px 8px var(--primary-glow);
+  }
+  .tray-wrap { margin-top: 10px; }
+  .tray-head {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 7px;
+  }
+  .tray-strip {
+    display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px 2px;
+    -webkit-overflow-scrolling: touch;
+  }
+  .tray-thumb {
+    position: relative; width: 78px; height: 78px; flex-shrink: 0; border-radius: 10px;
+    overflow: hidden; border: 2.5px solid var(--border); background: #000;
+    touch-action: none; cursor: grab; user-select: none; transition: border-color 0.15s, transform 0.15s;
+  }
+  .tray-thumb.selected { border-color: var(--primary); transform: scale(1.04); box-shadow: 0 0 0 3px var(--primary-glow); }
+  .tray-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+  .tray-thumb .drag-tag {
+    position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.62);
+    color: #fff; font-size: 9px; font-weight: 700; text-align: center; padding: 2px 0; pointer-events: none;
+  }
+  .tray-thumb .tray-del {
+    position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%;
+    border: none; background: rgba(220,38,38,0.9); color: #fff; font-size: 12px; font-weight: 800;
+    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .drop-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
+  }
+  .drop-zone {
+    border: 2px dashed var(--primary); border-radius: 11px; padding: 10px 8px;
+    background: var(--card); text-align: center; cursor: pointer; transition: 0.15s;
+    user-select: none;
+  }
+  .drop-zone.drag-over {
+    background: var(--primary-light); transform: scale(1.02); box-shadow: 0 0 0 3px var(--primary-glow);
+  }
+  .drop-zone-title { font-size: 13px; font-weight: 800; color: var(--text); }
+  .drop-zone-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .drag-ghost {
+    position: fixed; z-index: 300; width: 74px; height: 74px; border-radius: 10px;
+    overflow: hidden; border: 3px solid var(--primary); pointer-events: none;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.4); opacity: 0.92; transform: translate(-50%, -50%) scale(1.08);
+  }
+  .drag-ghost img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* Assigned Photo Sections with Up/Down Reorder */
+  .photo-sec {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    padding: 10px; margin-top: 10px;
+  }
+  .photo-sec-head {
+    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
+  }
+  .photo-sec-title { font-size: 12px; font-weight: 800; color: var(--text); }
+  .btn-upload-sm {
+    background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary);
+    border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+  }
+  .photo-stack { display: flex; flex-direction: column; gap: 8px; }
+  .photo-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
+    overflow: hidden;
+  }
+  .photo-card-top {
+    display: flex; align-items: center; gap: 10px; padding: 8px;
+  }
+  .photo-card-top img {
+    width: 76px; height: 64px; object-fit: cover; border-radius: 7px; background: #000; flex-shrink: 0;
+  }
+  .photo-card-info { flex: 1; min-width: 0; }
+  .photo-num-badge {
+    display: inline-block; background: var(--primary-light); color: var(--primary);
+    font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px;
+  }
+  .photo-card-btns {
+    display: flex; flex-wrap: wrap; gap: 5px;
+  }
+  .pbtn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .pbtn:disabled { opacity: 0.35; cursor: not-allowed; }
+  .pbtn.del { color: var(--danger); background: var(--danger-bg); border-color: transparent; }
+
+  .btn-add-wo {
+    width: 100%; padding: 13px; border-radius: 12px; border: 2px dashed var(--primary);
+    background: var(--primary-light); color: var(--primary); font-size: 14px; font-weight: 800;
+    cursor: pointer; margin-bottom: 14px;
+  }
+
+  /* Clean 2-Button Bottom Action Bar */
+  .bottom-bar {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
+    background: var(--card); border-top: 1.5px solid var(--border);
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px;
+    box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+  }
+  .btn-act {
+    border: none; border-radius: 11px; padding: 12px 10px; font-size: 14px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .btn-preview { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
+  .btn-dl { background: var(--primary); color: #fff; box-shadow: 0 3px 10px var(--primary-glow); }
+
+  /* Modals */
+  .modal-bg {
+    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.65);
+    display: none; flex-direction: column; backdrop-filter: blur(3px);
+  }
+  .modal-bg.open { display: flex; }
+  .modal-sheet {
+    background: var(--card); color: var(--text); width: 100%; max-width: 560px;
+    margin: auto; border-radius: 18px; max-height: 90vh; display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+  }
+  .modal-head {
+    padding: 14px 16px; background: var(--header-bg); color: #fff;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
+  .modal-body { padding: 16px; overflow-y: auto; flex: 1; }
+  .modal-foot {
+    padding: 12px 16px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end;
+  }
+
+  /* Theme Swatches */
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  .theme-btn {
+    padding: 10px 6px; border-radius: 10px; border: 2px solid var(--border);
+    background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
+  }
+  .theme-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
+  .swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+
+  /* Fit-Width + Pinch-Zoom Preview Modal */
+  .preview-modal {
+    position: fixed; inset: 0; z-index: 120; background: #1e293b;
+    display: none; flex-direction: column;
+  }
+  .preview-modal.open { display: flex; }
+  .preview-head {
+    background: var(--header-bg); color: #fff; padding: 9px 12px;
+    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+  }
+  .preview-zoom-bar {
+    background: #0f172a; color: #e2e8f0; padding: 6px 12px;
+    display: flex; align-items: center; justify-content: space-between; font-size: 12px;
+    border-bottom: 1px solid #334155;
+  }
+  .zoom-btns { display: flex; align-items: center; gap: 6px; }
+  .zoom-btns button {
+    background: #334155; color: #fff; border: none; border-radius: 7px;
+    padding: 4px 10px; font-size: 12px; font-weight: 700; cursor: pointer;
+  }
+  .preview-scroll {
+    flex: 1; overflow: auto; -webkit-overflow-scrolling: touch; padding: 10px;
+    background: #cbd5e1; touch-action: pan-x pan-y;
+  }
+  .preview-sizer { position: relative; margin: 0 auto; }
+  .preview-scale-wrap {
+    width: 980px; transform-origin: 0 0; position: absolute; top: 0; left: 0;
+  }
+  .preview-subj {
+    width: 980px; margin: 0 0 10px 0; background: #f8fafc; color: #0f172a;
+    padding: 10px 16px; border-radius: 6px; font-size: 13px; border: 1px solid #94a3b8;
+    line-height: 1.5;
+  }
+  .preview-paper {
+    width: 980px; background: #ffffff; color: #000000;
+    padding: 26px 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); border-radius: 4px;
+  }
+
+  /* Fixed HD Crop & Straighten Modal (Cancel & Apply at bottom) */
+  .crop-modal {
+    position: fixed; inset: 0; z-index: 150; background: #090d16; color: #fff;
+    display: none; flex-direction: column;
+  }
+  .crop-modal.open { display: flex; }
+  .crop-head {
+    padding: 12px 14px; background: #111827; border-bottom: 1px solid #1f2937;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .crop-stage {
+    flex: 1; position: relative; overflow: hidden; display: flex;
+    align-items: center; justify-content: center; padding: 24px 28px; touch-action: none;
+  }
+  .crop-wrap { position: relative; display: inline-block; line-height: 0; }
+  #cropCanvas { display: block; border-radius: 3px; }
+  .crop-box {
+    position: absolute; border: 2px solid #10b981;
+    box-shadow: 0 0 0 9999px rgba(0,0,0,0.58); touch-action: none;
+  }
+  .crop-grid-h1, .crop-grid-h2, .crop-grid-v1, .crop-grid-v2 {
+    position: absolute; background: rgba(255,255,255,0.35); pointer-events: none;
+  }
+  .crop-grid-h1 { left:0; right:0; top:33.33%; height:1px; }
+  .crop-grid-h2 { left:0; right:0; top:66.66%; height:1px; }
+  .crop-grid-v1 { top:0; bottom:0; left:33.33%; width:1px; }
+  .crop-grid-v2 { top:0; bottom:0; left:66.66%; width:1px; }
+  .ch {
+    position: absolute; width: 26px; height: 26px; border-radius: 50%;
+    background: #fff; border: 3px solid #10b981; transform: translate(-50%, -50%);
+    touch-action: none; box-shadow: 0 2px 6px rgba(0,0,0,0.5);
+  }
+  .ch.nw { top:0; left:0; } .ch.n { top:0; left:50%; } .ch.ne { top:0; left:100%; }
+  .ch.w { top:50%; left:0; } .ch.e { top:50%; left:100%; }
+  .ch.sw { top:100%; left:0; } .ch.s { top:100%; left:50%; } .ch.se { top:100%; left:100%; }
+
+  .crop-controls {
+    background: #111827; border-top: 1px solid #1f2937;
+    padding: 12px 16px calc(26px + env(safe-area-inset-bottom));
+  }
+  .crop-slider-row { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+  .crop-slider-row input[type="range"] { flex: 1; accent-color: #10b981; }
+  .crop-btns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+  .crop-btns button {
+    padding: 10px; border-radius: 10px; border: 1px solid #374151;
+    background: #1f2937; color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .crop-action-row { display: grid; grid-template-columns: 1fr 1.3fr; gap: 10px; }
+  .crop-btn-cancel {
+    padding: 12px; border-radius: 11px; border: 1px solid #4b5563;
+    background: #1f2937; color: #f3f4f6; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+  .crop-btn-apply {
+    padding: 12px; border-radius: 11px; border: none;
+    background: #10b981; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
+  }
+
+  .toast {
+    position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
+    background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
+    font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+  }
+  .toast.show { opacity: 1; }
+</style>
 </head>
 <body>
 
-<!-- PWA Update Banner -->
-<div class="update-banner" id="updateBanner" role="status" aria-live="polite">
-  <span>A new version of QC Summary Report is ready.</span>
-  <button type="button" data-action="reload-sw">Refresh</button>
-</div>
-
 <!-- Compact Top Bar -->
-<header class="topbar" id="topbar">
+<div class="topbar">
   <div class="topbar-left">
     <img src="./icon-192.png" alt="QC" class="topbar-logo" onerror="this.style.display='none'">
     <span class="topbar-title">QC Summary Report</span>
-    <span class="size-pill" id="emlSizeBadge" aria-live="polite">EML: 10 KB</span>
+    <span class="size-pill" id="emlSizeBadge">EML: 0 KB</span>
   </div>
   <div class="topbar-actions">
-    <button type="button" class="icon-btn" data-action="open-history" title="Shift History & Carry Over" aria-label="Shift History">🕒 <span class="btn-lbl">History</span></button>
-    <button type="button" class="icon-btn" data-action="open-settings" title="Permanent Settings" aria-label="Settings">⚙️</button>
-    <button type="button" class="icon-btn" data-action="reset-report" title="Reset Report" aria-label="Reset Report">↺ <span class="btn-lbl">Reset</span></button>
+    <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
+    <button class="icon-btn" onclick="confirmReset()" title="Reset Report">↺ Reset</button>
   </div>
-</header>
+</div>
 
 <!-- Scrollable Date & Shift Bar -->
-<section class="shift-bar" aria-label="Report date and shift">
-  <label for="reportDate" class="sr-only">Report Date</label>
-  <input type="date" id="reportDate">
-  <div class="seg-shift" role="group" aria-label="Shift">
-    <button type="button" id="btnDay" class="active" aria-pressed="true" data-action="set-shift" data-shift="DAY">☀️ Day</button>
-    <button type="button" id="btnNight" aria-pressed="false" data-action="set-shift" data-shift="NIGHT">🌙 Night</button>
+<div class="shift-bar">
+  <input type="date" id="reportDate" onchange="state.date=this.value; saveState();">
+  <div class="seg-shift">
+    <button id="btnDay" class="active" onclick="setShift('DAY')">☀️ Day</button>
+    <button id="btnNight" onclick="setShift('NIGHT')">🌙 Night</button>
   </div>
-</section>
+</div>
 
 <!-- Sticky Navigation Tabs with Inline Line Toggles -->
-<nav class="tabs-sticky" role="tablist" aria-label="Report sections">
-  <div class="tab-group active" id="tabGrp-general">
-    <button type="button" class="tab-pill-btn" role="tab" id="tabBtn-general" aria-selected="true" aria-controls="pane-general"
-      data-action="switch-tab" data-tab="general">
-      📋 General
-    </button>
+<div class="tabs-sticky">
+  <div class="tab-pill center active" id="tabBtn-general" onclick="switchTab('general')">
+    <span>📋 General</span>
   </div>
-  <div class="tab-group" id="tabGrp-line1">
-    <button type="button" class="tab-pill-btn" role="tab" id="tabBtn-line1" aria-selected="false" aria-controls="pane-line1"
-      data-action="switch-tab" data-tab="line1">
-      <span class="dot-active on" id="dot-line1" aria-hidden="true"></span>
-      <span>Line 1</span>
-      <span class="tab-warn-dot" id="warn-line1" style="display:none;">0</span>
-    </button>
-    <div class="tab-switch-wrap">
-      <button type="button" class="mini-switch" role="switch" id="sw-line1" aria-checked="true" aria-label="Toggle Line 1 active"
-        data-action="toggle-line" data-line="1"></button>
-    </div>
+  <div class="tab-pill" id="tabBtn-line1" onclick="switchTab('line1')">
+    <span class="tab-label"><span class="dot-active on" id="dot-line1"></span>Line 1</span>
+    <div class="mini-switch on" id="sw-line1" onclick="toggleLine(event, 1)"></div>
   </div>
-  <div class="tab-group" id="tabGrp-line2">
-    <button type="button" class="tab-pill-btn" role="tab" id="tabBtn-line2" aria-selected="false" aria-controls="pane-line2"
-      data-action="switch-tab" data-tab="line2">
-      <span class="dot-active on" id="dot-line2" aria-hidden="true"></span>
-      <span>Line 2</span>
-      <span class="tab-warn-dot" id="warn-line2" style="display:none;">0</span>
-    </button>
-    <div class="tab-switch-wrap">
-      <button type="button" class="mini-switch" role="switch" id="sw-line2" aria-checked="true" aria-label="Toggle Line 2 active"
-        data-action="toggle-line" data-line="2"></button>
-    </div>
+  <div class="tab-pill" id="tabBtn-line2" onclick="switchTab('line2')">
+    <span class="tab-label"><span class="dot-active on" id="dot-line2"></span>Line 2</span>
+    <div class="mini-switch on" id="sw-line2" onclick="toggleLine(event, 2)"></div>
   </div>
-</nav>
+</div>
 
-<main class="container">
+<div class="container">
   <!-- GENERAL TAB -->
-  <div id="pane-general" class="tab-pane active" role="tabpanel" aria-labelledby="tabBtn-general">
+  <div id="pane-general" class="tab-pane active">
     <!-- Urgent One-Off Recipients Override (collapsible) -->
     <div class="card">
-      <button type="button" class="collapsible-btn" id="recipHead" aria-expanded="false" aria-controls="recipBody" data-action="toggle-recip">
+      <div class="card-title collapsible-head" id="recipHead" onclick="toggleRecipCard()">
         <span>✉️ Recipients (To / Cc)</span>
         <span id="recipArrow" style="font-size:12px;">▸ Edit for this shift</span>
-      </button>
-      <div class="inline-alert info" id="recipEmptyAlert" style="display:none;">
-        ℹ️ No default "To" recipients set yet. Tap above to add for this shift, or configure permanent defaults in ⚙️ Settings.
       </div>
       <div id="recipBody" style="display:none;">
-        <label class="lbl" for="reportTo">To (comma separated)</label>
-        <textarea id="reportTo" rows="2" placeholder="recipient1@company.com, recipient2@company.com"></textarea>
-        <label class="lbl" for="reportCc">Cc (comma separated)</label>
-        <textarea id="reportCc" rows="3" placeholder="cc1@company.com, cc2@company.com"></textarea>
-        <div class="helper-note">
+        <label class="lbl">To (comma separated)</label>
+        <textarea id="reportTo" rows="2" oninput="state.to=this.value; saveState();"></textarea>
+        <label class="lbl">Cc (comma separated)</label>
+        <textarea id="reportCc" rows="3" oninput="state.cc=this.value; saveState();"></textarea>
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">
           Edits here apply to this report only. Change permanent defaults in ⚙️ Settings.
         </div>
       </div>
@@ -104,43 +530,36 @@
 
     <div class="card">
       <div class="card-title"><span>⭐ Highlights</span></div>
-      <label for="highlightsInput" class="sr-only">Shift Highlights</label>
-      <textarea id="highlightsInput" placeholder="Nil"></textarea>
+      <textarea id="highlightsInput" placeholder="Nil" oninput="state.highlights=this.value; saveState();"></textarea>
     </div>
 
     <div class="card">
       <div class="card-title"><span>1. Batching, Weighing and Labelling (OPRP1)</span></div>
       <label class="lbl">Batching Work Orders</label>
       <div id="list-batching"></div>
-      <button type="button" class="btn-add-sm" data-action="add-op" data-op-key="batching">+ Add Batching W/O</button>
+      <button class="btn-add-sm" onclick="addOpWO('batching')">+ Add Batching W/O</button>
 
       <label class="lbl">Weighing Work Orders</label>
       <div id="list-weighing"></div>
-      <button type="button" class="btn-add-sm" data-action="add-op" data-op-key="weighing">+ Add Weighing W/O</button>
+      <button class="btn-add-sm" onclick="addOpWO('weighing')">+ Add Weighing W/O</button>
 
       <label class="lbl">Labelling Work Orders</label>
       <div id="list-labelling"></div>
-      <button type="button" class="btn-add-sm" data-action="add-op" data-op-key="labelling">+ Add Labelling W/O</button>
+      <button class="btn-add-sm" onclick="addOpWO('labelling')">+ Add Labelling W/O</button>
     </div>
 
     <div class="card">
-      <div class="card-title"><span>2. Sifter Mesh Checking</span></div>
-      <label class="lbl" for="sifterSummary">Summary Bullet</label>
-      <textarea id="sifterSummary" rows="2"></textarea>
+      <div class="card-title"><span>2. Sifter Mesh Checking (Both Lines)</span></div>
+      <label class="lbl">Summary Bullet</label>
+      <textarea id="sifterSummary" rows="2" oninput="state.sifter.summary=this.value; saveState();"></textarea>
       <div class="row-2">
-        <div id="sifter-t1-wrap">
-          <label class="lbl" for="sifterTime1">Line 1 Time</label>
-          <div class="input-with-btn">
-            <input type="text" id="sifterTime1" placeholder="08:00 AM">
-            <button type="button" class="btn-now" data-action="sifter-now" data-line="1" title="Set current time">Now</button>
-          </div>
+        <div>
+          <label class="lbl">Line 1 Time</label>
+          <input type="text" id="sifterTime1" oninput="state.sifter.t1=this.value; saveState();">
         </div>
-        <div id="sifter-t2-wrap">
-          <label class="lbl" for="sifterTime2">Line 2 Time</label>
-          <div class="input-with-btn">
-            <input type="text" id="sifterTime2" placeholder="08:05 AM">
-            <button type="button" class="btn-now" data-action="sifter-now" data-line="2" title="Set current time">Now</button>
-          </div>
+        <div>
+          <label class="lbl">Line 2 Time</label>
+          <input type="text" id="sifterTime2" oninput="state.sifter.t2=this.value; saveState();">
         </div>
       </div>
     </div>
@@ -148,27 +567,27 @@
     <div class="card">
       <div class="card-title"><span>3. Metal Detector (CCP2)</span></div>
       <div id="md-line1-box">
-        <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:2px;">Line 1 — Metal Detector</div>
+        <label class="lbl" style="color:var(--primary)">Line 1 — Metal Detector</label>
         <div class="row-3">
-          <div><label class="lbl" for="md1-ok">Status</label><select id="md1-ok" data-md-line="1" data-md-field="ok"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
-          <div><label class="lbl" for="md1-rej">Rej. by MD</label><input type="text" id="md1-rej" data-md-line="1" data-md-field="rej"></div>
-          <div><label class="lbl" for="md1-re5">After 5x</label><input type="text" id="md1-re5" data-md-line="1" data-md-field="re5"></div>
+          <div><label class="lbl">Status</label><select id="md1-ok" onchange="state.md.l1.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
+          <div><label class="lbl">Rej. by MD</label><input type="text" id="md1-rej" oninput="state.md.l1.rej=this.value; saveState();"></div>
+          <div><label class="lbl">After 5x</label><input type="text" id="md1-re5" oninput="state.md.l1.re5=this.value; saveState();"></div>
         </div>
         <div class="row-2">
-          <div><label class="lbl" for="md1-rem">Remarks</label><input type="text" id="md1-rem" data-md-line="1" data-md-field="rem"></div>
-          <div><label class="lbl" for="md1-tot">Total Rejected</label><input type="text" id="md1-tot" data-md-line="1" data-md-field="tot"></div>
+          <div><label class="lbl">Remarks</label><input type="text" id="md1-rem" oninput="state.md.l1.rem=this.value; saveState();"></div>
+          <div><label class="lbl">Total Rejected</label><input type="text" id="md1-tot" oninput="state.md.l1.tot=this.value; saveState();"></div>
         </div>
       </div>
       <div id="md-line2-box" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
-        <div style="font-size:12px; font-weight:800; color:var(--primary); margin-bottom:2px;">Line 2 — Metal Detector</div>
+        <label class="lbl" style="color:var(--primary)">Line 2 — Metal Detector</label>
         <div class="row-3">
-          <div><label class="lbl" for="md2-ok">Status</label><select id="md2-ok" data-md-line="2" data-md-field="ok"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
-          <div><label class="lbl" for="md2-rej">Rej. by MD</label><input type="text" id="md2-rej" data-md-line="2" data-md-field="rej"></div>
-          <div><label class="lbl" for="md2-re5">After 5x</label><input type="text" id="md2-re5" data-md-line="2" data-md-field="re5"></div>
+          <div><label class="lbl">Status</label><select id="md2-ok" onchange="state.md.l2.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
+          <div><label class="lbl">Rej. by MD</label><input type="text" id="md2-rej" oninput="state.md.l2.rej=this.value; saveState();"></div>
+          <div><label class="lbl">After 5x</label><input type="text" id="md2-re5" oninput="state.md.l2.re5=this.value; saveState();"></div>
         </div>
         <div class="row-2">
-          <div><label class="lbl" for="md2-rem">Remarks</label><input type="text" id="md2-rem" data-md-line="2" data-md-field="rem"></div>
-          <div><label class="lbl" for="md2-tot">Total Rejected</label><input type="text" id="md2-tot" data-md-line="2" data-md-field="tot"></div>
+          <div><label class="lbl">Remarks</label><input type="text" id="md2-rem" oninput="state.md.l2.rem=this.value; saveState();"></div>
+          <div><label class="lbl">Total Rejected</label><input type="text" id="md2-tot" oninput="state.md.l2.tot=this.value; saveState();"></div>
         </div>
       </div>
     </div>
@@ -177,191 +596,104 @@
       <div class="card-title"><span>4. Sealing Temperature (°C)</span></div>
       <div class="row-3">
         <div id="seal-t1-wrap">
-          <label class="lbl" for="sealTemp1">Line 1 (°C)</label>
-          <input type="text" id="sealTemp1">
+          <label class="lbl">Line 1 (°C)</label>
+          <input type="text" id="sealTemp1" oninput="state.sealing.t1=this.value; saveState();">
         </div>
         <div id="seal-t2-wrap">
-          <label class="lbl" for="sealTemp2">Line 2 (°C)</label>
-          <input type="text" id="sealTemp2">
+          <label class="lbl">Line 2 (°C)</label>
+          <input type="text" id="sealTemp2" oninput="state.sealing.t2=this.value; saveState();">
         </div>
         <div>
-          <label class="lbl" for="sealLimit">Temp Limit</label>
-          <input type="text" id="sealLimit">
+          <label class="lbl">Temp Limit</label>
+          <input type="text" id="sealLimit" oninput="state.sealing.limit=this.value; saveState();">
         </div>
       </div>
-      <div class="inline-alert warn" id="sealTempAlert" style="display:none;" role="alert"></div>
     </div>
   </div>
 
   <!-- LINE 1 TAB -->
-  <div id="pane-line1" class="tab-pane" role="tabpanel" aria-labelledby="tabBtn-line1">
+  <div id="pane-line1" class="tab-pane">
     <div id="wo-list-line1"></div>
-    <button type="button" class="btn-add-wo" data-action="add-wo" data-line="1">+ Add Line 1 Work Order</button>
+    <button class="btn-add-wo" onclick="addWorkOrder(1)">+ Add Line 1 Work Order</button>
   </div>
 
   <!-- LINE 2 TAB -->
-  <div id="pane-line2" class="tab-pane" role="tabpanel" aria-labelledby="tabBtn-line2">
+  <div id="pane-line2" class="tab-pane">
     <div id="wo-list-line2"></div>
-    <button type="button" class="btn-add-wo" data-action="add-wo" data-line="2">+ Add Line 2 Work Order</button>
+    <button class="btn-add-wo" onclick="addWorkOrder(2)">+ Add Line 2 Work Order</button>
   </div>
-</main>
+</div>
 
-<!-- Sticky Bottom Action Bar -->
-<footer class="bottom-bar" id="bottomBar">
-  <button type="button" class="btn-act btn-preview" data-action="open-preview">👁️ Preview</button>
-  <button type="button" class="btn-act btn-dl" data-action="download-eml">⬇️ Download .eml</button>
-  <button type="button" class="btn-act btn-share" id="shareBtn" style="display:none;" data-action="share-eml">📤 Share</button>
-</footer>
+<!-- Clean 2-Button Sticky Bottom Bar -->
+<div class="bottom-bar">
+  <button class="btn-act btn-preview" onclick="openPreview()">👁️ Preview</button>
+  <button class="btn-act btn-dl" onclick="downloadEML()">⬇️ Download .eml</button>
+</div>
 
 <!-- SETTINGS MODAL -->
-<div class="modal-bg" id="settingsModal" role="dialog" aria-modal="true" aria-labelledby="settingsModalTitle">
+<div class="modal-bg" id="settingsModal">
   <div class="modal-sheet">
     <div class="modal-head">
-      <h3 id="settingsModalTitle">⚙️ Permanent Settings</h3>
-      <button type="button" class="icon-btn" data-action="close-modal" data-modal="settings" aria-label="Close Settings">✕</button>
+      <h3>⚙️ Permanent Settings</h3>
+      <button class="icon-btn" onclick="requestCloseModal('settings')">✕</button>
     </div>
     <div class="modal-body">
       <label class="lbl">App Theme</label>
       <div class="theme-grid" id="themeGrid">
-        <button type="button" class="theme-btn" data-action="pick-theme" data-theme-pick="emerald"><span class="swatch" style="background:#0f766e"></span>Emerald</button>
-        <button type="button" class="theme-btn" data-action="pick-theme" data-theme-pick="ocean"><span class="swatch" style="background:#0369a1"></span>Ocean</button>
-        <button type="button" class="theme-btn" data-action="pick-theme" data-theme-pick="indigo"><span class="swatch" style="background:#4338ca"></span>Indigo</button>
-        <button type="button" class="theme-btn" data-action="pick-theme" data-theme-pick="stone"><span class="swatch" style="background:#b45309"></span>Stone</button>
-        <button type="button" class="theme-btn" data-action="pick-theme" data-theme-pick="graphite"><span class="swatch" style="background:#334155"></span>Graphite</button>
-        <button type="button" class="theme-btn" data-action="pick-theme" data-theme-pick="obsidian"><span class="swatch" style="background:#0c111b"></span>Obsidian</button>
+        <button class="theme-btn" data-t="emerald" onclick="pickTheme('emerald')"><span class="swatch" style="background:#0f766e"></span>Emerald</button>
+        <button class="theme-btn" data-t="ocean" onclick="pickTheme('ocean')"><span class="swatch" style="background:#0369a1"></span>Ocean</button>
+        <button class="theme-btn" data-t="indigo" onclick="pickTheme('indigo')"><span class="swatch" style="background:#4338ca"></span>Indigo</button>
+        <button class="theme-btn" data-t="stone" onclick="pickTheme('stone')"><span class="swatch" style="background:#b45309"></span>Stone</button>
+        <button class="theme-btn" data-t="graphite" onclick="pickTheme('graphite')"><span class="swatch" style="background:#334155"></span>Graphite</button>
+        <button class="theme-btn" data-t="obsidian" onclick="pickTheme('obsidian')"><span class="swatch" style="background:#0c111b"></span>Obsidian</button>
       </div>
 
-      <hr class="settings-divider">
+      <label class="lbl">Default To Emails (comma separated)</label>
+      <textarea id="set-to" rows="2"></textarea>
 
-      <div class="row-2">
-        <div>
-          <label class="lbl" for="set-imgPreset">Photo Quality / EML Size</label>
-          <select id="set-imgPreset">
-            <option value="compact">Compact (1000px — smallest)</option>
-            <option value="standard">Standard (1400px — balanced)</option>
-            <option value="hd">HD (1920px — highest detail)</option>
-          </select>
-        </div>
-        <div>
-          <label class="lbl" for="set-emlWarn">EML Size Warning (MB)</label>
-          <input type="number" id="set-emlWarn" min="2" max="50" step="1" placeholder="15">
-        </div>
-      </div>
+      <label class="lbl">Default Cc Emails (comma separated)</label>
+      <textarea id="set-cc" rows="3"></textarea>
 
-      <hr class="settings-divider">
-
-      <label class="lbl" for="set-to">Default To Emails (comma separated)</label>
-      <textarea id="set-to" rows="2" placeholder="recipient1@company.com, recipient2@company.com"></textarea>
-
-      <label class="lbl" for="set-cc">Default Cc Emails (comma separated)</label>
-      <textarea id="set-cc" rows="3" placeholder="cc1@company.com, cc2@company.com"></textarea>
-
-      <label class="lbl" for="set-woPrefix">Work Order Prefix (survives Reset)</label>
+      <label class="lbl">Work Order Prefix (survives Reset)</label>
       <input type="text" id="set-woPrefix" placeholder="PRD26-0">
 
       <div class="row-3">
-        <div><label class="lbl" for="set-t1">Line 1 Temp (°C)</label><input type="text" id="set-t1" placeholder="275"></div>
-        <div><label class="lbl" for="set-t2">Line 2 Temp (°C)</label><input type="text" id="set-t2" placeholder="240"></div>
-        <div><label class="lbl" for="set-tlim">Temp Limit</label><input type="text" id="set-tlim" placeholder="230 - 275"></div>
+        <div><label class="lbl">Line 1 Temp (°C)</label><input type="text" id="set-t1" placeholder="275"></div>
+        <div><label class="lbl">Line 2 Temp (°C)</label><input type="text" id="set-t2" placeholder="240"></div>
+        <div><label class="lbl">Temp Limit</label><input type="text" id="set-tlim" placeholder="230 - 275"></div>
       </div>
 
-      <label class="lbl" for="set-codes">Code Quick Chips (comma separated)</label>
+      <label class="lbl">Code Quick Chips (comma separated)</label>
       <input type="text" id="set-codes" placeholder="CC030, CT018, CC035">
 
-      <label class="lbl" for="set-prodPrefixes">Product Prefixes (comma separated)</label>
+      <label class="lbl">Product Prefixes (comma separated)</label>
       <input type="text" id="set-prodPrefixes" placeholder="GOLDLEAF, AMPEC, NO. 0">
 
-      <label class="lbl" for="set-lotPrefixes">Lot Prefixes (comma separated)</label>
+      <label class="lbl">Lot Prefixes (comma separated)</label>
       <input type="text" id="set-lotPrefixes" placeholder="REG, ZER, WZO">
-
-      <label class="check-row">
-        <input type="checkbox" id="set-applyCurrent">
-        <span>Also overwrite current shift's To/Cc emails and sealing temperatures with these defaults</span>
-      </label>
-
-      <hr class="settings-divider">
-
-      <label class="lbl">Share Setup Across Devices</label>
-      <div class="transfer-row">
-        <button type="button" class="btn-secondary-sm" data-action="export-settings">⬇️ Export JSON</button>
-        <button type="button" class="btn-secondary-sm" data-action="import-settings">⬆️ Import JSON</button>
-      </div>
     </div>
     <div class="modal-foot">
-      <button type="button" class="btn-act btn-preview" style="padding:9px 14px; font-size:13px;" data-action="reset-settings">Restore Defaults</button>
-      <button type="button" class="btn-act btn-dl" style="padding:9px 18px; font-size:13px;" data-action="save-settings">Save Settings</button>
+      <button class="btn-act btn-preview" style="padding:9px 14px; font-size:13px;" onclick="resetSettingsDefaults()">Restore Defaults</button>
+      <button class="btn-act btn-dl" style="padding:9px 18px; font-size:13px;" onclick="saveSettingsModal()">Save Settings</button>
     </div>
-  </div>
-</div>
-
-<!-- SHIFT HISTORY MODAL -->
-<div class="modal-bg" id="historyModal" role="dialog" aria-modal="true" aria-labelledby="historyModalTitle">
-  <div class="modal-sheet">
-    <div class="modal-head">
-      <h3 id="historyModalTitle">🕒 Shift History &amp; Carry Over</h3>
-      <button type="button" class="icon-btn" data-action="close-modal" data-modal="history" aria-label="Close History">✕</button>
-    </div>
-    <div class="modal-body">
-      <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:12px;">
-        <span class="helper-note" style="margin:0;">Stores up to 14 recent shifts locally on this device.</span>
-        <button type="button" class="btn-upload-sm" data-action="hist-save">+ Save Snapshot</button>
-      </div>
-      <div id="historyList"></div>
-    </div>
-  </div>
-</div>
-
-<!-- PRE-FLIGHT VALIDATION MODAL -->
-<div class="modal-bg" id="validationModal" role="dialog" aria-modal="true" aria-labelledby="validationModalTitle">
-  <div class="modal-sheet">
-    <div class="modal-head">
-      <h3 id="validationModalTitle">⚠️ Check Before Sending</h3>
-      <button type="button" class="icon-btn" data-action="close-modal" data-modal="validation" aria-label="Close">✕</button>
-    </div>
-    <div class="modal-body">
-      <p style="margin:0 0 12px 0; font-size:13px; color:var(--muted);">
-        Review these items before generating your report, or proceed anyway:
-      </p>
-      <div id="validationList"></div>
-    </div>
-    <div class="modal-foot">
-      <button type="button" class="btn-act btn-preview" style="padding:9px 14px; font-size:13px;" data-action="close-modal" data-modal="validation">Cancel</button>
-      <button type="button" class="btn-act btn-dl" id="valProceedBtn" style="padding:9px 16px; font-size:13px;" data-action="val-proceed">Download Anyway</button>
-    </div>
-  </div>
-</div>
-
-<!-- PHOTO LIGHTBOX MODAL -->
-<div class="lightbox-modal" id="lightboxModal" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
-  <div class="lightbox-head">
-    <strong id="lightboxTitle" style="font-size:14px;">Photo Preview</strong>
-    <button type="button" class="icon-btn" data-action="close-modal" data-modal="lightbox" aria-label="Close Photo Preview">✕</button>
-  </div>
-  <div class="lightbox-stage">
-    <img id="lightboxImg" src="" alt="Full size photo preview">
-  </div>
-  <div class="lightbox-foot">
-    <button type="button" class="icon-btn" data-action="lightbox-crop">✂️ Crop &amp; Straighten</button>
-    <button type="button" class="icon-btn" style="background:rgba(220,38,38,0.85);" data-action="lightbox-delete">🗑️ Delete</button>
   </div>
 </div>
 
 <!-- FIT-WIDTH + PINCH-ZOOM PREVIEW MODAL -->
-<div class="preview-modal" id="previewModal" role="dialog" aria-modal="true" aria-labelledby="previewModalTitle">
+<div class="preview-modal" id="previewModal">
   <div class="preview-head">
-    <strong id="previewModalTitle" style="font-size:15px;">📧 Report Preview</strong>
+    <strong style="font-size:15px;">📧 Report Preview</strong>
     <div style="display:flex; gap:6px;">
-      <button type="button" class="icon-btn" data-action="print-report" title="Print or Save as PDF">🖨️ PDF</button>
-      <button type="button" class="icon-btn" data-action="download-eml">⬇️ .eml</button>
-      <button type="button" class="icon-btn" data-action="close-modal" data-modal="preview" aria-label="Close Preview">✕</button>
+      <button class="icon-btn" onclick="downloadEML()">⬇️ Download .eml</button>
+      <button class="icon-btn" onclick="requestCloseModal('preview')">✕</button>
     </div>
   </div>
   <div class="preview-zoom-bar">
     <span>Pinch or double-tap to zoom</span>
     <div class="zoom-btns">
-      <button type="button" data-action="zoom-out" aria-label="Zoom out">−</button>
-      <button type="button" data-action="zoom-fit" id="zoomPctBtn">Fit</button>
-      <button type="button" data-action="zoom-in" aria-label="Zoom in">+</button>
+      <button onclick="stepPreviewZoom(-0.15)">−</button>
+      <button onclick="fitPreviewWidth()" id="zoomPctBtn">Fit</button>
+      <button onclick="stepPreviewZoom(0.15)">+</button>
     </div>
   </div>
   <div class="preview-scroll" id="previewScroll">
@@ -374,10 +706,10 @@
   </div>
 </div>
 
-<!-- NON-DESTRUCTIVE HD CROP & STRAIGHTEN MODAL -->
-<div class="crop-modal" id="cropModal" role="dialog" aria-modal="true" aria-labelledby="cropTitle">
+<!-- FIXED HD CROP & STRAIGHTEN MODAL (Cancel & Apply at Bottom) -->
+<div class="crop-modal" id="cropModal">
   <div class="crop-head">
-    <span id="cropTitle" style="font-size:14px; font-weight:800;">✂️ Crop &amp; Straighten</span>
+    <span id="cropTitle" style="font-size:14px; font-weight:800;">✂️ Crop &amp; Straighten (HD)</span>
   </div>
   <div class="crop-stage" id="cropStage">
     <div class="crop-wrap" id="cropWrap">
@@ -393,28 +725,1481 @@
   </div>
   <div class="crop-controls">
     <div class="crop-slider-row">
-      <label for="cropAngle" style="font-size:12px; font-weight:700; color:#9ca3af;">Straighten</label>
-      <input type="range" id="cropAngle" min="-45" max="45" step="0.5" value="0">
+      <span style="font-size:12px; font-weight:700; color:#9ca3af;">Straighten</span>
+      <input type="range" id="cropAngle" min="-45" max="45" step="0.5" value="0" oninput="onAngleChange(this.value)">
       <span id="cropAngleVal" style="font-size:12px; font-weight:700; width:42px; text-align:right;">0.0°</span>
     </div>
     <div class="crop-btns">
-      <button type="button" data-action="crop-rot" data-deg="-90">↺ -90°</button>
-      <button type="button" data-action="crop-reset">Reset</button>
-      <button type="button" data-action="crop-rot" data-deg="90">↻ +90°</button>
+      <button onclick="rotate90(-90)">↺ -90°</button>
+      <button onclick="resetCropUI()">Reset</button>
+      <button onclick="rotate90(90)">↻ +90°</button>
     </div>
     <div class="crop-action-row">
-      <button type="button" class="crop-btn-cancel" data-action="close-modal" data-modal="crop">Cancel</button>
-      <button type="button" class="crop-btn-apply" data-action="crop-apply">✓ Apply Crop</button>
+      <button class="crop-btn-cancel" onclick="requestCloseModal('crop')">Cancel</button>
+      <button class="crop-btn-apply" onclick="applyCrop()">✓ Apply Crop</button>
     </div>
   </div>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="toast" id="toast"></div>
 
-<script src="./js/state.js"></script>
-<script src="./js/eml.js"></script>
-<script src="./js/cropper.js"></script>
-<script src="./js/ui.js"></script>
-<script src="./js/app.js"></script>
+<script>
+// ================= PERMANENT SETTINGS =================
+const DEFAULT_SETTINGS = {
+  theme: 'emerald',
+  to: 'johnn@anbros.com.sg, opa@anbros.com.sg, Priya@anbros.com.sg',
+  cc: 'Cuthbert.yuen@anbros.com.sg, kaisze.wong@anbros.com.sg, pioneerproduction@anbros.com.sg, pioneerquality@anbros.com.sg, TuasQualityGroup@anbros.com.sg',
+  woPrefix: 'PRD26-0',
+  temp1: '275',
+  temp2: '240',
+  tempLimit: '230 - 275',
+  codes: ['CC030', 'CT018', 'CC035'],
+  prodPrefixes: ['GOLDLEAF', 'AMPEC', 'NO. 0'],
+  lotPrefixes: ['REG', 'ZER', 'WZO']
+};
+
+function loadSettings() {
+  try {
+    const raw = localStorage.getItem('qc_summary_settings_v5');
+    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
+    // Migrate from v3 if present
+    const old = localStorage.getItem('qc_summary_settings_v3');
+    if (old) {
+      const parsed = JSON.parse(old);
+      if (parsed.theme === 'midnight') parsed.theme = 'obsidian';
+      if (parsed.theme === 'amber') parsed.theme = 'stone';
+      if (parsed.theme === 'rose') parsed.theme = 'graphite';
+      return { ...DEFAULT_SETTINGS, ...parsed };
+    }
+    return { ...DEFAULT_SETTINGS };
+  } catch { return { ...DEFAULT_SETTINGS }; }
+}
+let settings = loadSettings();
+
+function applyTheme(t) {
+  const valid = ['emerald','ocean','indigo','stone','graphite','obsidian'];
+  const theme = valid.includes(t) ? t : 'emerald';
+  document.documentElement.setAttribute('data-theme', theme);
+  const meta = document.querySelector('meta[name="theme-color"]');
+  const colors = { emerald:'#0d4a45', ocean:'#0f2942', indigo:'#1e1b4b', stone:'#451a03', graphite:'#111827', obsidian:'#0c111b' };
+  if (meta) meta.setAttribute('content', colors[theme] || '#0d4a45');
+}
+applyTheme(settings.theme);
+
+// ================= INDEXEDDB AUTO-SAVE =================
+const DB_NAME = 'QCSummaryReportDB_v3';
+const STORE_NAME = 'appState';
+let dbPromise = null;
+
+function openDB() {
+  if (dbPromise) return dbPromise;
+  dbPromise = new Promise((resolve, reject) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => { e.target.result.createObjectStore(STORE_NAME); };
+    req.onsuccess = e => resolve(e.target.result);
+    req.onerror = e => reject(e.target.error);
+  });
+  return dbPromise;
+}
+
+async function idbSet(key, val) {
+  try {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE_NAME, 'readwrite');
+      tx.objectStore(STORE_NAME).put(val, key);
+      tx.oncomplete = () => res();
+      tx.onerror = e => rej(e.target.error);
+    });
+  } catch (e) { console.warn('IDB save err', e); }
+}
+
+async function idbGet(key) {
+  try {
+    const db = await openDB();
+    return new Promise((res, rej) => {
+      const tx = db.transaction(STORE_NAME, 'readonly');
+      const req = tx.objectStore(STORE_NAME).get(key);
+      req.onsuccess = () => res(req.result);
+      req.onerror = e => rej(e.target.error);
+    });
+  } catch { return null; }
+}
+
+// ================= BACK-BUTTON & SCROLL HISTORY STACK =================
+const tabScrollPos = { general: 0, line1: 0, line2: 0 };
+let activeModalStack = [];
+let savedModalScrollY = 0;
+
+function pushModalState(modalName) {
+  if (activeModalStack.length === 0) savedModalScrollY = window.scrollY || 0;
+  activeModalStack.push(modalName);
+  try { history.pushState({ qcModal: modalName, tab: currentTab }, ''); } catch {}
+}
+
+function closeModalImmediate(modalName) {
+  if (modalName === 'preview') document.getElementById('previewModal').classList.remove('open');
+  else if (modalName === 'settings') document.getElementById('settingsModal').classList.remove('open');
+  else if (modalName === 'crop') document.getElementById('cropModal').classList.remove('open');
+  const idx = activeModalStack.lastIndexOf(modalName);
+  if (idx !== -1) activeModalStack.splice(idx, 1);
+  if (activeModalStack.length === 0) {
+    requestAnimationFrame(() => window.scrollTo(0, savedModalScrollY));
+  }
+}
+
+function requestCloseModal(modalName) {
+  if (activeModalStack.length > 0 && activeModalStack[activeModalStack.length - 1] === modalName) {
+    history.back();
+  } else {
+    closeModalImmediate(modalName);
+  }
+}
+
+window.addEventListener('popstate', (e) => {
+  if (activeModalStack.length > 0) {
+    closeModalImmediate(activeModalStack[activeModalStack.length - 1]);
+    return;
+  }
+  const st = e.state;
+  if (st && st.tab && ['general', 'line1', 'line2'].includes(st.tab)) {
+    if ((st.tab === 'line1' && !state.activeLines[1]) || (st.tab === 'line2' && !state.activeLines[2])) {
+      switchTab('general', false);
+    } else {
+      switchTab(st.tab, false);
+    }
+  } else if (currentTab !== 'general') {
+    switchTab('general', false);
+  }
+});
+
+// ================= APP STATE =================
+function todayISO() {
+  const d = new Date();
+  return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+}
+
+function createEmptyWO() {
+  const defProd = (settings.prodPrefixes[0] || 'GOLDLEAF') + ' ';
+  return {
+    id: 'wo_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
+    woNo: settings.woPrefix,
+    code: '',
+    prodLeft: defProd,
+    prodRight: defProd,
+    rightEdited: false,
+    lotNo: settings.lotPrefixes[0] || 'REG',
+    batches: [{ start: '', end: '' }],
+    weight: '25 kgs',
+    fgRemark: 'No Abnormalities found',
+    tray: [],
+    photos: { sealing: [], weight: [], stencil: [], paper: [] }
+  };
+}
+
+function createDefaultState() {
+  return {
+    date: todayISO(),
+    shift: 'DAY',
+    to: settings.to,
+    cc: settings.cc,
+    activeLines: { 1: true, 2: true },
+    highlights: 'Nil',
+    ops: {
+      batching: [settings.woPrefix],
+      weighing: [settings.woPrefix],
+      labelling: []
+    },
+    sifter: {
+      summary: 'Line 1 & 2 mesh condition physically checked; no abnormalities found',
+      t1: '08:00 AM',
+      t2: '08:05 AM'
+    },
+    md: {
+      l1: { ok: '✓', rej: 'NIL', re5: 'NIL', rem: 'NIL', tot: 'NIL' },
+      l2: { ok: '✓', rej: 'NIL', re5: 'NIL', rem: 'NIL', tot: 'NIL' }
+    },
+    sealing: {
+      t1: settings.temp1,
+      t2: settings.temp2,
+      limit: settings.tempLimit
+    },
+    line1: [createEmptyWO()],
+    line2: [createEmptyWO()]
+  };
+}
+
+let state = createDefaultState();
+let currentTab = 'general';
+let saveTimer = null;
+let selectedTray = null; // { lineNum, idx, ti } for tap-to-assign fallback
+
+function saveState() {
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    idbSet('reportState', state);
+    updateEMLSizeBadge();
+  }, 180);
+}
+
+// ================= BATCH FORMATTING =================
+function formatBatchNum(val) {
+  let s = (val || '').trim().toUpperCase();
+  if (!s) return '';
+  if (/^\d+$/.test(s)) return 'B' + s.padStart(3, '0');
+  const m = s.match(/^B(\d+)$/);
+  if (m) return 'B' + m[1].padStart(3, '0');
+  return s;
+}
+
+function formatBatchRanges(wo) {
+  const parts = [];
+  (wo.batches || []).forEach(b => {
+    const s = formatBatchNum(b.start);
+    const e = formatBatchNum(b.end);
+    if (s && e) parts.push(`${s} \u2013 ${e}`);
+    else if (s) parts.push(s);
+    else if (e) parts.push(e);
+  });
+  return parts.join(', ');
+}
+
+function formatFGSampleLine(wo) {
+  const lot = (wo.lotNo || '').trim();
+  const ranges = formatBatchRanges(wo);
+  const rem = (wo.fgRemark || 'No Abnormalities found').trim();
+  if (!lot && !ranges) return '';
+  const left = ranges ? `${lot}${ranges}` : lot;
+  return `${left} \u2013 ${rem}`;
+}
+
+// ================= UI RENDERING =================
+function showToast(msg) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function toggleRecipCard() {
+  const body = document.getElementById('recipBody');
+  const head = document.getElementById('recipHead');
+  const arrow = document.getElementById('recipArrow');
+  const open = body.style.display === 'none';
+  body.style.display = open ? 'block' : 'none';
+  head.classList.toggle('open', open);
+  arrow.textContent = open ? '▾ Hide' : '▸ Edit for this shift';
+}
+
+function setShift(sh) {
+  state.shift = sh;
+  document.getElementById('btnDay').classList.toggle('active', sh === 'DAY');
+  document.getElementById('btnNight').classList.toggle('active', sh === 'NIGHT');
+  const swap = t => sh === 'DAY' ? t.replace(/PM/gi, 'AM') : t.replace(/AM/gi, 'PM');
+  state.sifter.t1 = swap(state.sifter.t1);
+  state.sifter.t2 = swap(state.sifter.t2);
+  document.getElementById('sifterTime1').value = state.sifter.t1;
+  document.getElementById('sifterTime2').value = state.sifter.t2;
+  saveState();
+}
+
+function toggleLine(e, lineNum) {
+  e.stopPropagation();
+  const next = !state.activeLines[lineNum];
+  if (!next && !state.activeLines[lineNum === 1 ? 2 : 1]) {
+    showToast('At least one line should remain active');
+    return;
+  }
+  state.activeLines[lineNum] = next;
+  if (!next && currentTab === 'line' + lineNum) switchTab('general', true);
+  updateLineTogglesUI();
+  saveState();
+}
+
+function updateLineTogglesUI() {
+  [1, 2].forEach(n => {
+    const on = state.activeLines[n];
+    document.getElementById('sw-line'+n).classList.toggle('on', on);
+    document.getElementById('dot-line'+n).classList.toggle('on', on);
+    document.getElementById('tabBtn-line'+n).classList.toggle('disabled-tab', !on);
+    document.getElementById('md-line'+n+'-box').style.display = on ? 'block' : 'none';
+    document.getElementById('seal-t'+n+'-wrap').style.display = on ? 'block' : 'none';
+  });
+}
+
+function switchTab(tab, pushHist = true) {
+  if (tab === 'line1' && !state.activeLines[1]) return;
+  if (tab === 'line2' && !state.activeLines[2]) return;
+  if (tab === currentTab) return;
+  tabScrollPos[currentTab] = window.scrollY || 0;
+  currentTab = tab;
+  ['general', 'line1', 'line2'].forEach(t => {
+    document.getElementById('tabBtn-'+t).classList.toggle('active', t === tab);
+    document.getElementById('pane-'+t).classList.toggle('active', t === tab);
+  });
+  if (pushHist) {
+    try { history.pushState({ tab }, ''); } catch {}
+  }
+  requestAnimationFrame(() => window.scrollTo(0, tabScrollPos[tab] || 0));
+}
+
+function renderOps() {
+  ['batching', 'weighing', 'labelling'].forEach(key => {
+    const box = document.getElementById('list-' + key);
+    const arr = state.ops[key] || [];
+    if (!arr.length) {
+      box.innerHTML = `<div style="font-size:12px;color:var(--muted);margin-bottom:6px;">None added (will be omitted)</div>`;
+      return;
+    }
+    box.innerHTML = arr.map((val, idx) => `
+      <div class="dyn-row">
+        <input type="text" id="op-${key}-${idx}" value="${esc(val)}" placeholder="${esc(settings.woPrefix)}XXX"
+          oninput="state.ops.${key}[${idx}]=this.value; saveState();">
+        <button class="btn-x" onclick="removeOpWO('${key}', ${idx})">×</button>
+      </div>
+    `).join('');
+  });
+}
+
+function addOpWO(key) {
+  state.ops[key].push(settings.woPrefix);
+  renderOps();
+  saveState();
+  const newIdx = state.ops[key].length - 1;
+  const inp = document.getElementById(`op-${key}-${newIdx}`);
+  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+}
+function removeOpWO(key, idx) {
+  state.ops[key].splice(idx, 1);
+  renderOps();
+  saveState();
+}
+
+function renderAllGeneral() {
+  document.getElementById('reportDate').value = state.date;
+  document.getElementById('btnDay').classList.toggle('active', state.shift === 'DAY');
+  document.getElementById('btnNight').classList.toggle('active', state.shift === 'NIGHT');
+  document.getElementById('reportTo').value = state.to ?? settings.to;
+  document.getElementById('reportCc').value = state.cc ?? settings.cc;
+  document.getElementById('highlightsInput').value = state.highlights;
+  document.getElementById('sifterSummary').value = state.sifter.summary;
+  document.getElementById('sifterTime1').value = state.sifter.t1;
+  document.getElementById('sifterTime2').value = state.sifter.t2;
+
+  ['l1','l2'].forEach((lk, i) => {
+    const n = i+1;
+    document.getElementById(`md${n}-ok`).value = state.md[lk].ok;
+    document.getElementById(`md${n}-rej`).value = state.md[lk].rej;
+    document.getElementById(`md${n}-re5`).value = state.md[lk].re5;
+    document.getElementById(`md${n}-rem`).value = state.md[lk].rem;
+    document.getElementById(`md${n}-tot`).value = state.md[lk].tot;
+  });
+  document.getElementById('sealTemp1').value = state.sealing.t1;
+  document.getElementById('sealTemp2').value = state.sealing.t2;
+  document.getElementById('sealLimit').value = state.sealing.limit;
+  renderOps();
+  updateLineTogglesUI();
+}
+
+function buildBatchRowsHTML(lineNum, idx, wo) {
+  return (wo.batches || []).map((b, bi) => `
+    <div class="batch-row">
+      <input type="text" id="bstart-${lineNum}-${idx}-${bi}" value="${esc(b.start)}" placeholder="Start (e.g. 1)"
+        oninput="state.line${lineNum}[${idx}].batches[${bi}].start=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();"
+        onblur="this.value=formatBatchNum(this.value); state.line${lineNum}[${idx}].batches[${bi}].start=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();">
+      <span style="font-weight:800;color:var(--muted);">–</span>
+      <input type="text" id="bend-${lineNum}-${idx}-${bi}" value="${esc(b.end)}" placeholder="End (e.g. 10)"
+        oninput="state.line${lineNum}[${idx}].batches[${bi}].end=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();"
+        onblur="this.value=formatBatchNum(this.value); state.line${lineNum}[${idx}].batches[${bi}].end=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();">
+      ${wo.batches.length > 1 ? `<button type="button" class="btn-x" onclick="removeBatchRange(${lineNum},${idx},${bi})">×</button>` : `<div></div>`}
+    </div>
+  `).join('');
+}
+
+function renderLine(lineNum) {
+  const list = state['line' + lineNum];
+  const container = document.getElementById('wo-list-line' + lineNum);
+  container.innerHTML = list.map((wo, idx) => {
+    if (!wo.tray) wo.tray = [];
+    const trayCount = wo.tray.length;
+    return `
+    <div class="wo-card">
+      <div class="wo-head">
+        <span class="wo-badge">LINE ${lineNum} • W/O #${idx+1}</span>
+        ${list.length > 1 ? `<button class="btn-x" style="height:30px;width:30px;" onclick="removeWO(${lineNum}, ${idx})">×</button>` : ''}
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label class="lbl">Work Order No.</label>
+          <input type="text" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
+            oninput="updateWO(${lineNum},${idx},'woNo',this.value)">
+        </div>
+        <div>
+          <label class="lbl">Code (Optional)</label>
+          <input type="text" id="code-${lineNum}-${idx}" value="${esc(wo.code)}" placeholder="e.g. CC030"
+            oninput="updateWO(${lineNum},${idx},'code',this.value)">
+        </div>
+      </div>
+      <div class="chips" style="margin-top:6px;">
+        ${settings.codes.map(c => `<button class="chip ${wo.code===c?'active':''}" onclick="setWOCode(${lineNum},${idx},'${esc(c)}')">${esc(c)}</button>`).join('')}
+        ${wo.code ? `<button class="chip" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>` : ''}
+      </div>
+
+      <label class="lbl">Product Name (Left — Sealing Description)</label>
+      <div class="chips">
+        ${settings.prodPrefixes.map(p => `<button class="chip" onclick="applyProdPrefix(${lineNum},${idx},'${esc(p)}')">${esc(p)}</button>`).join('')}
+      </div>
+      <input type="text" id="prodL-${lineNum}-${idx}" value="${esc(wo.prodLeft)}" placeholder="GOLDLEAF SMP"
+        oninput="onProdLeftInput(${lineNum},${idx},this.value)">
+
+      <label class="lbl">Product Name (Right — Sealing Remark, Bold)</label>
+      <input type="text" id="prodR-${lineNum}-${idx}" value="${esc(wo.prodRight)}" placeholder="GOLDLEAF SMP"
+        oninput="onProdRightInput(${lineNum},${idx},this.value)">
+      <div style="font-size:11px; color:var(--muted); margin-top:4px;">
+        Remark: Sealing machine and seal condition during <strong id="remPrev-${lineNum}-${idx}">${esc(wo.prodRight || '...')}</strong> production is good.
+      </div>
+
+      <label class="lbl">Lot Number</label>
+      <div class="chips">
+        ${settings.lotPrefixes.map(lp => `<button class="chip" onclick="applyLotPrefix(${lineNum},${idx},'${esc(lp)}')">${esc(lp)}</button>`).join('')}
+      </div>
+      <input type="text" id="lot-${lineNum}-${idx}" value="${esc(wo.lotNo)}" placeholder="REG11899"
+        oninput="updateWO(${lineNum},${idx},'lotNo',this.value); refreshBatchPreview(${lineNum},${idx});">
+
+      <label class="lbl">FG Sample Batch Ranges (enter numbers only, e.g. 1 → B001)</label>
+      <div id="batches-${lineNum}-${idx}">
+        ${buildBatchRowsHTML(lineNum, idx, wo)}
+      </div>
+      <button type="button" class="btn-add-sm" onmousedown="event.preventDefault()" onclick="addBatchRange(${lineNum},${idx})">+ Add Batch Range</button>
+      <div class="batch-preview" id="bprev-${lineNum}-${idx}">FG Sample: ${esc(formatFGSampleLine(wo) || 'Enter Lot & Batch numbers...')}</div>
+
+      <div class="row-2">
+        <div>
+          <label class="lbl">FG Sample Remark</label>
+          <input type="text" value="${esc(wo.fgRemark)}" oninput="updateWO(${lineNum},${idx},'fgRemark',this.value); refreshBatchPreview(${lineNum},${idx});">
+        </div>
+        <div>
+          <label class="lbl">Net Weight</label>
+          <input type="text" id="wt-${lineNum}-${idx}" value="${esc(wo.weight)}" oninput="updateWO(${lineNum},${idx},'weight',this.value)">
+        </div>
+      </div>
+      <div class="chips" style="margin-top:6px;">
+        ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button class="chip ${wo.weight===w?'active':''}" onclick="setWOWeight(${lineNum},${idx},'${w}')">${w}</button>`).join('')}
+      </div>
+
+      <!-- OPTION B: ONE-SHOT UPLOAD + AUTO-CLEARING DRAG-AND-DROP TRAY -->
+      <div class="oneshot-box">
+        <button class="btn-oneshot" onclick="triggerOneShotUpload(${lineNum},${idx})">
+          📸 + Upload All Photos (One-Shot)
+        </button>
+        ${trayCount > 0 ? `
+          <div class="tray-wrap">
+            <div class="tray-head">
+              <span>UNASSIGNED TRAY (${trayCount} left)</span>
+              <span style="font-weight:600; color:var(--muted);">Drag to box or tap to assign</span>
+            </div>
+            <div class="tray-strip">
+              ${wo.tray.map((p, ti) => {
+                const isSel = selectedTray && selectedTray.lineNum===lineNum && selectedTray.idx===idx && selectedTray.ti===ti;
+                return `
+                  <div class="tray-thumb ${isSel?'selected':''}"
+                    data-line="${lineNum}" data-wo="${idx}" data-ti="${ti}"
+                    onpointerdown="startTrayDrag(event, ${lineNum}, ${idx}, ${ti})">
+                    <img src="${p.dataUrl}" alt="Photo">
+                    <span class="drag-tag">✥ Drag</span>
+                    <button type="button" class="tray-del" onpointerdown="event.stopPropagation()" onclick="deleteTrayPhoto(${lineNum},${idx},${ti})">×</button>
+                  </div>`;
+              }).join('')}
+            </div>
+            <div class="drop-grid">
+              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="sealing" onclick="assignSelectedTo(${lineNum},${idx},'sealing')">
+                <div class="drop-zone-title">📸 Sealing (${wo.photos.sealing.length})</div>
+                <div class="drop-zone-sub">Drop or tap</div>
+              </div>
+              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="weight" onclick="assignSelectedTo(${lineNum},${idx},'weight')">
+                <div class="drop-zone-title">⚖️ Weight (${wo.photos.weight.length})</div>
+                <div class="drop-zone-sub">Drop or tap</div>
+              </div>
+              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="stencil" onclick="assignSelectedTo(${lineNum},${idx},'stencil')">
+                <div class="drop-zone-title">🏷️ Stencil (${wo.photos.stencil.length})</div>
+                <div class="drop-zone-sub">Drop or tap</div>
+              </div>
+              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="paper" onclick="assignSelectedTo(${lineNum},${idx},'paper')">
+                <div class="drop-zone-title">📦 Paper (${wo.photos.paper.length})</div>
+                <div class="drop-zone-sub">Drop or tap</div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+      </div>
+
+      ${renderPhotoSection(lineNum, idx, 'sealing', '📸 Sealing Condition Photos')}
+      ${renderPhotoSection(lineNum, idx, 'weight', '⚖️ FG Net Weight Photos')}
+      ${renderPhotoSection(lineNum, idx, 'stencil', '🏷️ Stencilling Photos')}
+      ${renderPhotoSection(lineNum, idx, 'paper', '📦 Paper Bag Code & Lot Photos')}
+    </div>`;
+  }).join('');
+}
+
+function renderPhotoSection(lineNum, idx, sec, title) {
+  const arr = state['line'+lineNum][idx].photos[sec] || [];
+  return `
+    <div class="photo-sec">
+      <div class="photo-sec-head">
+        <span class="photo-sec-title">${title} (${arr.length})</span>
+        <button class="btn-upload-sm" onclick="triggerDirectUpload(${lineNum},${idx},'${sec}')">+ Add</button>
+      </div>
+      ${arr.length ? `
+        <div class="photo-stack">
+          ${arr.map((p, pi) => `
+            <div class="photo-card">
+              <div class="photo-card-top">
+                <img src="${p.dataUrl}" alt="Photo">
+                <div class="photo-card-info">
+                  <span class="photo-num-badge">#${pi+1}</span>
+                  <div class="photo-card-btns">
+                    ${arr.length > 1 ? `
+                      <button class="pbtn" ${pi===0?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},-1)">↑ Up</button>
+                      <button class="pbtn" ${pi===arr.length-1?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},1)">↓ Down</button>
+                    ` : ''}
+                    <button class="pbtn" onclick="openCropExisting(${lineNum},${idx},'${sec}',${pi})">✂️ Crop</button>
+                    <button class="pbtn del" onclick="deletePhoto(${lineNum},${idx},'${sec}',${pi})">🗑️</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : ''}
+    </div>
+  `;
+}
+
+// ================= ONE-SHOT UPLOAD & TOUCH DRAG-AND-DROP =================
+function readFileAsDataURL(file) {
+  return new Promise(res => {
+    const fr = new FileReader();
+    fr.onload = () => res(fr.result);
+    fr.readAsDataURL(file);
+  });
+}
+
+function compressHD(dataUrl, maxDim = 1920, q = 0.88) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      let w = im.width, h = im.height;
+      if (w > maxDim || h > maxDim) {
+        if (w >= h) { h = Math.round(h * maxDim / w); w = maxDim; }
+        else { w = Math.round(w * maxDim / h); h = maxDim; }
+      }
+      const c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      c.getContext('2d').drawImage(im, 0, 0, w, h);
+      res(c.toDataURL('image/jpeg', q));
+    };
+    im.src = dataUrl;
+  });
+}
+
+function triggerOneShotUpload(lineNum, idx) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+  inp.onchange = async () => {
+    const files = Array.from(inp.files || []);
+    if (!files.length) return;
+    showToast(`Loading ${files.length} photo(s)...`);
+    const wo = state['line'+lineNum][idx];
+    if (!wo.tray) wo.tray = [];
+    for (const f of files) {
+      const raw = await readFileAsDataURL(f);
+      const hd = await compressHD(raw, 1920, 0.88);
+      wo.tray.push({ dataUrl: hd, origUrl: hd });
+    }
+    selectedTray = { lineNum, idx, ti: 0 };
+    renderLine(lineNum);
+    saveState();
+  };
+  inp.click();
+}
+
+function triggerDirectUpload(lineNum, idx, sec) {
+  const inp = document.createElement('input');
+  inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
+  inp.onchange = async () => {
+    const files = Array.from(inp.files || []);
+    if (!files.length) return;
+    for (const f of files) {
+      const raw = await readFileAsDataURL(f);
+      const hd = await compressHD(raw, 1920, 0.88);
+      state['line'+lineNum][idx].photos[sec].push({ dataUrl: hd, origUrl: hd });
+    }
+    renderLine(lineNum);
+    saveState();
+  };
+  inp.click();
+}
+
+function assignTrayTo(lineNum, idx, ti, sec) {
+  const wo = state['line'+lineNum][idx];
+  if (!wo.tray || !wo.tray[ti]) return;
+  const [item] = wo.tray.splice(ti, 1);
+  wo.photos[sec].push(item);
+  if (wo.tray.length > 0) selectedTray = { lineNum, idx, ti: 0 };
+  else selectedTray = null;
+  renderLine(lineNum);
+  saveState();
+}
+
+function assignSelectedTo(lineNum, idx, sec) {
+  const wo = state['line'+lineNum][idx];
+  if (!wo.tray || !wo.tray.length) return;
+  let ti = 0;
+  if (selectedTray && selectedTray.lineNum === lineNum && selectedTray.idx === idx && selectedTray.ti < wo.tray.length) {
+    ti = selectedTray.ti;
+  }
+  assignTrayTo(lineNum, idx, ti, sec);
+}
+
+function deleteTrayPhoto(lineNum, idx, ti) {
+  state['line'+lineNum][idx].tray.splice(ti, 1);
+  selectedTray = null;
+  renderLine(lineNum);
+  saveState();
+}
+
+function movePhoto(lineNum, idx, sec, pi, dir) {
+  const arr = state['line'+lineNum][idx].photos[sec];
+  const target = pi + dir;
+  if (target < 0 || target >= arr.length) return;
+  const tmp = arr[pi];
+  arr[pi] = arr[target];
+  arr[target] = tmp;
+  renderLine(lineNum);
+  saveState();
+}
+
+function deletePhoto(lineNum, idx, sec, pi) {
+  state['line'+lineNum][idx].photos[sec].splice(pi, 1);
+  renderLine(lineNum);
+  saveState();
+}
+
+// Smooth Pointer-Based Touch Drag-and-Drop for Mobile
+let dragGhost = null;
+let dragMeta = null;
+
+function startTrayDrag(e, lineNum, idx, ti) {
+  if (e.target.classList.contains('tray-del')) return;
+  const startX = e.clientX, startY = e.clientY;
+  let dragging = false;
+  const item = state['line'+lineNum][idx].tray[ti];
+  if (!item) return;
+
+  const onMove = (ev) => {
+    const dx = ev.clientX - startX, dy = ev.clientY - startY;
+    if (!dragging && Math.hypot(dx, dy) > 8) {
+      dragging = true;
+      dragMeta = { lineNum, idx, ti };
+      dragGhost = document.createElement('div');
+      dragGhost.className = 'drag-ghost';
+      dragGhost.innerHTML = `<img src="${item.dataUrl}">`;
+      document.body.appendChild(dragGhost);
+    }
+    if (dragging && dragGhost) {
+      ev.preventDefault();
+      dragGhost.style.left = ev.clientX + 'px';
+      dragGhost.style.top = ev.clientY + 'px';
+      document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+      const el = document.elementFromPoint(ev.clientX, ev.clientY);
+      const dz = el ? el.closest('.drop-zone') : null;
+      if (dz && +dz.dataset.dropLine === lineNum && +dz.dataset.dropWo === idx) {
+        dz.classList.add('drag-over');
+      }
+    }
+  };
+
+  const onUp = (ev) => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
+    if (dragging && dragGhost) {
+      dragGhost.remove();
+      dragGhost = null;
+      const el = document.elementFromPoint(ev.clientX, ev.clientY);
+      const dz = el ? el.closest('.drop-zone') : null;
+      if (dz && +dz.dataset.dropLine === lineNum && +dz.dataset.dropWo === idx) {
+        assignTrayTo(lineNum, idx, ti, dz.dataset.dropSec);
+      }
+    } else {
+      // Tap selects the thumbnail for tap-to-assign fallback
+      selectedTray = { lineNum, idx, ti };
+      renderLine(lineNum);
+    }
+    dragMeta = null;
+  };
+
+  window.addEventListener('pointermove', onMove, { passive: false });
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
+}
+
+// ================= W/O FIELD HELPERS =================
+function updateWO(lineNum, idx, key, val) { state['line'+lineNum][idx][key] = val; saveState(); }
+function setWOCode(lineNum, idx, code) { state['line'+lineNum][idx].code = code; renderLine(lineNum); saveState(); }
+function applyProdPrefix(lineNum, idx, pref) {
+  const wo = state['line'+lineNum][idx];
+  const rest = (wo.prodLeft || '').replace(new RegExp('^(' + settings.prodPrefixes.map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')\\s*', 'i'), '');
+  wo.prodLeft = pref + ' ' + rest;
+  if (!wo.rightEdited) wo.prodRight = wo.prodLeft;
+  renderLine(lineNum); saveState();
+}
+function onProdLeftInput(lineNum, idx, val) {
+  const wo = state['line'+lineNum][idx];
+  wo.prodLeft = val;
+  if (!wo.rightEdited) {
+    wo.prodRight = val;
+    const rEl = document.getElementById(`prodR-${lineNum}-${idx}`);
+    if (rEl) rEl.value = val;
+    const pEl = document.getElementById(`remPrev-${lineNum}-${idx}`);
+    if (pEl) pEl.textContent = val || '...';
+  }
+  saveState();
+}
+function onProdRightInput(lineNum, idx, val) {
+  const wo = state['line'+lineNum][idx];
+  wo.prodRight = val;
+  wo.rightEdited = true;
+  const pEl = document.getElementById(`remPrev-${lineNum}-${idx}`);
+  if (pEl) pEl.textContent = val || '...';
+  saveState();
+}
+function applyLotPrefix(lineNum, idx, lp) {
+  const wo = state['line'+lineNum][idx];
+  const digits = (wo.lotNo || '').replace(/^[A-Z]+/i, '');
+  wo.lotNo = lp + digits;
+  renderLine(lineNum); saveState();
+}
+function setWOWeight(lineNum, idx, w) { state['line'+lineNum][idx].weight = w; renderLine(lineNum); saveState(); }
+
+function addBatchRange(lineNum, idx) {
+  const wo = state['line'+lineNum][idx];
+  wo.batches.forEach(b => { b.start = formatBatchNum(b.start); b.end = formatBatchNum(b.end); });
+  wo.batches.push({ start: '', end: '' });
+  const wrap = document.getElementById(`batches-${lineNum}-${idx}`);
+  if (wrap) {
+    wrap.innerHTML = buildBatchRowsHTML(lineNum, idx, wo);
+    const newStart = document.getElementById(`bstart-${lineNum}-${idx}-${wo.batches.length - 1}`);
+    if (newStart) newStart.focus();
+  }
+  refreshBatchPreview(lineNum, idx); saveState();
+}
+function removeBatchRange(lineNum, idx, bi) {
+  const wo = state['line'+lineNum][idx];
+  wo.batches.splice(bi, 1);
+  const wrap = document.getElementById(`batches-${lineNum}-${idx}`);
+  if (wrap) wrap.innerHTML = buildBatchRowsHTML(lineNum, idx, wo);
+  refreshBatchPreview(lineNum, idx); saveState();
+}
+function refreshBatchPreview(lineNum, idx) {
+  const wo = state['line'+lineNum][idx];
+  const el = document.getElementById(`bprev-${lineNum}-${idx}`);
+  if (el) el.textContent = 'FG Sample: ' + (formatFGSampleLine(wo) || 'Enter Lot & Batch numbers...');
+}
+function addWorkOrder(lineNum) { state['line'+lineNum].push(createEmptyWO()); renderLine(lineNum); saveState(); }
+function removeWO(lineNum, idx) {
+  if (!confirm('Remove this work order?')) return;
+  state['line'+lineNum].splice(idx, 1); renderLine(lineNum); saveState();
+}
+
+// ================= FIXED HD CROP & STRAIGHTEN EDITOR =================
+let cropTarget = null;
+let cropImg = null;
+let cropAngle = 0;
+let cropRect = { x: 0, y: 0, w: 0, h: 0 };
+let dispW = 0, dispH = 0;
+
+function openCropExisting(lineNum, idx, sec, pi) {
+  const item = state['line'+lineNum][idx].photos[sec][pi];
+  cropTarget = { lineNum, idx, sec, pi, origUrl: item.origUrl || item.dataUrl };
+  const im = new Image();
+  im.onload = () => {
+    cropImg = im;
+    cropAngle = 0;
+    document.getElementById('cropAngle').value = 0;
+    document.getElementById('cropAngleVal').textContent = '0.0°';
+    const modal = document.getElementById('cropModal');
+    if (!modal.classList.contains('open')) {
+      modal.classList.add('open');
+      pushModalState('crop');
+    }
+    requestAnimationFrame(() => drawCropCanvas(true));
+  };
+  im.src = cropTarget.origUrl;
+}
+
+function drawCropCanvas(resetBox = false) {
+  if (!cropImg) return;
+  const stage = document.getElementById('cropStage');
+  // Use exact inner stage dimensions with safe padding (28px left/right avoids Android edge swipe)
+  const maxW = Math.max(200, stage.clientWidth - 56);
+  const maxH = Math.max(180, stage.clientHeight - 48);
+  const rad = cropAngle * Math.PI / 180;
+  const sin = Math.abs(Math.sin(rad)), cos = Math.abs(Math.cos(rad));
+  const rotW = cropImg.width * cos + cropImg.height * sin;
+  const rotH = cropImg.width * sin + cropImg.height * cos;
+  const scale = Math.min(maxW / rotW, maxH / rotH);
+  dispW = Math.max(60, Math.round(rotW * scale));
+  dispH = Math.max(60, Math.round(rotH * scale));
+
+  const canvas = document.getElementById('cropCanvas');
+  canvas.width = dispW;
+  canvas.height = dispH;
+  canvas.style.width = dispW + 'px';
+  canvas.style.height = dispH + 'px';
+
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, dispW, dispH);
+  ctx.save();
+  ctx.translate(dispW / 2, dispH / 2);
+  ctx.rotate(rad);
+  ctx.drawImage(cropImg, -cropImg.width * scale / 2, -cropImg.height * scale / 2, cropImg.width * scale, cropImg.height * scale);
+  ctx.restore();
+
+  if (resetBox) {
+    cropRect = { x: 0, y: 0, w: dispW, h: dispH };
+  } else {
+    cropRect.x = Math.max(0, Math.min(cropRect.x, dispW - 36));
+    cropRect.y = Math.max(0, Math.min(cropRect.y, dispH - 36));
+    cropRect.w = Math.max(36, Math.min(cropRect.w, dispW - cropRect.x));
+    cropRect.h = Math.max(36, Math.min(cropRect.h, dispH - cropRect.y));
+  }
+  syncCropBoxDOM();
+}
+
+function syncCropBoxDOM() {
+  const b = document.getElementById('cropBox');
+  b.style.left = cropRect.x + 'px';
+  b.style.top = cropRect.y + 'px';
+  b.style.width = cropRect.w + 'px';
+  b.style.height = cropRect.h + 'px';
+}
+
+function onAngleChange(v) {
+  cropAngle = parseFloat(v) || 0;
+  document.getElementById('cropAngleVal').textContent = cropAngle.toFixed(1) + '°';
+  drawCropCanvas(false);
+}
+
+function rotate90(delta) {
+  const c = document.createElement('canvas');
+  const r = delta * Math.PI / 180;
+  c.width = cropImg.height; c.height = cropImg.width;
+  const ctx = c.getContext('2d');
+  ctx.translate(c.width / 2, c.height / 2);
+  ctx.rotate(r);
+  ctx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
+  const ni = new Image();
+  ni.onload = () => {
+    cropImg = ni; cropAngle = 0;
+    document.getElementById('cropAngle').value = 0;
+    document.getElementById('cropAngleVal').textContent = '0.0°';
+    drawCropCanvas(true);
+  };
+  ni.src = c.toDataURL('image/jpeg', 0.94);
+}
+
+function resetCropUI() {
+  if (!cropTarget) return;
+  const im = new Image();
+  im.onload = () => {
+    cropImg = im; cropAngle = 0;
+    document.getElementById('cropAngle').value = 0;
+    document.getElementById('cropAngleVal').textContent = '0.0°';
+    drawCropCanvas(true);
+  };
+  im.src = cropTarget.origUrl;
+}
+
+(function initCropDrag() {
+  let dragMode = null, sx = 0, sy = 0, orig = null;
+  const box = document.getElementById('cropBox');
+  box.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    dragMode = e.target.dataset.dir || 'move';
+    sx = e.clientX; sy = e.clientY;
+    orig = { ...cropRect };
+    box.setPointerCapture(e.pointerId);
+  });
+  box.addEventListener('pointermove', e => {
+    if (!dragMode) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy;
+    const minS = 36;
+    let { x, y, w, h } = orig;
+    if (dragMode === 'move') {
+      x = Math.max(0, Math.min(dispW - w, x + dx));
+      y = Math.max(0, Math.min(dispH - h, y + dy));
+    } else {
+      if (dragMode.includes('e')) w = Math.max(minS, Math.min(dispW - x, w + dx));
+      if (dragMode.includes('s')) h = Math.max(minS, Math.min(dispH - y, h + dy));
+      if (dragMode.includes('w')) {
+        const nx = Math.max(0, Math.min(x + w - minS, x + dx));
+        w = w + (x - nx); x = nx;
+      }
+      if (dragMode.includes('n')) {
+        const ny = Math.max(0, Math.min(y + h - minS, y + dy));
+        h = h + (y - ny); y = ny;
+      }
+    }
+    cropRect = { x, y, w, h };
+    syncCropBoxDOM();
+  });
+  box.addEventListener('pointerup', () => { dragMode = null; });
+  box.addEventListener('pointercancel', () => { dragMode = null; });
+})();
+
+function applyCrop() {
+  if (!cropImg || !cropTarget) return;
+  const rad = cropAngle * Math.PI / 180;
+  const sin = Math.abs(Math.sin(rad)), cos = Math.abs(Math.cos(rad));
+  const fullW = Math.round(cropImg.width * cos + cropImg.height * sin);
+  const fullH = Math.round(cropImg.width * sin + cropImg.height * cos);
+  const fullC = document.createElement('canvas');
+  fullC.width = fullW; fullC.height = fullH;
+  const fctx = fullC.getContext('2d');
+  fctx.translate(fullW / 2, fullH / 2);
+  fctx.rotate(rad);
+  fctx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
+
+  const rx = cropRect.x / dispW, ry = cropRect.y / dispH;
+  const rw = cropRect.w / dispW, rh = cropRect.h / dispH;
+  const cx = Math.max(0, Math.round(rx * fullW));
+  const cy = Math.max(0, Math.round(ry * fullH));
+  const cw = Math.max(10, Math.min(fullW - cx, Math.round(rw * fullW)));
+  const ch = Math.max(10, Math.min(fullH - cy, Math.round(rh * fullH)));
+
+  const maxDim = 1920;
+  let outW = cw, outH = ch;
+  if (outW > maxDim || outH > maxDim) {
+    if (outW >= outH) { outH = Math.round(outH * maxDim / outW); outW = maxDim; }
+    else { outW = Math.round(outW * maxDim / outH); outH = maxDim; }
+  }
+  const outC = document.createElement('canvas');
+  outC.width = outW; outC.height = outH;
+  outC.getContext('2d').drawImage(fullC, cx, cy, cw, ch, 0, 0, outW, outH);
+  const finalUrl = outC.toDataURL('image/jpeg', 0.88);
+
+  state['line'+cropTarget.lineNum][cropTarget.idx].photos[cropTarget.sec][cropTarget.pi].dataUrl = finalUrl;
+  renderLine(cropTarget.lineNum);
+  requestCloseModal('crop');
+  saveState();
+  showToast('Crop applied');
+}
+
+// ================= SETTINGS MODAL =================
+function openSettings() {
+  document.getElementById('set-to').value = settings.to;
+  document.getElementById('set-cc').value = settings.cc;
+  document.getElementById('set-woPrefix').value = settings.woPrefix;
+  document.getElementById('set-t1').value = settings.temp1;
+  document.getElementById('set-t2').value = settings.temp2;
+  document.getElementById('set-tlim').value = settings.tempLimit;
+  document.getElementById('set-codes').value = settings.codes.join(', ');
+  document.getElementById('set-prodPrefixes').value = settings.prodPrefixes.join(', ');
+  document.getElementById('set-lotPrefixes').value = settings.lotPrefixes.join(', ');
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === settings.theme));
+  const modal = document.getElementById('settingsModal');
+  if (!modal.classList.contains('open')) {
+    modal.classList.add('open');
+    pushModalState('settings');
+  }
+}
+function pickTheme(t) {
+  settings.theme = t;
+  applyTheme(t);
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
+}
+function saveSettingsModal() {
+  const split = id => document.getElementById(id).value.split(',').map(s=>s.trim()).filter(Boolean);
+  settings.to = document.getElementById('set-to').value.trim();
+  settings.cc = document.getElementById('set-cc').value.trim();
+  settings.woPrefix = document.getElementById('set-woPrefix').value.trim() || 'PRD26-0';
+  settings.temp1 = document.getElementById('set-t1').value.trim() || '275';
+  settings.temp2 = document.getElementById('set-t2').value.trim() || '240';
+  settings.tempLimit = document.getElementById('set-tlim').value.trim() || '230 - 275';
+  settings.codes = split('set-codes');
+  settings.prodPrefixes = split('set-prodPrefixes');
+  settings.lotPrefixes = split('set-lotPrefixes');
+  localStorage.setItem('qc_summary_settings_v5', JSON.stringify(settings));
+  state.to = settings.to;
+  state.cc = settings.cc;
+  state.sealing.t1 = settings.temp1;
+  state.sealing.t2 = settings.temp2;
+  state.sealing.limit = settings.tempLimit;
+  renderAllGeneral();
+  renderLine(1); renderLine(2);
+  saveState();
+  requestCloseModal('settings');
+  showToast('Settings saved permanently');
+}
+function resetSettingsDefaults() {
+  if (!confirm('Restore default settings?')) return;
+  settings = { ...DEFAULT_SETTINGS };
+  localStorage.setItem('qc_summary_settings_v5', JSON.stringify(settings));
+  applyTheme(settings.theme);
+  openSettings();
+  showToast('Defaults restored');
+}
+
+function confirmReset() {
+  if (!confirm('Reset all report fields and photos? (Settings will be kept)')) return;
+  state = createDefaultState();
+  selectedTray = null;
+  tabScrollPos.general = 0; tabScrollPos.line1 = 0; tabScrollPos.line2 = 0;
+  renderAllGeneral();
+  renderLine(1); renderLine(2);
+  switchTab('general', false);
+  window.scrollTo(0, 0);
+  saveState();
+  showToast('Report reset');
+}
+
+// ================= EMAIL HTML & EML BUILDER =================
+function esc(s) {
+  return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function fmtDateDot(iso) {
+  if (!iso) return '';
+  const [y,m,d] = iso.split('-');
+  return `${d}.${m}.${y}`;
+}
+
+function buildReport(forEML = false) {
+  const dateDot = fmtDateDot(state.date);
+  const shiftWord = state.shift === 'DAY' ? 'Day' : 'Night';
+  const shiftUpper = state.shift === 'DAY' ? 'DAY SHIFT' : 'NIGHT SHIFT';
+  const subject = `QC DAILY SUMMARY REPORT (${shiftUpper}) - (${dateDot}) OPRP & CCP VERIFICATION`;
+  const toStr = (state.to ?? settings.to ?? '').trim();
+  const ccStr = (state.cc ?? settings.cc ?? '').trim();
+
+  const attachments = [];
+  let imgCounter = 1;
+  const imgSrc = (dataUrl) => {
+    if (!forEML) return dataUrl;
+    const cid = `img${String(imgCounter++).padStart(3,'0')}@qcreport`;
+    const b64 = dataUrl.split(',')[1] || '';
+    attachments.push({ cid, b64, name: cid.split('@')[0] + '.jpg' });
+    return `cid:${cid}`;
+  };
+
+  const F_BASE = `font-family:'Times New Roman',serif; font-size:13pt;`;
+  // Outlook desktop (Word engine) requires percentage line-height (150%) and pt margins
+  const F = `${F_BASE} color:#242424; line-height:150%;`;
+  const LI_STYLE = `${F} margin-top:0pt; margin-bottom:4pt;`;
+  const SEC_P = `margin-top:0pt; margin-bottom:6pt; font-weight:bold; ${F}`;
+  const SPACER_P = `<p style="margin:0pt; line-height:150%; font-size:10pt;">&nbsp;</p>`;
+  // Compact data cell (tight row height, no extra paragraph spacing)
+  const TD = `border:1px solid #000; padding:2pt 6pt; text-align:center; ${F_BASE} color:#242424; line-height:105%;`;
+  // Header cell untouched
+  const TH = `border:1px solid #000; padding:5pt 7pt; text-align:center; font-weight:bold; ${F_BASE} color:#242424; line-height:125%;`;
+
+  const active1 = state.activeLines[1], active2 = state.activeLines[2];
+  const actList = [];
+  if (active1) actList.push(1);
+  if (active2) actList.push(2);
+
+  // 1. Batching, Weighing and Labelling
+  const opLines = [];
+  const cleanOps = arr => (arr || []).map(s=>s.trim()).filter(s => s && s !== settings.woPrefix);
+  const bArr = cleanOps(state.ops.batching);
+  const wArr = cleanOps(state.ops.weighing);
+  const lArr = cleanOps(state.ops.labelling);
+  if (bArr.length) opLines.push(`Batching is done for work order: ${esc(bArr.join(', '))}`);
+  if (wArr.length) opLines.push(`Weighing is done for work order: ${esc(wArr.join(', '))}`);
+  if (lArr.length) opLines.push(`Labelling is done for work order: ${esc(lArr.join(', '))}`);
+  const opHtml = opLines.length
+    ? `<ul style="margin:4pt 0pt 8pt 20pt; padding-left:16pt;">${opLines.map(l => `<li style="${LI_STYLE}">${l}</li>`).join('')}</ul>`
+    : `<ul style="margin:4pt 0pt 8pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">Nil</li></ul>`;
+
+  // 3. MD rows (compact data rows)
+  const mdRows = actList.map(n => {
+    const m = state.md['l'+n];
+    return `<tr>
+      <td style="${TD} font-weight:bold;">${n}</td>
+      <td style="${TD}">${esc(m.ok)}</td>
+      <td style="${TD}">${esc(m.rej)}</td>
+      <td style="${TD}">${esc(m.re5)}</td>
+      <td style="${TD}">${esc(m.rem)}</td>
+      <td style="${TD}">${esc(m.tot)}</td>
+    </tr>`;
+  }).join('');
+
+  // 4. Sealing Temp rows (compact data rows)
+  const sealTempRows = actList.map(n => `
+    <tr>
+      <td style="${TD} font-weight:bold;">${n}</td>
+      <td style="${TD} font-weight:bold;">${esc(state.sealing['t'+n])}</td>
+      <td style="${TD} font-weight:bold;">${esc(state.sealing.limit)}</td>
+    </tr>`).join('');
+
+  // 4b. Sealing Description table
+  const sealDescRows = actList.map(n => {
+    const wos = state['line'+n];
+    if (!wos.length) return '';
+    return wos.map((wo, wi) => {
+      const codeStr = wo.code.trim() ? ` (${esc(wo.code.trim())})` : '';
+      const lotStr = wo.lotNo.trim() ? `${esc(wo.lotNo.trim())}B ...` : '';
+      const descHtml = `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%; white-space:nowrap;">W/O: ${esc(wo.woNo.trim())}${codeStr}</p>`
+        + `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%;">${esc(wo.prodLeft.trim())}</p>`
+        + (lotStr ? `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%; white-space:nowrap;">${lotStr}</p>` : '');
+      const photoHtml = (wo.photos.sealing || []).map(p =>
+        `<p style="margin:3pt 0pt; text-align:center;"><img src="${imgSrc(p.dataUrl)}" width="330" style="max-width:330px; height:auto; display:block; margin:0 auto;"></p>`
+      ).join('') || '&nbsp;';
+      const pr = (wo.prodRight || wo.prodLeft || '').trim();
+      const remHtml = `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%;">Sealing machine and seal condition during <b>${esc(pr)}</b> production is good.</p>`;
+      const lineCell = wi === 0
+        ? `<td rowspan="${wos.length}" style="${TD} font-weight:bold; vertical-align:middle; width:72px;">LINE ${n}</td>`
+        : '';
+      return `<tr>
+        ${lineCell}
+        <td style="${TD} text-align:left; vertical-align:middle; width:235px; padding:4pt 7pt;">${descHtml}</td>
+        <td style="${TD} text-align:center; vertical-align:middle; width:348px; padding:4pt 6pt;">${photoHtml}</td>
+        <td style="${TD} text-align:left; vertical-align:middle; width:265px; padding:4pt 7pt;">${remHtml}</td>
+      </tr>`;
+    }).join('');
+  }).join('');
+
+  // 5. FG Samples rows (compact single line per W/O)
+  const fgRows = actList.map(n => {
+    const lines = state['line'+n].map(formatFGSampleLine).filter(Boolean);
+    const cellContent = lines.length
+      ? lines.map(l => `<p style="margin:0pt; padding:1pt 0pt; ${F_BASE} line-height:115%; white-space:nowrap;">${esc(l)}</p>`).join('')
+      : `<p style="margin:0pt; ${F_BASE} line-height:115%;">Nil</p>`;
+    return `<tr>
+      <td style="${TD} font-weight:bold; width:75px; vertical-align:middle;">${n}</td>
+      <td style="${TD} padding:3pt 10pt; vertical-align:middle; white-space:nowrap;">${cellContent}</td>
+    </tr>`;
+  }).join('');
+
+  // Side-by-Side W/O Photo Tables (Red #EE0000 / Blue #00B0F0)
+  const buildSideBySidePhotos = (lineNum, sec, color) => {
+    const wosWithPhotos = state['line'+lineNum].filter(wo => (wo.photos[sec] || []).length > 0);
+    if (!wosWithPhotos.length) return '';
+    const hdrCells = wosWithPhotos.map(wo => {
+      const lbl = esc(wo.lotNo.trim() || wo.woNo.trim());
+      return `<td style="${F_BASE} padding:4pt 8pt; text-align:center; font-weight:bold; color:${color}; line-height:120%;"><span style="color:${color};">${lbl}</span></td>`;
+    }).join('');
+    const imgCells = wosWithPhotos.map(wo => {
+      const stack = wo.photos[sec].map(p =>
+        `<p style="margin:0pt 0pt 6pt 0pt; text-align:center;"><img src="${imgSrc(p.dataUrl)}" width="${sec==='weight'?250:195}" style="max-width:${sec==='weight'?250:195}px; height:auto; display:block; margin:0 auto;"></p>`
+      ).join('');
+      return `<td style="padding:4pt 8pt; text-align:center; vertical-align:top;">${stack}</td>`;
+    }).join('');
+    return `<table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 10pt 12pt;">
+      <tr>${hdrCells}</tr><tr>${imgCells}</tr>
+    </table>`;
+  };
+
+  // 6. FG Net Weight
+  const weightHtml = actList.map(n => {
+    const wts = [...new Set(state['line'+n].map(w => (w.weight || '25 kgs').trim()).filter(Boolean))];
+    const wtTxt = wts.length ? wts.join(' / ') : '25 kgs';
+    return `<ul style="margin:4pt 0pt 6pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">Line ${n} random bags net weight are within ${esc(wtTxt)}.</li></ul>`
+      + buildSideBySidePhotos(n, 'weight', '#EE0000');
+  }).join('');
+
+  // 7. Stencilling (Red #EE0000, vertical stack per W/O)
+  const stencilHtml = actList.map(n => {
+    const wosWithPhotos = state['line'+n].filter(wo => (wo.photos.stencil || []).length > 0);
+    if (!wosWithPhotos.length) {
+      return `<ul style="margin:4pt 0pt 6pt 20pt; padding-left:16pt;"><li style="font-weight:bold; ${LI_STYLE}">Line ${n} stencilling</li></ul>`;
+    }
+    const rows = wosWithPhotos.map(wo => {
+      const lbl = esc(wo.lotNo.trim() || wo.woNo.trim());
+      const imgs = wo.photos.stencil.map(p =>
+        `<p style="margin:4pt 0pt; text-align:center;"><img src="${imgSrc(p.dataUrl)}" width="680" style="max-width:680px; height:auto; display:block; margin:0 auto;"></p>`
+      ).join('');
+      return `<tr><td style="${F_BASE} padding:6pt 6pt 2pt 6pt; text-align:center; font-weight:bold; color:#EE0000; line-height:120%;"><span style="color:#EE0000;">${lbl}</span></td></tr>
+              <tr><td style="padding:2pt 6pt 8pt 6pt; text-align:center;">${imgs}</td></tr>`;
+    }).join('');
+    return `<ul style="margin:6pt 0pt 4pt 20pt; padding-left:16pt;"><li style="font-weight:bold; ${LI_STYLE}">Line ${n} stencilling</li></ul>
+      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:4pt 0pt 10pt 14pt; width:720px;">${rows}</table>`;
+  }).join('');
+
+  // 8. Paper Bag Code & Lot No.
+  const paperHtml = actList.map(n =>
+    `<ul style="margin:6pt 0pt 4pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">Line ${n} Paper bag code and Lot No.:</li></ul>`
+    + buildSideBySidePhotos(n, 'paper', '#00B0F0')
+  ).join('');
+
+  const hlLines = (state.highlights || 'Nil').split('\n').map(s=>s.trim()).filter(Boolean);
+  const hlHtml = `<ul style="margin:4pt 0pt 10pt 20pt; padding-left:16pt;">${(hlLines.length ? hlLines : ['Nil']).map(h => `<li style="${LI_STYLE}">${esc(h)}</li>`).join('')}</ul>`;
+
+  const bodyInner = `
+<div style="${F}">
+  <p style="margin:0pt 0pt 10pt 0pt; font-weight:bold; color:#000; ${F}">Dear Sirs,</p>
+  <p style="margin:0pt 0pt 8pt 0pt; ${F}">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Please be informed that, ${shiftWord} shift (${dateDot}) quality checking highlights on:</p>
+  <ol start="1" type="1" style="margin:6pt 0pt 10pt 54pt; padding-left:18pt; font-weight:bold; line-height:150%;">
+    <li style="font-weight:bold; ${LI_STYLE}">Batching &amp; Weighing (OPRP1)</li>
+    <li style="font-weight:bold; ${LI_STYLE}">Sifter Mesh</li>
+    <li style="font-weight:bold; ${LI_STYLE}">Metal Detector (CCP2) for passing the finished goods,</li>
+    <li style="font-weight:bold; ${LI_STYLE}">Sealing Conditions (OPRP3)</li>
+    <li style="font-weight:bold; ${LI_STYLE}">Finished Goods Samples</li>
+    <li style="font-weight:bold; ${LI_STYLE}">FG Weight and Average net weight,</li>
+    <li style="font-weight:bold; ${LI_STYLE}">Stencilling</li>
+    <li style="font-weight:bold; ${LI_STYLE}">Paper bag code and Lot no.</li>
+  </ol>
+  <p style="margin:0pt 0pt 12pt 18pt; ${F}">Are verified.</p>
+
+  <p style="margin:8pt 0pt 4pt 0pt; font-weight:bold; font-family:Calibri,Arial,sans-serif; font-size:12pt; color:#000; line-height:150%;">HIGHLIGHTS:</p>
+  ${hlHtml}
+
+  <ol start="1" type="1" style="margin:10pt 0pt 0pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>Batching, Weighing and Labelling:</u></p>
+      ${opHtml}
+    </li>
+
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>Sifter mesh checking on shift start:</u></p>
+      <ul style="margin:4pt 0pt 8pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">${esc(state.sifter.summary)}</li></ul>
+      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 12pt;">
+        <tr><th style="${TH} width:65px;">Line</th><th style="${TH} width:110px;">Time</th><th style="${TH} width:130px;">IF Checked - ✓</th></tr>
+        <tr><td style="${TD} font-weight:bold;">1</td><td style="${TD}">${esc(state.sifter.t1)}</td><td style="${TD}">✓</td></tr>
+        <tr><td style="${TD} font-weight:bold;">2</td><td style="${TD}">${esc(state.sifter.t2)}</td><td style="${TD}">✓</td></tr>
+      </table>
+      ${SPACER_P}
+    </li>
+
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>Metal Detector (CCP2):</u></p>
+      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 12pt;">
+        <tr>
+          <th style="${TH} width:60px;">Line</th>
+          <th style="${TH} width:110px;">Functioning properly?<br>( ✓ / x )</th>
+          <th style="${TH} width:110px;">Qty of bags rejected by MD</th>
+          <th style="${TH} width:155px;">Qty of bags rejected after repassing 5x through both lines' MD</th>
+          <th style="${TH} width:85px;">Remarks</th>
+          <th style="${TH} width:105px;">Total bags rejected</th>
+        </tr>
+        ${mdRows}
+      </table>
+      ${SPACER_P}
+    </li>
+
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>Sealing Conditions (OPRP3):</u></p>
+      <p style="margin:4pt 0pt 8pt 12pt; ${F}">Below are the results for your kind review.</p>
+      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 0pt 12pt;">
+        <tr>
+          <th style="${TH} width:65px;">Line</th>
+          <th style="${TH} width:175px;">Actual Temperature (°C)</th>
+          <th style="${TH} width:175px;">Temperature Limit (°C)</th>
+        </tr>
+        ${sealTempRows}
+      </table>
+      ${SPACER_P}
+      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:0pt 0pt 6pt 12pt; width:900px;">
+        <tr>
+          <th colspan="2" style="${TH}">DESCRIPTION</th>
+          <th style="${TH}">SEALING DESCRIPTIONS</th>
+          <th style="${TH}">REMARKS</th>
+        </tr>
+        ${sealDescRows}
+      </table>
+      ${SPACER_P}
+    </li>
+
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>Finished Goods Samples (Odour, Colour, Texture – Inspection):</u></p>
+      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 12pt; min-width:680px;">
+        <tr><th style="${TH} width:75px;">Line</th><th style="${TH} min-width:605px;">Remarks</th></tr>
+        ${fgRows}
+      </table>
+      ${SPACER_P}
+    </li>
+
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>FG Net Weight:</u></p>
+      ${weightHtml}
+    </li>
+
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>Stencilling:</u></p>
+      ${stencilHtml}
+    </li>
+
+    <li style="${LI_STYLE} margin-bottom:10pt;">
+      <p style="${SEC_P}"><u>Paper Bag Code and Lot No.:</u></p>
+      ${paperHtml}
+    </li>
+  </ol>
+
+  <p style="margin:14pt 0pt 0pt 0pt; font-weight:bold; font-family:Calibri,Arial,sans-serif; font-size:12pt; color:#000; line-height:150%;">Thank You,</p>
+</div>`;
+
+  const outlookStyles = `<style>
+    body { font-family:'Times New Roman',serif; font-size:13pt; color:#242424; line-height:150%; background:#ffffff; margin:16px; }
+    p { margin-top:0pt; margin-bottom:8pt; line-height:150%; }
+    li { line-height:150%; margin-top:0pt; margin-bottom:4pt; }
+    td p, th p { margin:0pt; }
+  </style>`;
+  const fullHtml = `<!DOCTYPE html><html><head><meta charset="utf-8">${outlookStyles}</head><body style="background:#ffffff; margin:16px; font-family:'Times New Roman',serif; font-size:13pt; line-height:150%;">${bodyInner}</body></html>`;
+  return { subject, toStr, ccStr, bodyInner, fullHtml, attachments };
+}
+
+function buildEMLString() {
+  const { subject, toStr, ccStr, fullHtml, attachments } = buildReport(true);
+  const boundary = '----=_QC_REPORT_' + Date.now();
+  const wrap76 = s => s.replace(/.{1,76}/g, '$&\r\n');
+  const htmlB64 = wrap76(btoa(unescape(encodeURIComponent(fullHtml))));
+
+  let eml = `MIME-Version: 1.0\r\n`;
+  if (toStr) eml += `To: ${toStr}\r\n`;
+  if (ccStr) eml += `Cc: ${ccStr}\r\n`;
+  eml += `Subject: ${subject}\r\n`;
+  eml += `X-Unsent: 1\r\n`;
+  eml += `Content-Type: multipart/related; boundary="${boundary}"\r\n\r\n`;
+  eml += `--${boundary}\r\n`;
+  eml += `Content-Type: text/html; charset="utf-8"\r\n`;
+  eml += `Content-Transfer-Encoding: base64\r\n\r\n`;
+  eml += `${htmlB64}\r\n`;
+
+  attachments.forEach(a => {
+    eml += `--${boundary}\r\n`;
+    eml += `Content-Type: image/jpeg; name="${a.name}"\r\n`;
+    eml += `Content-ID: <${a.cid}>\r\n`;
+    eml += `Content-Transfer-Encoding: base64\r\n`;
+    eml += `Content-Disposition: inline; filename="${a.name}"\r\n\r\n`;
+    eml += `${wrap76(a.b64)}\r\n`;
+  });
+
+  eml += `--${boundary}--\r\n`;
+  const fileName = `QC_Summary_${state.shift}_${fmtDateDot(state.date)}.eml`;
+  return { eml, fileName };
+}
+
+function updateEMLSizeBadge() {
+  try {
+    const { eml } = buildEMLString();
+    const bytes = new Blob([eml]).size;
+    const txt = bytes >= 1048576 ? (bytes / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(bytes / 1024)) + ' KB';
+    document.getElementById('emlSizeBadge').textContent = 'EML: ' + txt;
+  } catch {}
+}
+
+// ================= FIT-WIDTH + PINCH-ZOOM PREVIEW =================
+let previewScale = 1;
+let fitScale = 1;
+
+function applyPreviewScale(s) {
+  previewScale = Math.max(0.25, Math.min(2.5, s));
+  const wrap = document.getElementById('previewScaleWrap');
+  const sizer = document.getElementById('previewSizer');
+  wrap.style.transform = `scale(${previewScale})`;
+  const h = wrap.offsetHeight || 1200;
+  sizer.style.width = Math.ceil(980 * previewScale) + 'px';
+  sizer.style.height = Math.ceil(h * previewScale) + 'px';
+  document.getElementById('zoomPctBtn').textContent =
+    Math.abs(previewScale - fitScale) < 0.02 ? 'Fit' : Math.round(previewScale * 100) + '%';
+}
+
+function fitPreviewWidth() {
+  const sc = document.getElementById('previewScroll');
+  const availW = Math.max(280, sc.clientWidth - 20);
+  fitScale = Math.min(1, availW / 980);
+  applyPreviewScale(fitScale);
+  sc.scrollTo(0, 0);
+}
+
+function stepPreviewZoom(delta) { applyPreviewScale(previewScale + delta); }
+
+function openPreview() {
+  const { subject, toStr, ccStr, bodyInner } = buildReport(false);
+  let hdr = `<div><strong>Subject:</strong> ${esc(subject)}</div>`;
+  if (toStr) hdr += `<div><strong>To:</strong> ${esc(toStr)}</div>`;
+  if (ccStr) hdr += `<div><strong>Cc:</strong> ${esc(ccStr)}</div>`;
+  document.getElementById('previewSubject').innerHTML = hdr;
+  document.getElementById('previewBody').innerHTML = bodyInner;
+  const modal = document.getElementById('previewModal');
+  if (!modal.classList.contains('open')) {
+    modal.classList.add('open');
+    pushModalState('preview');
+  }
+  requestAnimationFrame(() => {
+    fitPreviewWidth();
+    setTimeout(() => applyPreviewScale(previewScale), 120);
+  });
+}
+
+(function initPreviewZoomGestures() {
+  const sc = document.getElementById('previewScroll');
+  let startDist = 0, startScale = 1, lastTap = 0;
+  const dist = (t1, t2) => Math.hypot(t2.clientX - t1.clientX, t2.clientY - t1.clientY);
+
+  sc.addEventListener('touchstart', e => {
+    if (e.touches.length === 2) {
+      startDist = dist(e.touches[0], e.touches[1]);
+      startScale = previewScale;
+    } else if (e.touches.length === 1) {
+      const now = Date.now();
+      if (now - lastTap < 280) {
+        e.preventDefault();
+        if (Math.abs(previewScale - fitScale) < 0.05) applyPreviewScale(1);
+        else fitPreviewWidth();
+      }
+      lastTap = now;
+    }
+  }, { passive: false });
+
+  sc.addEventListener('touchmove', e => {
+    if (e.touches.length === 2 && startDist > 0) {
+      e.preventDefault();
+      const curDist = dist(e.touches[0], e.touches[1]);
+      applyPreviewScale(startScale * (curDist / startDist));
+    }
+  }, { passive: false });
+
+  sc.addEventListener('touchend', e => { if (e.touches.length < 2) startDist = 0; });
+  window.addEventListener('resize', () => {
+    if (document.getElementById('previewModal').classList.contains('open')) fitPreviewWidth();
+  });
+})();
+
+function downloadEML() {
+  const { eml, fileName } = buildEMLString();
+  const blob = new Blob([eml], { type: 'message/rfc822' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = fileName;
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  showToast('Downloaded ' + fileName);
+}
+
+// ================= BOOT =================
+(async function init() {
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js').catch(()=>{});
+  }
+  try { history.replaceState({ tab: 'general' }, ''); } catch {}
+  const saved = await idbGet('reportState');
+  if (saved && saved.date) {
+    state = saved;
+    if (state.to === undefined) state.to = settings.to;
+    if (state.cc === undefined) state.cc = settings.cc;
+    ['line1','line2'].forEach(lk => {
+      (state[lk] || []).forEach(wo => { if (!wo.tray) wo.tray = []; });
+    });
+  }
+  renderAllGeneral();
+  renderLine(1);
+  renderLine(2);
+  updateEMLSizeBadge();
+})();
+</script>
 </body>
 </html>
