@@ -1821,8 +1821,8 @@ function buildReport(forEML = false) {
   if (wArr.length) opLines.push(`Weighing is done for work order: ${esc(wArr.join(', '))}`);
   if (lArr.length) opLines.push(`Labelling is done for work order: ${esc(lArr.join(', '))}`);
   const opHtml = opLines.length
-    ? `<ul style="margin:4pt 0pt 8pt 20pt; padding-left:16pt;">${opLines.map(l => `<li style="${LI_STYLE}">${l}</li>`).join('')}</ul>`
-    : `<ul style="margin:4pt 0pt 8pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">Nil</li></ul>`;
+    ? `<ul style="margin:4pt 0pt 8pt 36pt; padding-left:16pt;">${opLines.map(l => `<li style="${LI_STYLE}">${l}</li>`).join('')}</ul>`
+    : `<ul style="margin:4pt 0pt 8pt 36pt; padding-left:16pt;"><li style="${LI_STYLE}">Nil</li></ul>`;
 
   // 3. MD rows (compact data rows)
   const mdRows = actList.map(n => {
@@ -1898,7 +1898,7 @@ function buildReport(forEML = false) {
       ).join('');
       return `<td style="padding:4pt 8pt; text-align:center; vertical-align:top;">${stack}</td>`;
     }).join('');
-    return `<table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 10pt 12pt;">
+    return `<table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 10pt 32pt;">
       <tr>${hdrCells}</tr><tr>${imgCells}</tr>
     </table>`;
   };
@@ -1907,7 +1907,7 @@ function buildReport(forEML = false) {
   const weightHtml = actList.map(n => {
     const wts = [...new Set(state['line'+n].map(w => (w.weight || '25 kgs').trim()).filter(Boolean))];
     const wtTxt = wts.length ? wts.join(' / ') : '25 kgs';
-    return `<ul style="margin:4pt 0pt 6pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">Line ${n} random bags net weight are within ${esc(wtTxt)}.</li></ul>`
+    return `<ul style="margin:4pt 0pt 6pt 36pt; padding-left:16pt;"><li style="${LI_STYLE}">Line ${n} random bags net weight are within ${esc(wtTxt)}.</li></ul>`
       + buildSideBySidePhotos(n, 'weight', '#EE0000');
   }).join('');
 
@@ -1915,7 +1915,7 @@ function buildReport(forEML = false) {
   const stencilHtml = actList.map(n => {
     const wosWithPhotos = state['line'+n].filter(wo => (wo.photos.stencil || []).length > 0);
     if (!wosWithPhotos.length) {
-      return `<ul style="margin:4pt 0pt 6pt 20pt; padding-left:16pt;"><li style="font-weight:bold; ${LI_STYLE}">Line ${n} stencilling</li></ul>`;
+      return `<ul style="margin:4pt 0pt 6pt 36pt; padding-left:16pt;"><li style="font-weight:bold; ${LI_STYLE}">Line ${n} stencilling</li></ul>`;
     }
     const rows = wosWithPhotos.map(wo => {
       const lbl = esc(wo.lotNo.trim() || wo.woNo.trim());
@@ -1925,13 +1925,13 @@ function buildReport(forEML = false) {
       return `<tr><td style="${F_BASE} padding:6pt 6pt 2pt 6pt; text-align:center; font-weight:bold; color:#EE0000; line-height:120%;"><span style="color:#EE0000;">${lbl}</span></td></tr>
               <tr><td style="padding:2pt 6pt 8pt 6pt; text-align:center;">${imgs}</td></tr>`;
     }).join('');
-    return `<ul style="margin:6pt 0pt 4pt 20pt; padding-left:16pt;"><li style="font-weight:bold; ${LI_STYLE}">Line ${n} stencilling</li></ul>
-      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:4pt 0pt 10pt 14pt; width:720px;">${rows}</table>`;
+    return `<ul style="margin:6pt 0pt 4pt 36pt; padding-left:16pt;"><li style="font-weight:bold; ${LI_STYLE}">Line ${n} stencilling</li></ul>
+      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:4pt 0pt 10pt 32pt; width:720px;">${rows}</table>`;
   }).join('');
 
   // 8. Paper Bag Code & Lot No.
   const paperHtml = actList.map(n =>
-    `<ul style="margin:6pt 0pt 4pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">Line ${n} Paper bag code and Lot No.:</li></ul>`
+    `<ul style="margin:6pt 0pt 4pt 36pt; padding-left:16pt;"><li style="${LI_STYLE}">Line ${n} Paper bag code and Lot No.:</li></ul>`
     + buildSideBySidePhotos(n, 'paper', '#00B0F0')
   ).join('');
 
@@ -1957,86 +1957,84 @@ function buildReport(forEML = false) {
   <p style="margin:8pt 0pt 4pt 0pt; font-weight:bold; font-family:Calibri,Arial,sans-serif; font-size:12pt; color:#000; line-height:150%;">HIGHLIGHTS:</p>
   ${hlHtml}
 
-  <ol start="1" type="1" style="margin:10pt 0pt 0pt 18pt; padding-left:18pt; line-height:150%;">
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>Batching, Weighing and Labelling:</u></p>
-      ${opHtml}
-    </li>
-
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>Sifter mesh checking on shift start:</u></p>
-      <ul style="margin:4pt 0pt 8pt 20pt; padding-left:16pt;"><li style="${LI_STYLE}">${esc(state.sifter.summary)}</li></ul>
-      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 12pt;">
-        <tr><th style="${TH} width:65px;">Line</th><th style="${TH} width:110px;">Time</th><th style="${TH} width:130px;">IF Checked - ✓</th></tr>
-        <tr><td style="${TD} font-weight:bold;">1</td><td style="${TD}">${esc(state.sifter.t1)}</td><td style="${TD}">✓</td></tr>
-        <tr><td style="${TD} font-weight:bold;">2</td><td style="${TD}">${esc(state.sifter.t2)}</td><td style="${TD}">✓</td></tr>
-      </table>
-      ${SPACER_P}
-    </li>
-
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>Metal Detector (CCP2):</u></p>
-      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 12pt;">
-        <tr>
-          <th style="${TH} width:60px;">Line</th>
-          <th style="${TH} width:110px;">Functioning properly?<br>( ✓ / x )</th>
-          <th style="${TH} width:110px;">Qty of bags rejected by MD</th>
-          <th style="${TH} width:155px;">Qty of bags rejected after repassing 5x through both lines' MD</th>
-          <th style="${TH} width:85px;">Remarks</th>
-          <th style="${TH} width:105px;">Total bags rejected</th>
-        </tr>
-        ${mdRows}
-      </table>
-      ${SPACER_P}
-    </li>
-
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>Sealing Conditions (OPRP3):</u></p>
-      <p style="margin:4pt 0pt 8pt 12pt; ${F}">Below are the results for your kind review.</p>
-      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 0pt 12pt;">
-        <tr>
-          <th style="${TH} width:65px;">Line</th>
-          <th style="${TH} width:175px;">Actual Temperature (°C)</th>
-          <th style="${TH} width:175px;">Temperature Limit (°C)</th>
-        </tr>
-        ${sealTempRows}
-      </table>
-      ${SPACER_P}
-      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:0pt 0pt 6pt 12pt; width:900px;">
-        <tr>
-          <th colspan="2" style="${TH}">DESCRIPTION</th>
-          <th style="${TH}">SEALING DESCRIPTIONS</th>
-          <th style="${TH}">REMARKS</th>
-        </tr>
-        ${sealDescRows}
-      </table>
-      ${SPACER_P}
-    </li>
-
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>Finished Goods Samples (Odour, Colour, Texture – Inspection):</u></p>
-      <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 12pt; min-width:680px;">
-        <tr><th style="${TH} width:75px;">Line</th><th style="${TH} min-width:605px;">Remarks</th></tr>
-        ${fgRows}
-      </table>
-      ${SPACER_P}
-    </li>
-
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>FG Net Weight:</u></p>
-      ${weightHtml}
-    </li>
-
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>Stencilling:</u></p>
-      ${stencilHtml}
-    </li>
-
-    <li style="${LI_STYLE} margin-bottom:10pt;">
-      <p style="${SEC_P}"><u>Paper Bag Code and Lot No.:</u></p>
-      ${paperHtml}
-    </li>
+  <ol start="1" type="1" style="margin:12pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>Batching, Weighing and Labelling:</u></li>
   </ol>
+  ${opHtml}
+
+  <ol start="2" type="1" style="margin:12pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>Sifter mesh checking on shift start:</u></li>
+  </ol>
+  <ul style="margin:4pt 0pt 8pt 36pt; padding-left:16pt;"><li style="${LI_STYLE}">${esc(state.sifter.summary)}</li></ul>
+  <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 36pt;">
+    <tr><th style="${TH} width:65px;">Line</th><th style="${TH} width:110px;">Time</th><th style="${TH} width:130px;">IF Checked - ✓</th></tr>
+    <tr><td style="${TD} font-weight:bold;">1</td><td style="${TD}">${esc(state.sifter.t1)}</td><td style="${TD}">✓</td></tr>
+    <tr><td style="${TD} font-weight:bold;">2</td><td style="${TD}">${esc(state.sifter.t2)}</td><td style="${TD}">✓</td></tr>
+  </table>
+  ${SPACER_P}
+
+  <ol start="3" type="1" style="margin:6pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>Metal Detector (CCP2):</u></li>
+  </ol>
+  <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 36pt;">
+    <tr>
+      <th style="${TH} width:60px;">Line</th>
+      <th style="${TH} width:110px;">Functioning properly?<br>( ✓ / x )</th>
+      <th style="${TH} width:110px;">Qty of bags rejected by MD</th>
+      <th style="${TH} width:155px;">Qty of bags rejected after repassing 5x through both lines' MD</th>
+      <th style="${TH} width:85px;">Remarks</th>
+      <th style="${TH} width:105px;">Total bags rejected</th>
+    </tr>
+    ${mdRows}
+  </table>
+  ${SPACER_P}
+
+  <ol start="4" type="1" style="margin:6pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>Sealing Conditions (OPRP3):</u></li>
+  </ol>
+  <p style="margin:4pt 0pt 8pt 36pt; ${F}">Below are the results for your kind review.</p>
+  <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 0pt 36pt;">
+    <tr>
+      <th style="${TH} width:65px;">Line</th>
+      <th style="${TH} width:175px;">Actual Temperature (°C)</th>
+      <th style="${TH} width:175px;">Temperature Limit (°C)</th>
+    </tr>
+    ${sealTempRows}
+  </table>
+  ${SPACER_P}
+  <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:0pt 0pt 6pt 36pt; width:900px;">
+    <tr>
+      <th colspan="2" style="${TH}">DESCRIPTION</th>
+      <th style="${TH}">SEALING DESCRIPTIONS</th>
+      <th style="${TH}">REMARKS</th>
+    </tr>
+    ${sealDescRows}
+  </table>
+  ${SPACER_P}
+
+  <ol start="5" type="1" style="margin:6pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>Finished Goods Samples (Odour, Colour, Texture – Inspection):</u></li>
+  </ol>
+  <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:6pt 0pt 6pt 36pt; min-width:680px;">
+    <tr><th style="${TH} width:75px;">Line</th><th style="${TH} min-width:605px;">Remarks</th></tr>
+    ${fgRows}
+  </table>
+  ${SPACER_P}
+
+  <ol start="6" type="1" style="margin:6pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>FG Net Weight:</u></li>
+  </ol>
+  ${weightHtml}
+
+  <ol start="7" type="1" style="margin:12pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>Stencilling:</u></li>
+  </ol>
+  ${stencilHtml}
+
+  <ol start="8" type="1" style="margin:12pt 0pt 4pt 18pt; padding-left:18pt; line-height:150%;">
+    <li style="font-weight:bold; ${F} margin:0pt;"><u>Paper Bag Code and Lot No.:</u></li>
+  </ol>
+  ${paperHtml}
 
   <p style="margin:14pt 0pt 0pt 0pt; font-weight:bold; font-family:Calibri,Arial,sans-serif; font-size:12pt; color:#000; line-height:150%;">Thank You,</p>
 </div>`;
