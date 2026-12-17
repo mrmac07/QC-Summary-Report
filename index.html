@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#0f5132">
+<meta name="theme-color" content="#0f766e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="QC Summary Report">
@@ -12,113 +12,157 @@
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
-  /* ================= 6 CURATED DESIGNER THEMES ================= */
+  /* ================= 12 CURATED iOS-INSPIRED THEMES ================= */
   :root, [data-theme="emerald"] {
-    --primary: #0f766e; --primary-dark: #115e59; --primary-light: #e6f4f1; --primary-glow: rgba(15,118,110,0.16);
-    --header-bg: linear-gradient(135deg, #0d4a45 0%, #0f766e 100%);
-    --bg: #f4f7f6; --card: #ffffff; --surface: #f8faf9; --text: #111827; --muted: #64748b;
-    --border: #e2e8e6; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
-    --radius: 14px; --shadow: 0 2px 10px rgba(15,23,42,0.05);
+    --primary: #059669; --primary-dark: #047857; --primary-soft: rgba(5,150,105,0.11); --primary-glow: rgba(5,150,105,0.22);
+    --bg: #f2f4f7; --card: #ffffff; --surface: #f4f6f8; --text: #111827; --muted: #6b7280;
+    --border: rgba(15,23,42,0.08); --input-bg: #f8fafc; --danger: #ef4444; --danger-bg: rgba(239,68,68,0.10);
+    --topbar-bg: rgba(255,255,255,0.88); --topbar-text: #111827;
+    --radius: 16px; --shadow: 0 1px 3px rgba(15,23,42,0.05), 0 4px 14px rgba(15,23,42,0.03);
   }
   [data-theme="ocean"] {
-    --primary: #0369a1; --primary-dark: #075985; --primary-light: #e6f2fa; --primary-glow: rgba(3,105,161,0.16);
-    --header-bg: linear-gradient(135deg, #0f2942 0%, #0369a1 100%);
-    --bg: #f3f6f9; --card: #ffffff; --surface: #f8fafc; --text: #0f172a; --muted: #64748b;
-    --border: #dde6ee; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+    --primary: #0284c7; --primary-dark: #0369a1; --primary-soft: rgba(2,132,199,0.11); --primary-glow: rgba(2,132,199,0.22);
+    --bg: #f1f5f9; --card: #ffffff; --surface: #f4f7fb; --text: #0f172a; --muted: #64748b;
+    --border: rgba(15,23,42,0.08); --input-bg: #f8fafc; --topbar-bg: rgba(255,255,255,0.88); --topbar-text: #0f172a;
   }
   [data-theme="indigo"] {
-    --primary: #4338ca; --primary-dark: #3730a3; --primary-light: #ecebfe; --primary-glow: rgba(67,56,202,0.16);
-    --header-bg: linear-gradient(135deg, #1e1b4b 0%, #4338ca 100%);
-    --bg: #f5f5fa; --card: #ffffff; --surface: #f9f9fd; --text: #111827; --muted: #64748b;
-    --border: #e2e3f0; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+    --primary: #4f46e5; --primary-dark: #4338ca; --primary-soft: rgba(79,70,229,0.11); --primary-glow: rgba(79,70,229,0.22);
+    --bg: #f3f4f8; --card: #ffffff; --surface: #f6f7fb; --text: #111827; --muted: #6b7280;
+    --border: rgba(15,23,42,0.08); --input-bg: #f8f9fc; --topbar-bg: rgba(255,255,255,0.88); --topbar-text: #111827;
   }
-  [data-theme="stone"] {
-    --primary: #b45309; --primary-dark: #92400e; --primary-light: #fef3e2; --primary-glow: rgba(180,83,9,0.16);
-    --header-bg: linear-gradient(135deg, #451a03 0%, #92400e 100%);
-    --bg: #f7f5f2; --card: #ffffff; --surface: #fbfaf8; --text: #1c1917; --muted: #78716c;
-    --border: #e7e2da; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+  [data-theme="sand"] {
+    --primary: #c2410c; --primary-dark: #9a3412; --primary-soft: rgba(194,65,12,0.10); --primary-glow: rgba(194,65,12,0.20);
+    --bg: #f6f3ee; --card: #ffffff; --surface: #faf8f5; --text: #1c1917; --muted: #78716c;
+    --border: rgba(28,25,23,0.09); --input-bg: #faf8f5; --topbar-bg: rgba(255,255,255,0.90); --topbar-text: #1c1917;
   }
-  [data-theme="graphite"] {
-    --primary: #334155; --primary-dark: #1e293b; --primary-light: #edf1f5; --primary-glow: rgba(51,65,85,0.16);
-    --header-bg: linear-gradient(135deg, #111827 0%, #334155 100%);
-    --bg: #f4f5f7; --card: #ffffff; --surface: #f9fafb; --text: #111827; --muted: #6b7280;
-    --border: #e5e7eb; --input-bg: #ffffff; --danger: #dc2626; --danger-bg: #fef2f2;
+  [data-theme="rose"] {
+    --primary: #e11d48; --primary-dark: #be123c; --primary-soft: rgba(225,29,72,0.10); --primary-glow: rgba(225,29,72,0.20);
+    --bg: #f8f3f5; --card: #ffffff; --surface: #fbf7f8; --text: #18181b; --muted: #71717a;
+    --border: rgba(24,24,27,0.08); --input-bg: #faf7f8; --topbar-bg: rgba(255,255,255,0.90); --topbar-text: #18181b;
+  }
+  [data-theme="slate"] {
+    --primary: #334155; --primary-dark: #1e293b; --primary-soft: rgba(51,65,85,0.10); --primary-glow: rgba(51,65,85,0.20);
+    --bg: #f3f4f6; --card: #ffffff; --surface: #f7f8fa; --text: #111827; --muted: #6b7280;
+    --border: rgba(17,24,39,0.09); --input-bg: #f9fafb; --topbar-bg: rgba(255,255,255,0.90); --topbar-text: #111827;
   }
   [data-theme="obsidian"] {
-    --primary: #10b981; --primary-dark: #059669; --primary-light: rgba(16,185,129,0.14); --primary-glow: rgba(16,185,129,0.22);
-    --header-bg: linear-gradient(135deg, #0b111e 0%, #162033 100%);
-    --bg: #0c111b; --card: #141b29; --surface: #1b2436; --text: #f1f5f9; --muted: #94a3b8;
-    --border: #25324a; --input-bg: #0f1623; --danger: #f87171; --danger-bg: rgba(239,68,68,0.14);
-    --shadow: 0 4px 16px rgba(0,0,0,0.35);
+    --primary: #10b981; --primary-dark: #059669; --primary-soft: rgba(16,185,129,0.16); --primary-glow: rgba(16,185,129,0.26);
+    --bg: #0b0f17; --card: #151c28; --surface: #1d2636; --text: #f3f4f6; --muted: #9ca3af;
+    --border: rgba(255,255,255,0.08); --input-bg: #0f1520; --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
+    --topbar-bg: rgba(15,21,32,0.88); --topbar-text: #f9fafb; --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  }
+  [data-theme="midnight"] {
+    --primary: #38bdf8; --primary-dark: #0284c7; --primary-soft: rgba(56,189,248,0.15); --primary-glow: rgba(56,189,248,0.25);
+    --bg: #09101d; --card: #111b2e; --surface: #19263f; --text: #f1f5f9; --muted: #94a3b8;
+    --border: rgba(255,255,255,0.08); --input-bg: #0d1626; --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
+    --topbar-bg: rgba(13,22,38,0.88); --topbar-text: #f8fafc; --shadow: 0 2px 12px rgba(0,0,0,0.38);
+  }
+  [data-theme="amoled"] {
+    --primary: #22c55e; --primary-dark: #16a34a; --primary-soft: rgba(34,197,94,0.16); --primary-glow: rgba(34,197,94,0.26);
+    --bg: #000000; --card: #111114; --surface: #1c1c21; --text: #fafafa; --muted: #a1a1aa;
+    --border: rgba(255,255,255,0.10); --input-bg: #09090b; --danger: #f87171; --danger-bg: rgba(248,113,113,0.15);
+    --topbar-bg: rgba(10,10,12,0.90); --topbar-text: #ffffff; --shadow: none;
+  }
+  [data-theme="forest"] {
+    --primary: #34d399; --primary-dark: #10b981; --primary-soft: rgba(52,211,153,0.15); --primary-glow: rgba(52,211,153,0.25);
+    --bg: #071410; --card: #0e221b; --surface: #153027; --text: #ecfdf5; --muted: #86b3a3;
+    --border: rgba(255,255,255,0.08); --input-bg: #091a14; --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
+    --topbar-bg: rgba(9,26,20,0.88); --topbar-text: #ecfdf5; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+  [data-theme="violet"] {
+    --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-soft: rgba(167,139,250,0.16); --primary-glow: rgba(167,139,250,0.26);
+    --bg: #0e0b1a; --card: #18132b; --surface: #231c3d; --text: #f5f3ff; --muted: #a59ec2;
+    --border: rgba(255,255,255,0.09); --input-bg: #120e22; --danger: #fb7185; --danger-bg: rgba(251,113,133,0.15);
+    --topbar-bg: rgba(18,14,34,0.88); --topbar-text: #f5f3ff; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+  }
+  [data-theme="ambernight"] {
+    --primary: #f59e0b; --primary-dark: #d97706; --primary-soft: rgba(245,158,11,0.16); --primary-glow: rgba(245,158,11,0.26);
+    --bg: #120f0c; --card: #1c1814; --surface: #27211c; --text: #fafaf9; --muted: #a8a29e;
+    --border: rgba(255,255,255,0.09); --input-bg: #161310; --danger: #f87171; --danger-bg: rgba(248,113,113,0.15);
+    --topbar-bg: rgba(22,19,16,0.90); --topbar-text: #fafaf9; --shadow: 0 2px 12px rgba(0,0,0,0.4);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
-    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg); color: var(--text); padding-bottom: 92px; transition: background 0.2s, color 0.2s;
+    margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg); color: var(--text); padding-bottom: 94px;
+    transition: background 0.2s, color 0.2s; -webkit-font-smoothing: antialiased;
   }
 
-  /* Compact Fixed Top Header */
+  /* Frosted iOS Top Bar */
   .topbar {
-    position: sticky; top: 0; z-index: 60; background: var(--header-bg); color: #fff;
+    position: sticky; top: 0; z-index: 60; background: var(--topbar-bg); color: var(--topbar-text);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.14);
+    border-bottom: 1px solid var(--border);
   }
-  .topbar-left { display: flex; align-items: center; gap: 8px; }
-  .topbar-logo { width: 28px; height: 28px; border-radius: 7px; box-shadow: 0 1px 4px rgba(0,0,0,0.25); }
-  .topbar-title { font-size: 16px; font-weight: 800; letter-spacing: -0.2px; }
+  .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
+  .topbar-logo { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.15); flex-shrink: 0; }
+  .topbar-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
   .size-pill {
-    font-size: 11px; font-weight: 700; background: rgba(255,255,255,0.18); backdrop-filter: blur(4px);
-    color: #fff; padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+    font-size: 11px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
+    padding: 3px 8px; border-radius: 99px; white-space: nowrap;
   }
   .topbar-actions { display: flex; align-items: center; gap: 6px; }
   .icon-btn {
-    background: rgba(255,255,255,0.16); border: 1px solid rgba(255,255,255,0.24); color: #fff;
-    border-radius: 9px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 4px;
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
+    border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; transition: transform 0.12s;
   }
-  .icon-btn:active { transform: scale(0.96); }
+  .icon-btn:active { transform: scale(0.95); }
 
-  /* Scrollable Date & Shift Bar */
-  .shift-bar {
+  /* Scrollable Date, Shift & QC Bubbles Bar */
+  .meta-bar {
     background: var(--card); border-bottom: 1px solid var(--border);
-    padding: 10px 14px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap;
+    padding: 10px 14px; display: flex; flex-direction: column; gap: 9px;
   }
-  .shift-bar input[type="date"] {
-    flex: 1; min-width: 135px; padding: 8px 10px; border: 1.5px solid var(--border);
-    border-radius: 10px; font-size: 14px; font-weight: 600; background: var(--input-bg); color: var(--text);
+  .meta-row { display: flex; gap: 8px; align-items: center; }
+  .meta-row input[type="date"] {
+    flex: 1; min-width: 130px; padding: 8px 11px; border: 1px solid var(--border);
+    border-radius: 11px; font-size: 14px; font-weight: 600; background: var(--input-bg); color: var(--text);
   }
   .seg-shift {
-    display: flex; background: var(--surface); border: 1.5px solid var(--border);
-    border-radius: 10px; padding: 2px; gap: 2px;
+    display: flex; background: var(--surface); border: 1px solid var(--border);
+    border-radius: 11px; padding: 3px; gap: 2px;
   }
   .seg-shift button {
-    border: none; background: transparent; padding: 7px 12px; border-radius: 8px;
+    border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
     font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.15s;
   }
   .seg-shift button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px var(--primary-glow); }
 
-  /* Sticky Tabs Bar */
+  .qc-bubbles-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .qc-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-right: 2px; }
+  .qc-bubble {
+    padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
+    cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 5px;
+  }
+  .qc-bubble.active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+    box-shadow: 0 2px 8px var(--primary-glow);
+  }
+
+  /* Sticky Navigation Tabs */
   .tabs-sticky {
-    position: sticky; top: 48px; z-index: 50; background: var(--card);
-    border-bottom: 1.5px solid var(--border); padding: 8px 10px;
+    position: sticky; top: 49px; z-index: 50; background: var(--topbar-bg);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--border); padding: 8px 10px;
     display: grid; grid-template-columns: 0.85fr 1.08fr 1.08fr; gap: 7px;
-    box-shadow: 0 3px 8px rgba(0,0,0,0.04);
   }
   .tab-pill {
     display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    padding: 8px 9px; border-radius: 11px; border: 1.5px solid var(--border);
+    padding: 8px 10px; border-radius: 12px; border: 1.5px solid transparent;
     background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700;
     cursor: pointer; transition: all 0.15s; user-select: none;
   }
   .tab-pill.center { justify-content: center; }
   .tab-pill.active {
-    background: var(--primary-light); border-color: var(--primary); color: var(--primary);
-    box-shadow: 0 2px 8px var(--primary-glow);
+    background: var(--primary-soft); border-color: var(--primary); color: var(--primary);
   }
-  .tab-pill.disabled-tab { opacity: 0.48; cursor: not-allowed; }
+  .tab-pill.disabled-tab { opacity: 0.45; cursor: not-allowed; }
   .tab-label { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .dot-active { width: 8px; height: 8px; border-radius: 50%; background: #94a3b8; }
+  .dot-active { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; }
   .dot-active.on { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.22); }
 
   /* Mini Toggle Switch */
@@ -126,7 +170,8 @@
     position: relative; width: 34px; height: 20px; border-radius: 99px;
     background: #cbd5e1; transition: 0.2s; flex-shrink: 0; cursor: pointer;
   }
-  [data-theme="obsidian"] .mini-switch { background: #334155; }
+  [data-theme="obsidian"] .mini-switch, [data-theme="midnight"] .mini-switch, [data-theme="amoled"] .mini-switch,
+  [data-theme="forest"] .mini-switch, [data-theme="violet"] .mini-switch, [data-theme="ambernight"] .mini-switch { background: #334155; }
   .mini-switch.on { background: #10b981; }
   .mini-switch::after {
     content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
@@ -134,36 +179,34 @@
   }
   .mini-switch.on::after { transform: translateX(14px); }
 
-  /* Main Container & Cards */
+  /* Main Container & iOS Cards */
   .container { max-width: 720px; margin: 0 auto; padding: 12px; }
   .tab-pane { display: none; }
   .tab-pane.active { display: block; }
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 14px; margin-bottom: 12px; box-shadow: var(--shadow);
+    padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
   }
   .card-title {
-    font-size: 13px; font-weight: 800; color: var(--primary); text-transform: uppercase;
-    letter-spacing: 0.5px; margin: 0 0 12px 0; display: flex; align-items: center;
-    justify-content: space-between; padding-bottom: 8px; border-bottom: 1px solid var(--border);
+    font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase;
+    letter-spacing: 0.6px; margin: 0 0 12px 0; display: flex; align-items: center;
+    justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid var(--border);
   }
-  .collapsible-head {
-    cursor: pointer; user-select: none; margin-bottom: 0; padding-bottom: 0; border-bottom: none;
-  }
-  .collapsible-head.open { margin-bottom: 12px; padding-bottom: 8px; border-bottom: 1px solid var(--border); }
+  .collapsible-head { cursor: pointer; user-select: none; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
+  .collapsible-head.open { margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
 
   /* Inputs & Labels */
   label.lbl {
     display: block; font-size: 12px; font-weight: 700; color: var(--muted);
-    margin: 10px 0 5px 0;
+    margin: 11px 0 5px 0;
   }
   input[type="text"], input[type="number"], textarea, select {
-    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 10px;
+    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
     font-size: 14px; font-weight: 500; background: var(--input-bg); color: var(--text);
-    outline: none; transition: border-color 0.15s, box-shadow 0.15s;
+    outline: none; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
   }
   input:focus, textarea:focus, select:focus {
-    border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-glow);
+    border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 3px var(--primary-glow);
   }
   textarea { resize: vertical; min-height: 58px; font-family: inherit; }
 
@@ -174,179 +217,120 @@
   .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
   .chip {
     padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
-    background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
+    background: var(--surface); border: 1px solid var(--border); color: var(--text);
     cursor: pointer; transition: 0.15s;
   }
-  .chip.active, .chip:active {
-    background: var(--primary); border-color: var(--primary); color: #fff;
-  }
+  .chip.active, .chip:active { background: var(--primary); border-color: var(--primary); color: #fff; }
 
   /* Dynamic Box Lists */
   .dyn-row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
   .dyn-row input { flex: 1; }
   .btn-x {
-    width: 34px; height: 38px; border-radius: 9px; border: 1.5px solid var(--border);
+    width: 36px; height: 38px; border-radius: 10px; border: none;
     background: var(--danger-bg); color: var(--danger); font-weight: 800; font-size: 16px;
     cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   }
   .btn-add-sm {
-    display: inline-flex; align-items: center; gap: 5px; padding: 6px 12px;
-    border-radius: 9px; border: 1.5px dashed var(--primary); background: var(--primary-light);
+    display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px;
+    border-radius: 10px; border: 1.5px dashed var(--primary); background: var(--primary-soft);
     color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 2px;
   }
 
   /* Batch Range Row */
-  .batch-row {
-    display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 6px; align-items: center; margin-bottom: 7px;
-  }
+  .batch-row { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 6px; align-items: center; margin-bottom: 7px; }
   .batch-preview {
-    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-light);
-    padding: 7px 10px; border-radius: 8px; margin-top: 6px; word-break: break-word;
+    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-soft);
+    padding: 8px 11px; border-radius: 10px; margin-top: 6px; word-break: break-word;
   }
 
   /* Work Order Card */
   .wo-card {
-    background: var(--card); border: 1.5px solid var(--border); border-radius: var(--radius);
-    padding: 14px; margin-bottom: 14px; box-shadow: var(--shadow); position: relative;
+    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
+    padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
   }
   .wo-head {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 10px; padding-bottom: 8px; border-bottom: 1.5px solid var(--border);
+    margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
   }
   .wo-badge {
-    background: var(--primary); color: #fff; padding: 4px 10px; border-radius: 8px;
+    background: var(--primary); color: #fff; padding: 4px 11px; border-radius: 99px;
     font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
   }
 
-  /* One-Shot Photo Upload & Drag-and-Drop Tray (Option B) */
-  .oneshot-box {
-    margin-top: 14px; padding: 12px; border-radius: 12px;
-    background: var(--surface); border: 1.5px solid var(--border);
-  }
+  /* One-Shot Photo Launcher Button */
   .btn-oneshot {
-    width: 100%; padding: 11px; border-radius: 10px; border: none;
-    background: var(--primary); color: #fff; font-size: 13px; font-weight: 800;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
-    box-shadow: 0 3px 8px var(--primary-glow);
+    width: 100%; margin-top: 14px; padding: 12px; border-radius: 12px; border: none;
+    background: var(--primary); color: #fff; font-size: 14px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
+    box-shadow: 0 4px 12px var(--primary-glow); transition: transform 0.12s;
   }
-  .tray-wrap { margin-top: 10px; }
-  .tray-head {
-    display: flex; align-items: center; justify-content: space-between;
-    font-size: 12px; font-weight: 800; color: var(--primary); margin-bottom: 7px;
-  }
-  .tray-strip {
-    display: flex; gap: 8px; overflow-x: auto; padding: 4px 2px 8px 2px;
-    -webkit-overflow-scrolling: touch;
-  }
-  .tray-thumb {
-    position: relative; width: 78px; height: 78px; flex-shrink: 0; border-radius: 10px;
-    overflow: hidden; border: 2.5px solid var(--border); background: #000;
-    touch-action: none; cursor: grab; user-select: none; transition: border-color 0.15s, transform 0.15s;
-  }
-  .tray-thumb.selected { border-color: var(--primary); transform: scale(1.04); box-shadow: 0 0 0 3px var(--primary-glow); }
-  .tray-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
-  .tray-thumb .drag-tag {
-    position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.62);
-    color: #fff; font-size: 9px; font-weight: 700; text-align: center; padding: 2px 0; pointer-events: none;
-  }
-  .tray-thumb .tray-del {
-    position: absolute; top: 2px; right: 2px; width: 20px; height: 20px; border-radius: 50%;
-    border: none; background: rgba(220,38,38,0.9); color: #fff; font-size: 12px; font-weight: 800;
-    line-height: 1; cursor: pointer; display: flex; align-items: center; justify-content: center;
-  }
-  .drop-grid {
-    display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 8px;
-  }
-  .drop-zone {
-    border: 2px dashed var(--primary); border-radius: 11px; padding: 10px 8px;
-    background: var(--card); text-align: center; cursor: pointer; transition: 0.15s;
-    user-select: none;
-  }
-  .drop-zone.drag-over {
-    background: var(--primary-light); transform: scale(1.02); box-shadow: 0 0 0 3px var(--primary-glow);
-  }
-  .drop-zone-title { font-size: 13px; font-weight: 800; color: var(--text); }
-  .drop-zone-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
-  .drag-ghost {
-    position: fixed; z-index: 300; width: 74px; height: 74px; border-radius: 10px;
-    overflow: hidden; border: 3px solid var(--primary); pointer-events: none;
-    box-shadow: 0 12px 28px rgba(0,0,0,0.4); opacity: 0.92; transform: translate(-50%, -50%) scale(1.08);
-  }
-  .drag-ghost img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .btn-oneshot:active { transform: scale(0.98); }
 
-  /* Assigned Photo Sections with Up/Down Reorder */
+  /* Assigned Photo Sections (Tap photo to view full-screen!) */
   .photo-sec {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 11px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
     padding: 10px; margin-top: 10px;
   }
-  .photo-sec-head {
-    display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px;
-  }
+  .photo-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
   .photo-sec-title { font-size: 12px; font-weight: 800; color: var(--text); }
   .btn-upload-sm {
-    background: var(--primary-light); color: var(--primary); border: 1px solid var(--primary);
-    border-radius: 8px; padding: 4px 9px; font-size: 11px; font-weight: 800; cursor: pointer;
+    background: var(--primary-soft); color: var(--primary); border: none;
+    border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
   }
   .photo-stack { display: flex; flex-direction: column; gap: 8px; }
-  .photo-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: 10px;
-    overflow: hidden;
-  }
-  .photo-card-top {
-    display: flex; align-items: center; gap: 10px; padding: 8px;
-  }
+  .photo-card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
+  .photo-card-top { display: flex; align-items: center; gap: 10px; padding: 8px; }
   .photo-card-top img {
-    width: 76px; height: 64px; object-fit: cover; border-radius: 7px; background: #000; flex-shrink: 0;
+    width: 78px; height: 66px; object-fit: cover; border-radius: 8px; background: #000;
+    flex-shrink: 0; cursor: pointer; border: 1px solid var(--border);
   }
   .photo-card-info { flex: 1; min-width: 0; }
   .photo-num-badge {
-    display: inline-block; background: var(--primary-light); color: var(--primary);
+    display: inline-block; background: var(--primary-soft); color: var(--primary);
     font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px;
   }
-  .photo-card-btns {
-    display: flex; flex-wrap: wrap; gap: 5px;
-  }
+  .photo-card-btns { display: flex; flex-wrap: wrap; gap: 5px; }
   .pbtn {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 7px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
   }
   .pbtn:disabled { opacity: 0.35; cursor: not-allowed; }
   .pbtn.del { color: var(--danger); background: var(--danger-bg); border-color: transparent; }
 
   .btn-add-wo {
-    width: 100%; padding: 13px; border-radius: 12px; border: 2px dashed var(--primary);
-    background: var(--primary-light); color: var(--primary); font-size: 14px; font-weight: 800;
+    width: 100%; padding: 13px; border-radius: 13px; border: 1.5px dashed var(--primary);
+    background: var(--primary-soft); color: var(--primary); font-size: 14px; font-weight: 800;
     cursor: pointer; margin-bottom: 14px;
   }
 
-  /* Clean 2-Button Bottom Action Bar */
+  /* Clean 2-Button Sticky Bottom Bar */
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-    background: var(--card); border-top: 1.5px solid var(--border);
+    background: var(--topbar-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px;
-    box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
   }
   .btn-act {
-    border: none; border-radius: 11px; padding: 12px 10px; font-size: 14px; font-weight: 800;
+    border: none; border-radius: 12px; padding: 12px 10px; font-size: 14px; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   }
-  .btn-preview { background: var(--surface); color: var(--text); border: 1.5px solid var(--border); }
-  .btn-dl { background: var(--primary); color: #fff; box-shadow: 0 3px 10px var(--primary-glow); }
+  .btn-preview { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-dl { background: var(--primary); color: #fff; box-shadow: 0 4px 12px var(--primary-glow); }
 
-  /* Modals */
+  /* ================= MODALS ================= */
   .modal-bg {
-    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.65);
-    display: none; flex-direction: column; backdrop-filter: blur(3px);
+    position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.58);
+    display: none; flex-direction: column; backdrop-filter: blur(6px);
   }
   .modal-bg.open { display: flex; }
   .modal-sheet {
     background: var(--card); color: var(--text); width: 100%; max-width: 560px;
-    margin: auto; border-radius: 18px; max-height: 90vh; display: flex; flex-direction: column;
-    overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+    margin: auto; border-radius: 20px; max-height: 90vh; display: flex; flex-direction: column;
+    overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
   }
   .modal-head {
-    padding: 14px 16px; background: var(--header-bg); color: #fff;
+    padding: 14px 16px; border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between;
   }
   .modal-head h3 { margin: 0; font-size: 16px; font-weight: 800; }
@@ -355,25 +339,127 @@
     padding: 12px 16px; border-top: 1px solid var(--border); display: flex; gap: 8px; justify-content: flex-end;
   }
 
-  /* Theme Swatches */
-  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 6px; }
+  /* 12 Theme Swatches */
+  .theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 6px; }
   .theme-btn {
-    padding: 10px 6px; border-radius: 10px; border: 2px solid var(--border);
+    padding: 9px 6px; border-radius: 10px; border: 1.5px solid var(--border);
     background: var(--surface); color: var(--text); font-size: 12px; font-weight: 700;
     cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 6px;
   }
-  .theme-btn.active { border-color: var(--primary); background: var(--primary-light); color: var(--primary); }
-  .swatch { width: 14px; height: 14px; border-radius: 50%; display: inline-block; flex-shrink: 0; }
+  .theme-btn.active { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+  .swatch { width: 13px; height: 13px; border-radius: 50%; display: inline-block; flex-shrink: 0; border: 1px solid rgba(128,128,128,0.3); }
 
-  /* Fit-Width + Pinch-Zoom Preview Modal */
+  /* QC Member Settings Row */
+  .qc-set-card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 10px; margin-bottom: 8px;
+  }
+
+  /* ================= FULL-SCREEN PHOTO ORGANIZER (OPTION B) ================= */
+  .org-modal {
+    position: fixed; inset: 0; z-index: 130; background: var(--bg); color: var(--text);
+    display: none; flex-direction: column;
+  }
+  .org-modal.open { display: flex; }
+  .org-head {
+    padding: 12px 14px; background: var(--card); border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  }
+  .org-body { flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+  .org-tray-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 12px; box-shadow: var(--shadow);
+  }
+  .org-tray-strip {
+    display: flex; gap: 10px; overflow-x: auto; padding: 6px 2px 10px 2px;
+    -webkit-overflow-scrolling: touch; min-height: 98px; align-items: center;
+  }
+  .org-thumb {
+    position: relative; width: 88px; height: 88px; flex-shrink: 0; border-radius: 12px;
+    overflow: hidden; border: 2.5px solid var(--border); background: #000;
+    touch-action: none; cursor: grab; user-select: none; transition: transform 0.16s, border-color 0.16s;
+  }
+  .org-thumb.selected { border-color: var(--primary); transform: scale(1.06); box-shadow: 0 0 0 4px var(--primary-glow); }
+  .org-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
+  .org-thumb .drag-tag {
+    position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.62);
+    color: #fff; font-size: 9px; font-weight: 700; text-align: center; padding: 2px 0; pointer-events: none;
+  }
+  .org-thumb .tray-del {
+    position: absolute; top: 3px; right: 3px; width: 22px; height: 22px; border-radius: 50%;
+    border: none; background: rgba(239,68,68,0.92); color: #fff; font-size: 13px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center;
+  }
+  .org-drop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .org-drop-zone {
+    background: var(--card); border: 2px dashed var(--primary); border-radius: 16px;
+    padding: 12px 10px; min-height: 136px; display: flex; flex-direction: column;
+    align-items: center; justify-content: flex-start; gap: 8px; cursor: pointer;
+    transition: transform 0.16s, background 0.16s, box-shadow 0.16s;
+  }
+  .org-drop-zone.drag-over {
+    background: var(--primary-soft); transform: scale(1.03);
+    box-shadow: 0 0 0 4px var(--primary-glow); border-style: solid;
+  }
+  .org-drop-zone.pop { animation: zonePop 0.35s ease; }
+  @keyframes zonePop {
+    0% { transform: scale(1); } 40% { transform: scale(1.05); background: var(--primary-soft); } 100% { transform: scale(1); }
+  }
+  .org-dz-head { font-size: 13px; font-weight: 800; color: var(--text); text-align: center; }
+  .org-dz-thumbs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; width: 100%; }
+  .org-mini {
+    position: relative; width: 46px; height: 46px; border-radius: 8px; overflow: hidden;
+    border: 1.5px solid var(--border); animation: miniIn 0.22s cubic-bezier(0.18,0.89,0.32,1.28);
+  }
+  @keyframes miniIn { from { transform: scale(0.4); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .org-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .org-foot {
+    padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
+    background: var(--card); border-top: 1px solid var(--border);
+    display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px;
+  }
+  .drag-ghost {
+    position: fixed; z-index: 400; width: 82px; height: 82px; border-radius: 12px;
+    overflow: hidden; border: 3px solid var(--primary); pointer-events: none;
+    box-shadow: 0 16px 34px rgba(0,0,0,0.45); opacity: 0.94; transform: translate(-50%, -50%) scale(1.1);
+  }
+  .drag-ghost img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* ================= FULL-SCREEN iOS PHOTO VIEWER ================= */
+  .viewer-modal {
+    position: fixed; inset: 0; z-index: 140; background: #000; color: #fff;
+    display: none; flex-direction: column;
+  }
+  .viewer-modal.open { display: flex; }
+  .viewer-head {
+    padding: 12px 14px; background: rgba(17,24,39,0.85); backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .viewer-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 12px; overflow: hidden;
+  }
+  .viewer-stage img { max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 6px; }
+  .viewer-foot {
+    padding: 12px 14px calc(22px + env(safe-area-inset-bottom));
+    background: rgba(17,24,39,0.92); border-top: 1px solid rgba(255,255,255,0.1);
+    display: grid; grid-template-columns: 1fr 1fr 0.7fr; gap: 10px;
+  }
+  .vbtn {
+    padding: 11px 8px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+    background: rgba(255,255,255,0.10); color: #fff; font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .vbtn.del { background: rgba(239,68,68,0.22); border-color: rgba(239,68,68,0.4); color: #fca5a5; }
+
+  /* ================= FIT-WIDTH + PINCH-ZOOM PREVIEW ================= */
   .preview-modal {
     position: fixed; inset: 0; z-index: 120; background: #1e293b;
     display: none; flex-direction: column;
   }
   .preview-modal.open { display: flex; }
   .preview-head {
-    background: var(--header-bg); color: #fff; padding: 9px 12px;
-    display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap;
+    background: var(--card); color: var(--text); padding: 10px 14px; border-bottom: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between; gap: 6px;
   }
   .preview-zoom-bar {
     background: #0f172a; color: #e2e8f0; padding: 6px 12px;
@@ -390,22 +476,19 @@
     background: #cbd5e1; touch-action: pan-x pan-y;
   }
   .preview-sizer { position: relative; margin: 0 auto; }
-  .preview-scale-wrap {
-    width: 980px; transform-origin: 0 0; position: absolute; top: 0; left: 0;
-  }
+  .preview-scale-wrap { width: 980px; transform-origin: 0 0; position: absolute; top: 0; left: 0; }
   .preview-subj {
     width: 980px; margin: 0 0 10px 0; background: #f8fafc; color: #0f172a;
-    padding: 10px 16px; border-radius: 6px; font-size: 13px; border: 1px solid #94a3b8;
-    line-height: 1.5;
+    padding: 10px 16px; border-radius: 6px; font-size: 13px; border: 1px solid #94a3b8; line-height: 1.5;
   }
   .preview-paper {
     width: 980px; background: #ffffff; color: #000000;
     padding: 26px 30px; box-shadow: 0 8px 30px rgba(0,0,0,0.22); border-radius: 4px;
   }
 
-  /* Fixed HD Crop & Straighten Modal (Cancel & Apply at bottom) */
+  /* ================= HD CROP & STRAIGHTEN MODAL ================= */
   .crop-modal {
-    position: fixed; inset: 0; z-index: 150; background: #090d16; color: #fff;
+    position: fixed; inset: 0; z-index: 160; background: #090d16; color: #fff;
     display: none; flex-direction: column;
   }
   .crop-modal.open { display: flex; }
@@ -460,22 +543,55 @@
     background: #10b981; color: #fff; font-size: 14px; font-weight: 800; cursor: pointer;
   }
 
+  /* ================= MARKUP EDITOR MODAL ================= */
+  .markup-modal {
+    position: fixed; inset: 0; z-index: 165; background: #090d16; color: #fff;
+    display: none; flex-direction: column;
+  }
+  .markup-modal.open { display: flex; }
+  .markup-head {
+    padding: 10px 14px; background: #111827; border-bottom: 1px solid #1f2937;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .markup-stage {
+    flex: 1; display: flex; align-items: center; justify-content: center;
+    padding: 16px; overflow: hidden; touch-action: none;
+  }
+  #markupCanvas { display: block; border-radius: 4px; touch-action: none; }
+  .markup-controls {
+    background: #111827; border-top: 1px solid #1f2937;
+    padding: 10px 14px calc(24px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .mk-tools { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }
+  .mk-tool {
+    padding: 8px 4px; border-radius: 9px; border: 1px solid #374151;
+    background: #1f2937; color: #e5e7eb; font-size: 11px; font-weight: 700; cursor: pointer;
+  }
+  .mk-tool.active { background: #10b981; border-color: #10b981; color: #fff; }
+  .mk-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .mk-colors { display: flex; gap: 8px; align-items: center; }
+  .mk-color {
+    width: 26px; height: 26px; border-radius: 50%; border: 2px solid transparent; cursor: pointer;
+  }
+  .mk-color.active { border-color: #fff; transform: scale(1.15); box-shadow: 0 0 0 2px #10b981; }
+
   .toast {
     position: fixed; bottom: 84px; left: 50%; transform: translateX(-50%);
     background: #0f172a; color: #fff; padding: 9px 16px; border-radius: 99px;
-    font-size: 13px; font-weight: 700; z-index: 200; opacity: 0; pointer-events: none;
-    transition: opacity 0.2s; box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    font-size: 13px; font-weight: 700; z-index: 250; opacity: 0; pointer-events: none;
+    transition: opacity 0.2s; box-shadow: 0 6px 20px rgba(0,0,0,0.35);
   }
   .toast.show { opacity: 1; }
 </style>
 </head>
 <body>
 
-<!-- Compact Top Bar -->
+<!-- Frosted iOS Top Bar -->
 <div class="topbar">
   <div class="topbar-left">
     <img src="./icon-192.png" alt="QC" class="topbar-logo" onerror="this.style.display='none'">
-    <span class="topbar-title">QC Summary Report</span>
+    <span class="topbar-title">QC Summary</span>
     <span class="size-pill" id="emlSizeBadge">EML: 0 KB</span>
   </div>
   <div class="topbar-actions">
@@ -484,13 +600,16 @@
   </div>
 </div>
 
-<!-- Scrollable Date & Shift Bar -->
-<div class="shift-bar">
-  <input type="date" id="reportDate" onchange="state.date=this.value; saveState();">
-  <div class="seg-shift">
-    <button id="btnDay" class="active" onclick="setShift('DAY')">☀️ Day</button>
-    <button id="btnNight" onclick="setShift('NIGHT')">🌙 Night</button>
+<!-- Scrollable Date, Shift & QC Bubbles Bar -->
+<div class="meta-bar">
+  <div class="meta-row">
+    <input type="date" id="reportDate" onchange="state.date=this.value; saveState();">
+    <div class="seg-shift">
+      <button id="btnDay" class="active" onclick="setShift('DAY')">☀️ Day</button>
+      <button id="btnNight" onclick="setShift('NIGHT')">🌙 Night</button>
+    </div>
   </div>
+  <div class="qc-bubbles-row" id="qcBubblesBar"></div>
 </div>
 
 <!-- Sticky Navigation Tabs with Inline Line Toggles -->
@@ -511,7 +630,6 @@
 <div class="container">
   <!-- GENERAL TAB -->
   <div id="pane-general" class="tab-pane active">
-    <!-- Urgent One-Off Recipients Override (collapsible) -->
     <div class="card">
       <div class="card-title collapsible-head" id="recipHead" onclick="toggleRecipCard()">
         <span>✉️ Recipients (To / Cc)</span>
@@ -638,15 +756,32 @@
       <button class="icon-btn" onclick="requestCloseModal('settings')">✕</button>
     </div>
     <div class="modal-body">
-      <label class="lbl">App Theme</label>
-      <div class="theme-grid" id="themeGrid">
-        <button class="theme-btn" data-t="emerald" onclick="pickTheme('emerald')"><span class="swatch" style="background:#0f766e"></span>Emerald</button>
-        <button class="theme-btn" data-t="ocean" onclick="pickTheme('ocean')"><span class="swatch" style="background:#0369a1"></span>Ocean</button>
-        <button class="theme-btn" data-t="indigo" onclick="pickTheme('indigo')"><span class="swatch" style="background:#4338ca"></span>Indigo</button>
-        <button class="theme-btn" data-t="stone" onclick="pickTheme('stone')"><span class="swatch" style="background:#b45309"></span>Stone</button>
-        <button class="theme-btn" data-t="graphite" onclick="pickTheme('graphite')"><span class="swatch" style="background:#334155"></span>Graphite</button>
-        <button class="theme-btn" data-t="obsidian" onclick="pickTheme('obsidian')"><span class="swatch" style="background:#0c111b"></span>Obsidian</button>
+      <label class="lbl">Light Themes</label>
+      <div class="theme-grid">
+        <button class="theme-btn" data-t="emerald" onclick="pickTheme('emerald')"><span class="swatch" style="background:#059669"></span>Emerald</button>
+        <button class="theme-btn" data-t="ocean" onclick="pickTheme('ocean')"><span class="swatch" style="background:#0284c7"></span>Ocean</button>
+        <button class="theme-btn" data-t="indigo" onclick="pickTheme('indigo')"><span class="swatch" style="background:#4f46e5"></span>Indigo</button>
+        <button class="theme-btn" data-t="sand" onclick="pickTheme('sand')"><span class="swatch" style="background:#c2410c"></span>Sand</button>
+        <button class="theme-btn" data-t="rose" onclick="pickTheme('rose')"><span class="swatch" style="background:#e11d48"></span>Rose</button>
+        <button class="theme-btn" data-t="slate" onclick="pickTheme('slate')"><span class="swatch" style="background:#334155"></span>Slate</button>
       </div>
+      <label class="lbl">Dark &amp; Night Shift Themes</label>
+      <div class="theme-grid">
+        <button class="theme-btn" data-t="obsidian" onclick="pickTheme('obsidian')"><span class="swatch" style="background:#0b0f17"></span>Obsidian</button>
+        <button class="theme-btn" data-t="midnight" onclick="pickTheme('midnight')"><span class="swatch" style="background:#09101d"></span>Midnight</button>
+        <button class="theme-btn" data-t="amoled" onclick="pickTheme('amoled')"><span class="swatch" style="background:#000000"></span>AMOLED</button>
+        <button class="theme-btn" data-t="forest" onclick="pickTheme('forest')"><span class="swatch" style="background:#071410"></span>Forest</button>
+        <button class="theme-btn" data-t="violet" onclick="pickTheme('violet')"><span class="swatch" style="background:#18132b"></span>Violet</button>
+        <button class="theme-btn" data-t="ambernight" onclick="pickTheme('ambernight')"><span class="swatch" style="background:#f59e0b"></span>Amber</button>
+      </div>
+
+      <label class="lbl" style="margin-top:16px;">QC Signatures (Max 4)</label>
+      <div id="set-qcList"></div>
+      <button class="btn-add-sm" id="btnAddQCSet" onclick="addQCMemberSetting()">+ Add QC Member</button>
+      <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; font-weight:700; cursor:pointer;">
+        <input type="checkbox" id="set-showLogo" style="width:18px; height:18px; accent-color:var(--primary);">
+        Include Company Logo in Signature
+      </label>
 
       <label class="lbl">Default To Emails (comma separated)</label>
       <textarea id="set-to" rows="2"></textarea>
@@ -679,12 +814,41 @@
   </div>
 </div>
 
+<!-- FULL-SCREEN PHOTO ORGANIZER MODAL -->
+<div class="org-modal" id="orgModal">
+  <div class="org-head">
+    <strong id="orgTitle" style="font-size:15px;">📸 Photo Organizer</strong>
+    <button class="icon-btn" onclick="requestCloseModal('organizer')">Done ✓</button>
+  </div>
+  <div class="org-body" id="orgBody"></div>
+  <div class="org-foot">
+    <button class="btn-act btn-preview" onclick="addMoreToOrganizer()">+ Add More</button>
+    <button class="btn-act btn-dl" onclick="requestCloseModal('organizer')">✓ Done</button>
+  </div>
+</div>
+
+<!-- FULL-SCREEN iOS PHOTO VIEWER -->
+<div class="viewer-modal" id="viewerModal">
+  <div class="viewer-head">
+    <span id="viewerTitle" style="font-size:14px; font-weight:700;">Photo</span>
+    <button class="icon-btn" style="background:rgba(255,255,255,0.14); color:#fff; border-color:rgba(255,255,255,0.2);" onclick="requestCloseModal('viewer')">✕ Close</button>
+  </div>
+  <div class="viewer-stage">
+    <img id="viewerImg" src="" alt="Full Photo">
+  </div>
+  <div class="viewer-foot">
+    <button class="vbtn" onclick="viewerOpenCrop()">✂️ Crop</button>
+    <button class="vbtn" onclick="viewerOpenMarkup()">✏️ Markup</button>
+    <button class="vbtn del" onclick="viewerDeletePhoto()">🗑️ Delete</button>
+  </div>
+</div>
+
 <!-- FIT-WIDTH + PINCH-ZOOM PREVIEW MODAL -->
 <div class="preview-modal" id="previewModal">
   <div class="preview-head">
     <strong style="font-size:15px;">📧 Report Preview</strong>
     <div style="display:flex; gap:6px;">
-      <button class="icon-btn" onclick="downloadEML()">⬇️ Download .eml</button>
+      <button class="icon-btn" style="background:var(--primary); color:#fff; border:none;" onclick="downloadEML()">⬇️ .eml</button>
       <button class="icon-btn" onclick="requestCloseModal('preview')">✕</button>
     </div>
   </div>
@@ -706,7 +870,7 @@
   </div>
 </div>
 
-<!-- FIXED HD CROP & STRAIGHTEN MODAL (Cancel & Apply at Bottom) -->
+<!-- HD CROP & STRAIGHTEN MODAL -->
 <div class="crop-modal" id="cropModal">
   <div class="crop-head">
     <span id="cropTitle" style="font-size:14px; font-weight:800;">✂️ Crop &amp; Straighten (HD)</span>
@@ -741,12 +905,61 @@
   </div>
 </div>
 
+<!-- MARKUP EDITOR MODAL (Pen, Arrow, Box, Circle, Text) -->
+<div class="markup-modal" id="markupModal">
+  <div class="markup-head">
+    <span style="font-size:14px; font-weight:800;">✏️ Markup Photo</span>
+    <div style="display:flex; gap:6px;">
+      <button class="mk-tool" style="padding:5px 10px;" onclick="markupUndo()">↩ Undo</button>
+      <button class="mk-tool" style="padding:5px 10px;" onclick="markupClear()">Clear</button>
+    </div>
+  </div>
+  <div class="markup-stage" id="markupStage">
+    <canvas id="markupCanvas"></canvas>
+  </div>
+  <div class="markup-controls">
+    <div class="mk-tools">
+      <button class="mk-tool active" data-mt="pen" onclick="setMarkupTool('pen')">✏️ Pen</button>
+      <button class="mk-tool" data-mt="arrow" onclick="setMarkupTool('arrow')">↗ Arrow</button>
+      <button class="mk-tool" data-mt="box" onclick="setMarkupTool('box')">▭ Box</button>
+      <button class="mk-tool" data-mt="circle" onclick="setMarkupTool('circle')">◯ Circle</button>
+      <button class="mk-tool" data-mt="text" onclick="setMarkupTool('text')">T Text</button>
+    </div>
+    <div class="mk-row">
+      <div class="mk-colors">
+        <button class="mk-color active" style="background:#ef4444;" data-mc="#ef4444" onclick="setMarkupColor('#ef4444')"></button>
+        <button class="mk-color" style="background:#facc15;" data-mc="#facc15" onclick="setMarkupColor('#facc15')"></button>
+        <button class="mk-color" style="background:#22c55e;" data-mc="#22c55e" onclick="setMarkupColor('#22c55e')"></button>
+        <button class="mk-color" style="background:#ffffff;" data-mc="#ffffff" onclick="setMarkupColor('#ffffff')"></button>
+        <button class="mk-color" style="background:#000000; border-color:#4b5563;" data-mc="#000000" onclick="setMarkupColor('#000000')"></button>
+      </div>
+      <div style="display:flex; align-items:center; gap:6px;">
+        <span style="font-size:11px; color:#9ca3af; font-weight:700;">Size</span>
+        <input type="range" id="mkSize" min="2" max="12" value="4" style="width:76px; accent-color:#10b981;">
+      </div>
+    </div>
+    <div class="crop-action-row">
+      <button class="crop-btn-cancel" onclick="requestCloseModal('markup')">Cancel</button>
+      <button class="crop-btn-apply" onclick="applyMarkup()">✓ Apply Markup</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
+// ================= EMBEDDED COMPANY LOGO (from original sample .eml) =================
+const COMPANY_LOGO_B64 = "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";
+const COMPANY_LOGO_DATA_URL = "data:image/jpeg;base64," + COMPANY_LOGO_B64;
+
 // ================= PERMANENT SETTINGS =================
 const DEFAULT_SETTINGS = {
   theme: 'emerald',
+  showLogo: true,
+  qcMembers: [
+    { name: 'Mohanraj.', title: 'Quality Executive.', hp: '+65 9050 8070' },
+    { name: 'Kishore.', title: 'Quality Technician.', hp: '+65 8356 8590' }
+  ],
   to: 'johnn@anbros.com.sg, opa@anbros.com.sg, Priya@anbros.com.sg',
   cc: 'Cuthbert.yuen@anbros.com.sg, kaisze.wong@anbros.com.sg, pioneerproduction@anbros.com.sg, pioneerquality@anbros.com.sg, TuasQualityGroup@anbros.com.sg',
   woPrefix: 'PRD26-0',
@@ -760,29 +973,31 @@ const DEFAULT_SETTINGS = {
 
 function loadSettings() {
   try {
-    const raw = localStorage.getItem('qc_summary_settings_v5');
-    if (raw) return { ...DEFAULT_SETTINGS, ...JSON.parse(raw) };
-    // Migrate from v3 if present
-    const old = localStorage.getItem('qc_summary_settings_v3');
-    if (old) {
-      const parsed = JSON.parse(old);
-      if (parsed.theme === 'midnight') parsed.theme = 'obsidian';
-      if (parsed.theme === 'amber') parsed.theme = 'stone';
-      if (parsed.theme === 'rose') parsed.theme = 'graphite';
-      return { ...DEFAULT_SETTINGS, ...parsed };
+    const raw = localStorage.getItem('qc_summary_settings_v8');
+    if (raw) {
+      const p = JSON.parse(raw);
+      return { ...DEFAULT_SETTINGS, ...p, qcMembers: (p.qcMembers && p.qcMembers.length) ? p.qcMembers : DEFAULT_SETTINGS.qcMembers };
     }
-    return { ...DEFAULT_SETTINGS };
-  } catch { return { ...DEFAULT_SETTINGS }; }
+    const old = localStorage.getItem('qc_summary_settings_v5');
+    if (old) {
+      const p = JSON.parse(old);
+      return { ...DEFAULT_SETTINGS, ...p, qcMembers: DEFAULT_SETTINGS.qcMembers };
+    }
+    return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  } catch { return JSON.parse(JSON.stringify(DEFAULT_SETTINGS)); }
 }
 let settings = loadSettings();
 
 function applyTheme(t) {
-  const valid = ['emerald','ocean','indigo','stone','graphite','obsidian'];
+  const valid = ['emerald','ocean','indigo','sand','rose','slate','obsidian','midnight','amoled','forest','violet','ambernight'];
   const theme = valid.includes(t) ? t : 'emerald';
   document.documentElement.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
-  const colors = { emerald:'#0d4a45', ocean:'#0f2942', indigo:'#1e1b4b', stone:'#451a03', graphite:'#111827', obsidian:'#0c111b' };
-  if (meta) meta.setAttribute('content', colors[theme] || '#0d4a45');
+  const colors = {
+    emerald:'#f2f4f7', ocean:'#f1f5f9', indigo:'#f3f4f8', sand:'#f6f3ee', rose:'#f8f3f5', slate:'#f3f4f6',
+    obsidian:'#0b0f17', midnight:'#09101d', amoled:'#000000', forest:'#071410', violet:'#0e0b1a', ambernight:'#120f0c'
+  };
+  if (meta) meta.setAttribute('content', colors[theme] || '#f2f4f7');
 }
 applyTheme(settings.theme);
 
@@ -838,9 +1053,9 @@ function pushModalState(modalName) {
 }
 
 function closeModalImmediate(modalName) {
-  if (modalName === 'preview') document.getElementById('previewModal').classList.remove('open');
-  else if (modalName === 'settings') document.getElementById('settingsModal').classList.remove('open');
-  else if (modalName === 'crop') document.getElementById('cropModal').classList.remove('open');
+  const map = { preview:'previewModal', settings:'settingsModal', organizer:'orgModal', viewer:'viewerModal', crop:'cropModal', markup:'markupModal' };
+  const id = map[modalName];
+  if (id) document.getElementById(id).classList.remove('open');
   const idx = activeModalStack.lastIndexOf(modalName);
   if (idx !== -1) activeModalStack.splice(idx, 1);
   if (activeModalStack.length === 0) {
@@ -901,6 +1116,7 @@ function createDefaultState() {
   return {
     date: todayISO(),
     shift: 'DAY',
+    qcIndex: 0,
     to: settings.to,
     cc: settings.cc,
     activeLines: { 1: true, 2: true },
@@ -932,7 +1148,6 @@ function createDefaultState() {
 let state = createDefaultState();
 let currentTab = 'general';
 let saveTimer = null;
-let selectedTray = null; // { lineNum, idx, ti } for tap-to-assign fallback
 
 function saveState() {
   clearTimeout(saveTimer);
@@ -979,6 +1194,23 @@ function showToast(msg) {
   el.textContent = msg;
   el.classList.add('show');
   setTimeout(() => el.classList.remove('show'), 2200);
+}
+
+function renderQCBubbles() {
+  const bar = document.getElementById('qcBubblesBar');
+  const list = settings.qcMembers || [];
+  if (state.qcIndex >= list.length) state.qcIndex = 0;
+  bar.innerHTML = `<span class="qc-lbl">QC:</span>` + list.map((m, i) => `
+    <button class="qc-bubble ${state.qcIndex===i?'active':''}" onclick="selectQC(${i})">
+      👤 ${esc(m.name.replace(/\.$/, ''))}
+    </button>
+  `).join('');
+}
+
+function selectQC(i) {
+  state.qcIndex = i;
+  renderQCBubbles();
+  saveState();
 }
 
 function toggleRecipCard() {
@@ -1037,9 +1269,7 @@ function switchTab(tab, pushHist = true) {
     document.getElementById('tabBtn-'+t).classList.toggle('active', t === tab);
     document.getElementById('pane-'+t).classList.toggle('active', t === tab);
   });
-  if (pushHist) {
-    try { history.pushState({ tab }, ''); } catch {}
-  }
+  if (pushHist) { try { history.pushState({ tab }, ''); } catch {} }
   requestAnimationFrame(() => window.scrollTo(0, tabScrollPos[tab] || 0));
 }
 
@@ -1063,22 +1293,18 @@ function renderOps() {
 
 function addOpWO(key) {
   state.ops[key].push(settings.woPrefix);
-  renderOps();
-  saveState();
+  renderOps(); saveState();
   const newIdx = state.ops[key].length - 1;
   const inp = document.getElementById(`op-${key}-${newIdx}`);
   if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
 }
-function removeOpWO(key, idx) {
-  state.ops[key].splice(idx, 1);
-  renderOps();
-  saveState();
-}
+function removeOpWO(key, idx) { state.ops[key].splice(idx, 1); renderOps(); saveState(); }
 
 function renderAllGeneral() {
   document.getElementById('reportDate').value = state.date;
   document.getElementById('btnDay').classList.toggle('active', state.shift === 'DAY');
   document.getElementById('btnNight').classList.toggle('active', state.shift === 'NIGHT');
+  renderQCBubbles();
   document.getElementById('reportTo').value = state.to ?? settings.to;
   document.getElementById('reportCc').value = state.cc ?? settings.cc;
   document.getElementById('highlightsInput').value = state.highlights;
@@ -1121,7 +1347,7 @@ function renderLine(lineNum) {
   const container = document.getElementById('wo-list-line' + lineNum);
   container.innerHTML = list.map((wo, idx) => {
     if (!wo.tray) wo.tray = [];
-    const trayCount = wo.tray.length;
+    const trayBadge = wo.tray.length > 0 ? ` (${wo.tray.length} unassigned)` : '';
     return `
     <div class="wo-card">
       <div class="wo-head">
@@ -1129,22 +1355,18 @@ function renderLine(lineNum) {
         ${list.length > 1 ? `<button class="btn-x" style="height:30px;width:30px;" onclick="removeWO(${lineNum}, ${idx})">×</button>` : ''}
       </div>
 
-      <div class="row-2">
-        <div>
-          <label class="lbl">Work Order No.</label>
-          <input type="text" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
-            oninput="updateWO(${lineNum},${idx},'woNo',this.value)">
-        </div>
-        <div>
-          <label class="lbl">Code (Optional)</label>
-          <input type="text" id="code-${lineNum}-${idx}" value="${esc(wo.code)}" placeholder="e.g. CC030"
-            oninput="updateWO(${lineNum},${idx},'code',this.value)">
-        </div>
-      </div>
-      <div class="chips" style="margin-top:6px;">
+      <!-- Fixed Layout: W/O No. on its own row, Code directly paired with its chips -->
+      <label class="lbl">Work Order No.</label>
+      <input type="text" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
+        oninput="updateWO(${lineNum},${idx},'woNo',this.value)">
+
+      <label class="lbl">Product Code (Optional)</label>
+      <div class="chips">
         ${settings.codes.map(c => `<button class="chip ${wo.code===c?'active':''}" onclick="setWOCode(${lineNum},${idx},'${esc(c)}')">${esc(c)}</button>`).join('')}
         ${wo.code ? `<button class="chip" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>` : ''}
       </div>
+      <input type="text" id="code-${lineNum}-${idx}" value="${esc(wo.code)}" placeholder="e.g. CC030"
+        oninput="updateWO(${lineNum},${idx},'code',this.value)">
 
       <label class="lbl">Product Name (Left — Sealing Description)</label>
       <div class="chips">
@@ -1188,51 +1410,9 @@ function renderLine(lineNum) {
         ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button class="chip ${wo.weight===w?'active':''}" onclick="setWOWeight(${lineNum},${idx},'${w}')">${w}</button>`).join('')}
       </div>
 
-      <!-- OPTION B: ONE-SHOT UPLOAD + AUTO-CLEARING DRAG-AND-DROP TRAY -->
-      <div class="oneshot-box">
-        <button class="btn-oneshot" onclick="triggerOneShotUpload(${lineNum},${idx})">
-          📸 + Upload All Photos (One-Shot)
-        </button>
-        ${trayCount > 0 ? `
-          <div class="tray-wrap">
-            <div class="tray-head">
-              <span>UNASSIGNED TRAY (${trayCount} left)</span>
-              <span style="font-weight:600; color:var(--muted);">Drag to box or tap to assign</span>
-            </div>
-            <div class="tray-strip">
-              ${wo.tray.map((p, ti) => {
-                const isSel = selectedTray && selectedTray.lineNum===lineNum && selectedTray.idx===idx && selectedTray.ti===ti;
-                return `
-                  <div class="tray-thumb ${isSel?'selected':''}"
-                    data-line="${lineNum}" data-wo="${idx}" data-ti="${ti}"
-                    onpointerdown="startTrayDrag(event, ${lineNum}, ${idx}, ${ti})">
-                    <img src="${p.dataUrl}" alt="Photo">
-                    <span class="drag-tag">✥ Drag</span>
-                    <button type="button" class="tray-del" onpointerdown="event.stopPropagation()" onclick="deleteTrayPhoto(${lineNum},${idx},${ti})">×</button>
-                  </div>`;
-              }).join('')}
-            </div>
-            <div class="drop-grid">
-              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="sealing" onclick="assignSelectedTo(${lineNum},${idx},'sealing')">
-                <div class="drop-zone-title">📸 Sealing (${wo.photos.sealing.length})</div>
-                <div class="drop-zone-sub">Drop or tap</div>
-              </div>
-              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="weight" onclick="assignSelectedTo(${lineNum},${idx},'weight')">
-                <div class="drop-zone-title">⚖️ Weight (${wo.photos.weight.length})</div>
-                <div class="drop-zone-sub">Drop or tap</div>
-              </div>
-              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="stencil" onclick="assignSelectedTo(${lineNum},${idx},'stencil')">
-                <div class="drop-zone-title">🏷️ Stencil (${wo.photos.stencil.length})</div>
-                <div class="drop-zone-sub">Drop or tap</div>
-              </div>
-              <div class="drop-zone" data-drop-line="${lineNum}" data-drop-wo="${idx}" data-drop-sec="paper" onclick="assignSelectedTo(${lineNum},${idx},'paper')">
-                <div class="drop-zone-title">📦 Paper (${wo.photos.paper.length})</div>
-                <div class="drop-zone-sub">Drop or tap</div>
-              </div>
-            </div>
-          </div>
-        ` : ''}
-      </div>
+      <button class="btn-oneshot" onclick="openPhotoOrganizer(${lineNum},${idx}, ${wo.tray.length===0})">
+        📸 ${wo.tray.length > 0 ? 'Open Photo Organizer' + trayBadge : '+ Upload All Photos (One-Shot)'}
+      </button>
 
       ${renderPhotoSection(lineNum, idx, 'sealing', '📸 Sealing Condition Photos')}
       ${renderPhotoSection(lineNum, idx, 'weight', '⚖️ FG Net Weight Photos')}
@@ -1255,15 +1435,16 @@ function renderPhotoSection(lineNum, idx, sec, title) {
           ${arr.map((p, pi) => `
             <div class="photo-card">
               <div class="photo-card-top">
-                <img src="${p.dataUrl}" alt="Photo">
+                <img src="${p.dataUrl}" alt="Photo" onclick="openPhotoViewer(${lineNum},${idx},'${sec}',${pi})" title="Tap to view & edit">
                 <div class="photo-card-info">
-                  <span class="photo-num-badge">#${pi+1}</span>
+                  <span class="photo-num-badge">#${pi+1} • Tap photo to view</span>
                   <div class="photo-card-btns">
                     ${arr.length > 1 ? `
                       <button class="pbtn" ${pi===0?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},-1)">↑ Up</button>
                       <button class="pbtn" ${pi===arr.length-1?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},1)">↓ Down</button>
                     ` : ''}
                     <button class="pbtn" onclick="openCropExisting(${lineNum},${idx},'${sec}',${pi})">✂️ Crop</button>
+                    <button class="pbtn" onclick="openMarkupExisting(${lineNum},${idx},'${sec}',${pi})">✏️ Markup</button>
                     <button class="pbtn del" onclick="deletePhoto(${lineNum},${idx},'${sec}',${pi})">🗑️</button>
                   </div>
                 </div>
@@ -1276,7 +1457,10 @@ function renderPhotoSection(lineNum, idx, sec, title) {
   `;
 }
 
-// ================= ONE-SHOT UPLOAD & TOUCH DRAG-AND-DROP =================
+// ================= DEDICATED FULL-SCREEN PHOTO ORGANIZER =================
+let orgCtx = null; // { lineNum, idx }
+let selectedOrgTray = 0;
+
 function readFileAsDataURL(file) {
   return new Promise(res => {
     const fr = new FileReader();
@@ -1303,25 +1487,180 @@ function compressHD(dataUrl, maxDim = 1920, q = 0.88) {
   });
 }
 
-function triggerOneShotUpload(lineNum, idx) {
+function openPhotoOrganizer(lineNum, idx, triggerPickerFirst = false) {
+  orgCtx = { lineNum, idx };
+  selectedOrgTray = 0;
+  document.getElementById('orgTitle').textContent = `📸 Line ${lineNum} • W/O #${idx+1} Photos`;
+  const modal = document.getElementById('orgModal');
+  if (!modal.classList.contains('open')) {
+    modal.classList.add('open');
+    pushModalState('organizer');
+  }
+  renderOrganizer();
+  if (triggerPickerFirst) addMoreToOrganizer();
+}
+
+function addMoreToOrganizer() {
+  if (!orgCtx) return;
   const inp = document.createElement('input');
   inp.type = 'file'; inp.accept = 'image/*'; inp.multiple = true;
   inp.onchange = async () => {
     const files = Array.from(inp.files || []);
     if (!files.length) return;
     showToast(`Loading ${files.length} photo(s)...`);
-    const wo = state['line'+lineNum][idx];
+    const wo = state['line'+orgCtx.lineNum][orgCtx.idx];
     if (!wo.tray) wo.tray = [];
     for (const f of files) {
       const raw = await readFileAsDataURL(f);
       const hd = await compressHD(raw, 1920, 0.88);
       wo.tray.push({ dataUrl: hd, origUrl: hd });
     }
-    selectedTray = { lineNum, idx, ti: 0 };
-    renderLine(lineNum);
+    selectedOrgTray = 0;
+    renderOrganizer();
+    renderLine(orgCtx.lineNum);
     saveState();
   };
   inp.click();
+}
+
+function renderOrganizer(popSec = null) {
+  if (!orgCtx) return;
+  const { lineNum, idx } = orgCtx;
+  const wo = state['line'+lineNum][idx];
+  if (!wo.tray) wo.tray = [];
+  if (selectedOrgTray >= wo.tray.length) selectedOrgTray = Math.max(0, wo.tray.length - 1);
+
+  const zones = [
+    { sec: 'sealing', icon: '📸', label: 'Sealing' },
+    { sec: 'weight',  icon: '⚖️', label: 'Weight' },
+    { sec: 'stencil', icon: '🏷️', label: 'Stencil' },
+    { sec: 'paper',   icon: '📦', label: 'Paper' }
+  ];
+
+  document.getElementById('orgBody').innerHTML = `
+    <div class="org-tray-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:12px; font-weight:800; color:var(--primary);">UNASSIGNED TRAY (${wo.tray.length} left)</span>
+        <span style="font-size:11px; color:var(--muted);">Drag to box or tap box</span>
+      </div>
+      <div class="org-tray-strip">
+        ${wo.tray.length ? wo.tray.map((p, ti) => `
+          <div class="org-thumb ${selectedOrgTray===ti?'selected':''}"
+            onpointerdown="startOrgDrag(event, ${ti})">
+            <img src="${p.dataUrl}" alt="Photo">
+            <span class="drag-tag">✥ Drag</span>
+            <button type="button" class="tray-del" onpointerdown="event.stopPropagation()" onclick="orgDeleteTray(${ti})">×</button>
+          </div>
+        `).join('') : `<div style="font-size:13px; color:var(--muted); width:100%; text-align:center;">All photos assigned! Tap <b>+ Add More</b> or <b>Done</b>.</div>`}
+      </div>
+    </div>
+
+    <div class="org-drop-grid">
+      ${zones.map(z => {
+        const arr = wo.photos[z.sec] || [];
+        return `
+          <div class="org-drop-zone ${popSec===z.sec?'pop':''}" data-org-sec="${z.sec}" onclick="orgTapAssign('${z.sec}')">
+            <div class="org-dz-head">${z.icon} ${z.label} (${arr.length})</div>
+            <div class="org-dz-thumbs">
+              ${arr.length ? arr.map((p, pi) => `
+                <div class="org-mini" onclick="event.stopPropagation(); orgReturnToTray('${z.sec}', ${pi})" title="Tap to move back to tray">
+                  <img src="${p.dataUrl}" alt="">
+                </div>
+              `).join('') : `<span style="font-size:11px; color:var(--muted);">Drop photo here</span>`}
+            </div>
+          </div>`;
+      }).join('')}
+    </div>
+    <div style="font-size:11px; color:var(--muted); text-align:center;">
+      Tip: Tap any small thumbnail inside a box to return it to the Unassigned Tray.
+    </div>
+  `;
+}
+
+function orgAssign(ti, sec) {
+  if (!orgCtx) return;
+  const wo = state['line'+orgCtx.lineNum][orgCtx.idx];
+  if (!wo.tray[ti]) return;
+  const [item] = wo.tray.splice(ti, 1);
+  wo.photos[sec].push(item);
+  renderOrganizer(sec);
+  renderLine(orgCtx.lineNum);
+  saveState();
+}
+
+function orgTapAssign(sec) {
+  if (!orgCtx) return;
+  const wo = state['line'+orgCtx.lineNum][orgCtx.idx];
+  if (!wo.tray.length) return;
+  orgAssign(selectedOrgTray, sec);
+}
+
+function orgReturnToTray(sec, pi) {
+  if (!orgCtx) return;
+  const wo = state['line'+orgCtx.lineNum][orgCtx.idx];
+  const [item] = wo.photos[sec].splice(pi, 1);
+  wo.tray.push(item);
+  selectedOrgTray = wo.tray.length - 1;
+  renderOrganizer();
+  renderLine(orgCtx.lineNum);
+  saveState();
+}
+
+function orgDeleteTray(ti) {
+  if (!orgCtx) return;
+  state['line'+orgCtx.lineNum][orgCtx.idx].tray.splice(ti, 1);
+  renderOrganizer();
+  renderLine(orgCtx.lineNum);
+  saveState();
+}
+
+let dragGhost = null;
+function startOrgDrag(e, ti) {
+  if (e.target.classList.contains('tray-del') || !orgCtx) return;
+  const startX = e.clientX, startY = e.clientY;
+  let dragging = false;
+  const item = state['line'+orgCtx.lineNum][orgCtx.idx].tray[ti];
+  if (!item) return;
+
+  const onMove = (ev) => {
+    const dx = ev.clientX - startX, dy = ev.clientY - startY;
+    if (!dragging && Math.hypot(dx, dy) > 8) {
+      dragging = true;
+      dragGhost = document.createElement('div');
+      dragGhost.className = 'drag-ghost';
+      dragGhost.innerHTML = `<img src="${item.dataUrl}">`;
+      document.body.appendChild(dragGhost);
+    }
+    if (dragging && dragGhost) {
+      ev.preventDefault();
+      dragGhost.style.left = ev.clientX + 'px';
+      dragGhost.style.top = ev.clientY + 'px';
+      document.querySelectorAll('.org-drop-zone').forEach(z => z.classList.remove('drag-over'));
+      const el = document.elementFromPoint(ev.clientX, ev.clientY);
+      const dz = el ? el.closest('.org-drop-zone') : null;
+      if (dz) dz.classList.add('drag-over');
+    }
+  };
+
+  const onUp = (ev) => {
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
+    window.removeEventListener('pointercancel', onUp);
+    document.querySelectorAll('.org-drop-zone').forEach(z => z.classList.remove('drag-over'));
+    if (dragging && dragGhost) {
+      dragGhost.remove(); dragGhost = null;
+      const el = document.elementFromPoint(ev.clientX, ev.clientY);
+      const dz = el ? el.closest('.org-drop-zone') : null;
+      if (dz && dz.dataset.orgSec) orgAssign(ti, dz.dataset.orgSec);
+    } else {
+      selectedOrgTray = ti;
+      renderOrganizer();
+    }
+  };
+
+  window.addEventListener('pointermove', onMove, { passive: false });
+  window.addEventListener('pointerup', onUp);
+  window.addEventListener('pointercancel', onUp);
 }
 
 function triggerDirectUpload(lineNum, idx, sec) {
@@ -1341,109 +1680,50 @@ function triggerDirectUpload(lineNum, idx, sec) {
   inp.click();
 }
 
-function assignTrayTo(lineNum, idx, ti, sec) {
-  const wo = state['line'+lineNum][idx];
-  if (!wo.tray || !wo.tray[ti]) return;
-  const [item] = wo.tray.splice(ti, 1);
-  wo.photos[sec].push(item);
-  if (wo.tray.length > 0) selectedTray = { lineNum, idx, ti: 0 };
-  else selectedTray = null;
-  renderLine(lineNum);
-  saveState();
-}
-
-function assignSelectedTo(lineNum, idx, sec) {
-  const wo = state['line'+lineNum][idx];
-  if (!wo.tray || !wo.tray.length) return;
-  let ti = 0;
-  if (selectedTray && selectedTray.lineNum === lineNum && selectedTray.idx === idx && selectedTray.ti < wo.tray.length) {
-    ti = selectedTray.ti;
-  }
-  assignTrayTo(lineNum, idx, ti, sec);
-}
-
-function deleteTrayPhoto(lineNum, idx, ti) {
-  state['line'+lineNum][idx].tray.splice(ti, 1);
-  selectedTray = null;
-  renderLine(lineNum);
-  saveState();
-}
-
 function movePhoto(lineNum, idx, sec, pi, dir) {
   const arr = state['line'+lineNum][idx].photos[sec];
   const target = pi + dir;
   if (target < 0 || target >= arr.length) return;
-  const tmp = arr[pi];
-  arr[pi] = arr[target];
-  arr[target] = tmp;
-  renderLine(lineNum);
-  saveState();
+  const tmp = arr[pi]; arr[pi] = arr[target]; arr[target] = tmp;
+  renderLine(lineNum); saveState();
 }
 
 function deletePhoto(lineNum, idx, sec, pi) {
   state['line'+lineNum][idx].photos[sec].splice(pi, 1);
-  renderLine(lineNum);
-  saveState();
+  renderLine(lineNum); saveState();
 }
 
-// Smooth Pointer-Based Touch Drag-and-Drop for Mobile
-let dragGhost = null;
-let dragMeta = null;
+// ================= FULL-SCREEN iOS PHOTO VIEWER =================
+let viewerCtx = null;
 
-function startTrayDrag(e, lineNum, idx, ti) {
-  if (e.target.classList.contains('tray-del')) return;
-  const startX = e.clientX, startY = e.clientY;
-  let dragging = false;
-  const item = state['line'+lineNum][idx].tray[ti];
+function openPhotoViewer(lineNum, idx, sec, pi) {
+  const item = state['line'+lineNum][idx].photos[sec][pi];
   if (!item) return;
+  viewerCtx = { lineNum, idx, sec, pi };
+  const names = { sealing:'Sealing', weight:'FG Net Weight', stencil:'Stencilling', paper:'Paper Bag' };
+  document.getElementById('viewerTitle').textContent = `Line ${lineNum} • ${names[sec] || sec} #${pi+1}`;
+  document.getElementById('viewerImg').src = item.dataUrl;
+  const modal = document.getElementById('viewerModal');
+  if (!modal.classList.contains('open')) {
+    modal.classList.add('open');
+    pushModalState('viewer');
+  }
+}
 
-  const onMove = (ev) => {
-    const dx = ev.clientX - startX, dy = ev.clientY - startY;
-    if (!dragging && Math.hypot(dx, dy) > 8) {
-      dragging = true;
-      dragMeta = { lineNum, idx, ti };
-      dragGhost = document.createElement('div');
-      dragGhost.className = 'drag-ghost';
-      dragGhost.innerHTML = `<img src="${item.dataUrl}">`;
-      document.body.appendChild(dragGhost);
-    }
-    if (dragging && dragGhost) {
-      ev.preventDefault();
-      dragGhost.style.left = ev.clientX + 'px';
-      dragGhost.style.top = ev.clientY + 'px';
-      document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
-      const el = document.elementFromPoint(ev.clientX, ev.clientY);
-      const dz = el ? el.closest('.drop-zone') : null;
-      if (dz && +dz.dataset.dropLine === lineNum && +dz.dataset.dropWo === idx) {
-        dz.classList.add('drag-over');
-      }
-    }
-  };
+function viewerOpenCrop() {
+  if (!viewerCtx) return;
+  openCropExisting(viewerCtx.lineNum, viewerCtx.idx, viewerCtx.sec, viewerCtx.pi);
+}
 
-  const onUp = (ev) => {
-    window.removeEventListener('pointermove', onMove);
-    window.removeEventListener('pointerup', onUp);
-    window.removeEventListener('pointercancel', onUp);
-    document.querySelectorAll('.drop-zone').forEach(z => z.classList.remove('drag-over'));
-    if (dragging && dragGhost) {
-      dragGhost.remove();
-      dragGhost = null;
-      const el = document.elementFromPoint(ev.clientX, ev.clientY);
-      const dz = el ? el.closest('.drop-zone') : null;
-      if (dz && +dz.dataset.dropLine === lineNum && +dz.dataset.dropWo === idx) {
-        assignTrayTo(lineNum, idx, ti, dz.dataset.dropSec);
-      }
-    } else {
-      // Tap selects the thumbnail for tap-to-assign fallback
-      selectedTray = { lineNum, idx, ti };
-      renderLine(lineNum);
-    }
-    dragMeta = null;
-  };
+function viewerOpenMarkup() {
+  if (!viewerCtx) return;
+  openMarkupExisting(viewerCtx.lineNum, viewerCtx.idx, viewerCtx.sec, viewerCtx.pi);
+}
 
-  window.addEventListener('pointermove', onMove, { passive: false });
-  window.addEventListener('pointerup', onUp);
-  window.addEventListener('pointercancel', onUp);
+function viewerDeletePhoto() {
+  if (!viewerCtx || !confirm('Delete this photo?')) return;
+  deletePhoto(viewerCtx.lineNum, viewerCtx.idx, viewerCtx.sec, viewerCtx.pi);
+  requestCloseModal('viewer');
 }
 
 // ================= W/O FIELD HELPERS =================
@@ -1514,27 +1794,20 @@ function removeWO(lineNum, idx) {
   state['line'+lineNum].splice(idx, 1); renderLine(lineNum); saveState();
 }
 
-// ================= FIXED HD CROP & STRAIGHTEN EDITOR =================
-let cropTarget = null;
-let cropImg = null;
-let cropAngle = 0;
-let cropRect = { x: 0, y: 0, w: 0, h: 0 };
-let dispW = 0, dispH = 0;
+// ================= HD CROP & STRAIGHTEN EDITOR =================
+let cropTarget = null, cropImg = null, cropAngle = 0;
+let cropRect = { x: 0, y: 0, w: 0, h: 0 }, dispW = 0, dispH = 0;
 
 function openCropExisting(lineNum, idx, sec, pi) {
   const item = state['line'+lineNum][idx].photos[sec][pi];
   cropTarget = { lineNum, idx, sec, pi, origUrl: item.origUrl || item.dataUrl };
   const im = new Image();
   im.onload = () => {
-    cropImg = im;
-    cropAngle = 0;
+    cropImg = im; cropAngle = 0;
     document.getElementById('cropAngle').value = 0;
     document.getElementById('cropAngleVal').textContent = '0.0°';
     const modal = document.getElementById('cropModal');
-    if (!modal.classList.contains('open')) {
-      modal.classList.add('open');
-      pushModalState('crop');
-    }
+    if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalState('crop'); }
     requestAnimationFrame(() => drawCropCanvas(true));
   };
   im.src = cropTarget.origUrl;
@@ -1543,7 +1816,6 @@ function openCropExisting(lineNum, idx, sec, pi) {
 function drawCropCanvas(resetBox = false) {
   if (!cropImg) return;
   const stage = document.getElementById('cropStage');
-  // Use exact inner stage dimensions with safe padding (28px left/right avoids Android edge swipe)
   const maxW = Math.max(200, stage.clientWidth - 56);
   const maxH = Math.max(180, stage.clientHeight - 48);
   const rad = cropAngle * Math.PI / 180;
@@ -1555,22 +1827,16 @@ function drawCropCanvas(resetBox = false) {
   dispH = Math.max(60, Math.round(rotH * scale));
 
   const canvas = document.getElementById('cropCanvas');
-  canvas.width = dispW;
-  canvas.height = dispH;
-  canvas.style.width = dispW + 'px';
-  canvas.style.height = dispH + 'px';
-
+  canvas.width = dispW; canvas.height = dispH;
+  canvas.style.width = dispW + 'px'; canvas.style.height = dispH + 'px';
   const ctx = canvas.getContext('2d');
   ctx.clearRect(0, 0, dispW, dispH);
-  ctx.save();
-  ctx.translate(dispW / 2, dispH / 2);
-  ctx.rotate(rad);
-  ctx.drawImage(cropImg, -cropImg.width * scale / 2, -cropImg.height * scale / 2, cropImg.width * scale, cropImg.height * scale);
+  ctx.save(); ctx.translate(dispW/2, dispH/2); ctx.rotate(rad);
+  ctx.drawImage(cropImg, -cropImg.width*scale/2, -cropImg.height*scale/2, cropImg.width*scale, cropImg.height*scale);
   ctx.restore();
 
-  if (resetBox) {
-    cropRect = { x: 0, y: 0, w: dispW, h: dispH };
-  } else {
+  if (resetBox) cropRect = { x: 0, y: 0, w: dispW, h: dispH };
+  else {
     cropRect.x = Math.max(0, Math.min(cropRect.x, dispW - 36));
     cropRect.y = Math.max(0, Math.min(cropRect.y, dispH - 36));
     cropRect.w = Math.max(36, Math.min(cropRect.w, dispW - cropRect.x));
@@ -1581,10 +1847,8 @@ function drawCropCanvas(resetBox = false) {
 
 function syncCropBoxDOM() {
   const b = document.getElementById('cropBox');
-  b.style.left = cropRect.x + 'px';
-  b.style.top = cropRect.y + 'px';
-  b.style.width = cropRect.w + 'px';
-  b.style.height = cropRect.h + 'px';
+  b.style.left = cropRect.x + 'px'; b.style.top = cropRect.y + 'px';
+  b.style.width = cropRect.w + 'px'; b.style.height = cropRect.h + 'px';
 }
 
 function onAngleChange(v) {
@@ -1598,9 +1862,8 @@ function rotate90(delta) {
   const r = delta * Math.PI / 180;
   c.width = cropImg.height; c.height = cropImg.width;
   const ctx = c.getContext('2d');
-  ctx.translate(c.width / 2, c.height / 2);
-  ctx.rotate(r);
-  ctx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
+  ctx.translate(c.width/2, c.height/2); ctx.rotate(r);
+  ctx.drawImage(cropImg, -cropImg.width/2, -cropImg.height/2);
   const ni = new Image();
   ni.onload = () => {
     cropImg = ni; cropAngle = 0;
@@ -1627,16 +1890,13 @@ function resetCropUI() {
   let dragMode = null, sx = 0, sy = 0, orig = null;
   const box = document.getElementById('cropBox');
   box.addEventListener('pointerdown', e => {
-    e.preventDefault();
-    dragMode = e.target.dataset.dir || 'move';
-    sx = e.clientX; sy = e.clientY;
-    orig = { ...cropRect };
+    e.preventDefault(); dragMode = e.target.dataset.dir || 'move';
+    sx = e.clientX; sy = e.clientY; orig = { ...cropRect };
     box.setPointerCapture(e.pointerId);
   });
   box.addEventListener('pointermove', e => {
     if (!dragMode) return;
-    const dx = e.clientX - sx, dy = e.clientY - sy;
-    const minS = 36;
+    const dx = e.clientX - sx, dy = e.clientY - sy, minS = 36;
     let { x, y, w, h } = orig;
     if (dragMode === 'move') {
       x = Math.max(0, Math.min(dispW - w, x + dx));
@@ -1644,17 +1904,10 @@ function resetCropUI() {
     } else {
       if (dragMode.includes('e')) w = Math.max(minS, Math.min(dispW - x, w + dx));
       if (dragMode.includes('s')) h = Math.max(minS, Math.min(dispH - y, h + dy));
-      if (dragMode.includes('w')) {
-        const nx = Math.max(0, Math.min(x + w - minS, x + dx));
-        w = w + (x - nx); x = nx;
-      }
-      if (dragMode.includes('n')) {
-        const ny = Math.max(0, Math.min(y + h - minS, y + dy));
-        h = h + (y - ny); y = ny;
-      }
+      if (dragMode.includes('w')) { const nx = Math.max(0, Math.min(x + w - minS, x + dx)); w += (x - nx); x = nx; }
+      if (dragMode.includes('n')) { const ny = Math.max(0, Math.min(y + h - minS, y + dy)); h += (y - ny); y = ny; }
     }
-    cropRect = { x, y, w, h };
-    syncCropBoxDOM();
+    cropRect = { x, y, w, h }; syncCropBoxDOM();
   });
   box.addEventListener('pointerup', () => { dragMode = null; });
   box.addEventListener('pointercancel', () => { dragMode = null; });
@@ -1669,9 +1922,8 @@ function applyCrop() {
   const fullC = document.createElement('canvas');
   fullC.width = fullW; fullC.height = fullH;
   const fctx = fullC.getContext('2d');
-  fctx.translate(fullW / 2, fullH / 2);
-  fctx.rotate(rad);
-  fctx.drawImage(cropImg, -cropImg.width / 2, -cropImg.height / 2);
+  fctx.translate(fullW/2, fullH/2); fctx.rotate(rad);
+  fctx.drawImage(cropImg, -cropImg.width/2, -cropImg.height/2);
 
   const rx = cropRect.x / dispW, ry = cropRect.y / dispH;
   const rw = cropRect.w / dispW, rh = cropRect.h / dispH;
@@ -1692,14 +1944,207 @@ function applyCrop() {
   const finalUrl = outC.toDataURL('image/jpeg', 0.88);
 
   state['line'+cropTarget.lineNum][cropTarget.idx].photos[cropTarget.sec][cropTarget.pi].dataUrl = finalUrl;
+  if (viewerCtx && document.getElementById('viewerModal').classList.contains('open')) {
+    document.getElementById('viewerImg').src = finalUrl;
+  }
   renderLine(cropTarget.lineNum);
   requestCloseModal('crop');
   saveState();
   showToast('Crop applied');
 }
 
+// ================= MARKUP EDITOR (Pen, Arrow, Box, Circle, Text) =================
+let mkTarget = null, mkImg = null, mkTool = 'pen', mkColor = '#ef4444';
+let mkStrokes = [], mkCurrent = null, mkDispW = 0, mkDispH = 0;
+
+function openMarkupExisting(lineNum, idx, sec, pi) {
+  const item = state['line'+lineNum][idx].photos[sec][pi];
+  mkTarget = { lineNum, idx, sec, pi };
+  mkStrokes = [];
+  const im = new Image();
+  im.onload = () => {
+    mkImg = im;
+    const modal = document.getElementById('markupModal');
+    if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalState('markup'); }
+    requestAnimationFrame(() => initMarkupCanvas());
+  };
+  im.src = item.dataUrl;
+}
+
+function initMarkupCanvas() {
+  if (!mkImg) return;
+  const stage = document.getElementById('markupStage');
+  const maxW = Math.max(220, stage.clientWidth - 32);
+  const maxH = Math.max(180, stage.clientHeight - 24);
+  const scale = Math.min(maxW / mkImg.width, maxH / mkImg.height);
+  mkDispW = Math.max(60, Math.round(mkImg.width * scale));
+  mkDispH = Math.max(60, Math.round(mkImg.height * scale));
+  const c = document.getElementById('markupCanvas');
+  c.width = mkDispW; c.height = mkDispH;
+  c.style.width = mkDispW + 'px'; c.style.height = mkDispH + 'px';
+  redrawMarkup();
+}
+
+function setMarkupTool(t) {
+  mkTool = t;
+  document.querySelectorAll('.mk-tool[data-mt]').forEach(b => b.classList.toggle('active', b.dataset.mt === t));
+}
+function setMarkupColor(c) {
+  mkColor = c;
+  document.querySelectorAll('.mk-color').forEach(b => b.classList.toggle('active', b.dataset.mc === c));
+}
+function markupUndo() { mkStrokes.pop(); redrawMarkup(); }
+function markupClear() { mkStrokes = []; redrawMarkup(); }
+
+function drawStrokeOnCtx(ctx, s, scaleX, scaleY) {
+  const avgS = (scaleX + scaleY) / 2;
+  ctx.strokeStyle = s.color;
+  ctx.fillStyle = s.color;
+  ctx.lineWidth = s.size * avgS;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  if (s.tool === 'pen') {
+    if (s.pts.length < 2) return;
+    ctx.beginPath();
+    ctx.moveTo(s.pts[0].x * scaleX, s.pts[0].y * scaleY);
+    for (let i = 1; i < s.pts.length; i++) ctx.lineTo(s.pts[i].x * scaleX, s.pts[i].y * scaleY);
+    ctx.stroke();
+  } else if (s.tool === 'box') {
+    const x = s.x1 * scaleX, y = s.y1 * scaleY, w = (s.x2 - s.x1) * scaleX, h = (s.y2 - s.y1) * scaleY;
+    ctx.strokeRect(x, y, w, h);
+  } else if (s.tool === 'circle') {
+    const cx = ((s.x1 + s.x2) / 2) * scaleX, cy = ((s.y1 + s.y2) / 2) * scaleY;
+    const rx = Math.abs((s.x2 - s.x1) / 2) * scaleX, ry = Math.abs((s.y2 - s.y1) / 2) * scaleY;
+    ctx.beginPath(); ctx.ellipse(cx, cy, Math.max(1, rx), Math.max(1, ry), 0, 0, Math.PI * 2); ctx.stroke();
+  } else if (s.tool === 'arrow') {
+    const x1 = s.x1 * scaleX, y1 = s.y1 * scaleY, x2 = s.x2 * scaleX, y2 = s.y2 * scaleY;
+    const headLen = Math.max(12, s.size * 3.5) * avgS;
+    const ang = Math.atan2(y2 - y1, x2 - x1);
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - headLen * Math.cos(ang - Math.PI / 6), y2 - headLen * Math.sin(ang - Math.PI / 6));
+    ctx.moveTo(x2, y2);
+    ctx.lineTo(x2 - headLen * Math.cos(ang + Math.PI / 6), y2 - headLen * Math.sin(ang + Math.PI / 6));
+    ctx.stroke();
+  } else if (s.tool === 'text') {
+    const fontSize = Math.round((14 + s.size * 2.5) * avgS);
+    ctx.font = `bold ${fontSize}px -apple-system, BlinkMacSystemFont, sans-serif`;
+    ctx.textBaseline = 'middle';
+    ctx.lineWidth = Math.max(2, fontSize * 0.14);
+    ctx.strokeStyle = s.color === '#000000' ? '#ffffff' : 'rgba(0,0,0,0.75)';
+    ctx.strokeText(s.text, s.x1 * scaleX, s.y1 * scaleY);
+    ctx.fillStyle = s.color;
+    ctx.fillText(s.text, s.x1 * scaleX, s.y1 * scaleY);
+  }
+}
+
+function redrawMarkup() {
+  const c = document.getElementById('markupCanvas');
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, mkDispW, mkDispH);
+  ctx.drawImage(mkImg, 0, 0, mkDispW, mkDispH);
+  mkStrokes.forEach(s => drawStrokeOnCtx(ctx, s, 1, 1));
+  if (mkCurrent) drawStrokeOnCtx(ctx, mkCurrent, 1, 1);
+}
+
+(function initMarkupEvents() {
+  const c = document.getElementById('markupCanvas');
+  const getPt = e => {
+    const r = c.getBoundingClientRect();
+    return { x: e.clientX - r.left, y: e.clientY - r.top };
+  };
+  c.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    const pt = getPt(e);
+    const sz = parseFloat(document.getElementById('mkSize').value) || 4;
+    if (mkTool === 'text') {
+      const txt = prompt('Enter label text:');
+      if (txt && txt.trim()) {
+        mkStrokes.push({ tool: 'text', color: mkColor, size: sz, x1: pt.x, y1: pt.y, text: txt.trim() });
+        redrawMarkup();
+      }
+      return;
+    }
+    c.setPointerCapture(e.pointerId);
+    if (mkTool === 'pen') mkCurrent = { tool: 'pen', color: mkColor, size: sz, pts: [pt] };
+    else mkCurrent = { tool: mkTool, color: mkColor, size: sz, x1: pt.x, y1: pt.y, x2: pt.x, y2: pt.y };
+    redrawMarkup();
+  });
+  c.addEventListener('pointermove', e => {
+    if (!mkCurrent) return;
+    const pt = getPt(e);
+    if (mkCurrent.tool === 'pen') mkCurrent.pts.push(pt);
+    else { mkCurrent.x2 = pt.x; mkCurrent.y2 = pt.y; }
+    redrawMarkup();
+  });
+  const endDraw = () => {
+    if (!mkCurrent) return;
+    mkStrokes.push(mkCurrent);
+    mkCurrent = null;
+    redrawMarkup();
+  };
+  c.addEventListener('pointerup', endDraw);
+  c.addEventListener('pointercancel', endDraw);
+})();
+
+function applyMarkup() {
+  if (!mkImg || !mkTarget) return;
+  const outC = document.createElement('canvas');
+  outC.width = mkImg.width; outC.height = mkImg.height;
+  const ctx = outC.getContext('2d');
+  ctx.drawImage(mkImg, 0, 0);
+  const sx = mkImg.width / mkDispW, sy = mkImg.height / mkDispH;
+  mkStrokes.forEach(s => drawStrokeOnCtx(ctx, s, sx, sy));
+  const finalUrl = outC.toDataURL('image/jpeg', 0.88);
+
+  state['line'+mkTarget.lineNum][mkTarget.idx].photos[mkTarget.sec][mkTarget.pi].dataUrl = finalUrl;
+  if (viewerCtx && document.getElementById('viewerModal').classList.contains('open')) {
+    document.getElementById('viewerImg').src = finalUrl;
+  }
+  renderLine(mkTarget.lineNum);
+  requestCloseModal('markup');
+  saveState();
+  showToast('Markup saved');
+}
+
 // ================= SETTINGS MODAL =================
+let tempQCMembers = [];
+
+function renderQCSettingsList() {
+  const box = document.getElementById('set-qcList');
+  box.innerHTML = tempQCMembers.map((m, i) => `
+    <div class="qc-set-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+        <span style="font-size:12px; font-weight:800; color:var(--primary);">QC Member #${i+1}</span>
+        ${tempQCMembers.length > 1 ? `<button class="btn-x" style="width:28px; height:28px;" onclick="removeQCMemberSetting(${i})">×</button>` : ''}
+      </div>
+      <div class="row-2">
+        <input type="text" value="${esc(m.name)}" placeholder="Name (e.g. Mohanraj.)" oninput="tempQCMembers[${i}].name=this.value">
+        <input type="text" value="${esc(m.title)}" placeholder="Title (e.g. Quality Executive.)" oninput="tempQCMembers[${i}].title=this.value">
+      </div>
+      <input type="text" style="margin-top:6px;" value="${esc(m.hp)}" placeholder="HP (e.g. +65 9050 8070)" oninput="tempQCMembers[${i}].hp=this.value">
+    </div>
+  `).join('');
+  document.getElementById('btnAddQCSet').style.display = tempQCMembers.length < 4 ? 'inline-flex' : 'none';
+}
+
+function addQCMemberSetting() {
+  if (tempQCMembers.length >= 4) return;
+  tempQCMembers.push({ name: '', title: 'Quality Technician.', hp: '+65 ' });
+  renderQCSettingsList();
+}
+
+function removeQCMemberSetting(i) {
+  tempQCMembers.splice(i, 1);
+  renderQCSettingsList();
+}
+
 function openSettings() {
+  tempQCMembers = JSON.parse(JSON.stringify(settings.qcMembers || DEFAULT_SETTINGS.qcMembers));
+  renderQCSettingsList();
+  document.getElementById('set-showLogo').checked = settings.showLogo !== false;
   document.getElementById('set-to').value = settings.to;
   document.getElementById('set-cc').value = settings.cc;
   document.getElementById('set-woPrefix').value = settings.woPrefix;
@@ -1711,18 +2156,20 @@ function openSettings() {
   document.getElementById('set-lotPrefixes').value = settings.lotPrefixes.join(', ');
   document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === settings.theme));
   const modal = document.getElementById('settingsModal');
-  if (!modal.classList.contains('open')) {
-    modal.classList.add('open');
-    pushModalState('settings');
-  }
+  if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalState('settings'); }
 }
+
 function pickTheme(t) {
   settings.theme = t;
   applyTheme(t);
   document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === t));
 }
+
 function saveSettingsModal() {
   const split = id => document.getElementById(id).value.split(',').map(s=>s.trim()).filter(Boolean);
+  const cleanedQC = tempQCMembers.filter(m => m.name.trim()).slice(0, 4);
+  settings.qcMembers = cleanedQC.length ? cleanedQC : JSON.parse(JSON.stringify(DEFAULT_SETTINGS.qcMembers));
+  settings.showLogo = document.getElementById('set-showLogo').checked;
   settings.to = document.getElementById('set-to').value.trim();
   settings.cc = document.getElementById('set-cc').value.trim();
   settings.woPrefix = document.getElementById('set-woPrefix').value.trim() || 'PRD26-0';
@@ -1732,7 +2179,7 @@ function saveSettingsModal() {
   settings.codes = split('set-codes');
   settings.prodPrefixes = split('set-prodPrefixes');
   settings.lotPrefixes = split('set-lotPrefixes');
-  localStorage.setItem('qc_summary_settings_v5', JSON.stringify(settings));
+  localStorage.setItem('qc_summary_settings_v8', JSON.stringify(settings));
   state.to = settings.to;
   state.cc = settings.cc;
   state.sealing.t1 = settings.temp1;
@@ -1744,10 +2191,11 @@ function saveSettingsModal() {
   requestCloseModal('settings');
   showToast('Settings saved permanently');
 }
+
 function resetSettingsDefaults() {
   if (!confirm('Restore default settings?')) return;
-  settings = { ...DEFAULT_SETTINGS };
-  localStorage.setItem('qc_summary_settings_v5', JSON.stringify(settings));
+  settings = JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
+  localStorage.setItem('qc_summary_settings_v8', JSON.stringify(settings));
   applyTheme(settings.theme);
   openSettings();
   showToast('Defaults restored');
@@ -1755,8 +2203,9 @@ function resetSettingsDefaults() {
 
 function confirmReset() {
   if (!confirm('Reset all report fields and photos? (Settings will be kept)')) return;
+  const keepQC = state.qcIndex || 0;
   state = createDefaultState();
-  selectedTray = null;
+  state.qcIndex = keepQC;
   tabScrollPos.general = 0; tabScrollPos.line1 = 0; tabScrollPos.line2 = 0;
   renderAllGeneral();
   renderLine(1); renderLine(2);
@@ -1796,14 +2245,10 @@ function buildReport(forEML = false) {
   };
 
   const F_BASE = `font-family:'Times New Roman',serif; font-size:13pt;`;
-  // Outlook desktop (Word engine) requires percentage line-height (150%) and pt margins
   const F = `${F_BASE} color:#242424; line-height:150%;`;
   const LI_STYLE = `${F} margin-top:0pt; margin-bottom:4pt;`;
-  const SEC_P = `margin-top:0pt; margin-bottom:6pt; font-weight:bold; ${F}`;
   const SPACER_P = `<p style="margin:0pt; line-height:150%; font-size:10pt;">&nbsp;</p>`;
-  // Compact data cell (tight row height, no extra paragraph spacing)
   const TD = `border:1px solid #000; padding:2pt 6pt; text-align:center; ${F_BASE} color:#242424; line-height:105%;`;
-  // Header cell untouched
   const TH = `border:1px solid #000; padding:5pt 7pt; text-align:center; font-weight:bold; ${F_BASE} color:#242424; line-height:125%;`;
 
   const active1 = state.activeLines[1], active2 = state.activeLines[2];
@@ -1824,7 +2269,7 @@ function buildReport(forEML = false) {
     ? `<ul style="margin:4pt 0pt 8pt 36pt; padding-left:16pt;">${opLines.map(l => `<li style="${LI_STYLE}">${l}</li>`).join('')}</ul>`
     : `<ul style="margin:4pt 0pt 8pt 36pt; padding-left:16pt;"><li style="${LI_STYLE}">Nil</li></ul>`;
 
-  // 3. MD rows (compact data rows)
+  // 3. MD rows
   const mdRows = actList.map(n => {
     const m = state.md['l'+n];
     return `<tr>
@@ -1837,7 +2282,7 @@ function buildReport(forEML = false) {
     </tr>`;
   }).join('');
 
-  // 4. Sealing Temp rows (compact data rows)
+  // 4. Sealing Temp rows
   const sealTempRows = actList.map(n => `
     <tr>
       <td style="${TD} font-weight:bold;">${n}</td>
@@ -1872,7 +2317,7 @@ function buildReport(forEML = false) {
     }).join('');
   }).join('');
 
-  // 5. FG Samples rows (compact single line per W/O)
+  // 5. FG Samples rows
   const fgRows = actList.map(n => {
     const lines = state['line'+n].map(formatFGSampleLine).filter(Boolean);
     const cellContent = lines.length
@@ -1884,7 +2329,7 @@ function buildReport(forEML = false) {
     </tr>`;
   }).join('');
 
-  // Side-by-Side W/O Photo Tables (Red #EE0000 / Blue #00B0F0)
+  // Side-by-Side W/O Photo Tables
   const buildSideBySidePhotos = (lineNum, sec, color) => {
     const wosWithPhotos = state['line'+lineNum].filter(wo => (wo.photos[sec] || []).length > 0);
     if (!wosWithPhotos.length) return '';
@@ -1911,7 +2356,7 @@ function buildReport(forEML = false) {
       + buildSideBySidePhotos(n, 'weight', '#EE0000');
   }).join('');
 
-  // 7. Stencilling (Red #EE0000, vertical stack per W/O)
+  // 7. Stencilling
   const stencilHtml = actList.map(n => {
     const wosWithPhotos = state['line'+n].filter(wo => (wo.photos.stencil || []).length > 0);
     if (!wosWithPhotos.length) {
@@ -1937,6 +2382,21 @@ function buildReport(forEML = false) {
 
   const hlLines = (state.highlights || 'Nil').split('\n').map(s=>s.trim()).filter(Boolean);
   const hlHtml = `<ul style="margin:4pt 0pt 10pt 20pt; padding-left:16pt;">${(hlLines.length ? hlLines : ['Nil']).map(h => `<li style="${LI_STYLE}">${esc(h)}</li>`).join('')}</ul>`;
+
+  // Exact QC Signature + Company Logo
+  const qc = (settings.qcMembers && settings.qcMembers[state.qcIndex]) || settings.qcMembers[0] || DEFAULT_SETTINGS.qcMembers[0];
+  const SIG_F = `font-family:'Aptos','Calibri',Arial,sans-serif; font-size:10pt; line-height:130%; margin:0pt;`;
+  const logoHtml = (settings.showLogo !== false)
+    ? `<p style="margin:6pt 0pt 0pt 0pt;"><img src="${imgSrc(COMPANY_LOGO_DATA_URL)}" width="210" height="85" style="width:210px; height:85px; display:block;"></p>`
+    : '';
+  const sigHtml = `
+  <p style="margin:14pt 0pt 8pt 0pt; font-weight:bold; font-family:'Aptos','Calibri',Arial,sans-serif; font-size:12pt; color:#000; line-height:150%;">Thank You,</p>
+  <p style="${SIG_F} color:#1F497D;">Best Regards,</p>
+  <p style="${SIG_F} color:#1F497D;">${esc(qc.name)}</p>
+  <p style="${SIG_F} color:#1F497D;">&nbsp;</p>
+  <p style="${SIG_F} color:#1F497D;">${esc(qc.title)}</p>
+  ${qc.hp ? `<p style="${SIG_F} color:gray;">HP: ${esc(qc.hp)}</p>` : ''}
+  ${logoHtml}`;
 
   const bodyInner = `
 <div style="${F}">
@@ -2036,7 +2496,7 @@ function buildReport(forEML = false) {
   </ol>
   ${paperHtml}
 
-  <p style="margin:14pt 0pt 0pt 0pt; font-weight:bold; font-family:Calibri,Arial,sans-serif; font-size:12pt; color:#000; line-height:150%;">Thank You,</p>
+  ${sigHtml}
 </div>`;
 
   const outlookStyles = `<style>
@@ -2090,8 +2550,7 @@ function updateEMLSizeBadge() {
 }
 
 // ================= FIT-WIDTH + PINCH-ZOOM PREVIEW =================
-let previewScale = 1;
-let fitScale = 1;
+let previewScale = 1, fitScale = 1;
 
 function applyPreviewScale(s) {
   previewScale = Math.max(0.25, Math.min(2.5, s));
@@ -2123,10 +2582,7 @@ function openPreview() {
   document.getElementById('previewSubject').innerHTML = hdr;
   document.getElementById('previewBody').innerHTML = bodyInner;
   const modal = document.getElementById('previewModal');
-  if (!modal.classList.contains('open')) {
-    modal.classList.add('open');
-    pushModalState('preview');
-  }
+  if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalState('preview'); }
   requestAnimationFrame(() => {
     fitPreviewWidth();
     setTimeout(() => applyPreviewScale(previewScale), 120);
@@ -2189,6 +2645,7 @@ function downloadEML() {
     state = saved;
     if (state.to === undefined) state.to = settings.to;
     if (state.cc === undefined) state.cc = settings.cc;
+    if (state.qcIndex === undefined) state.qcIndex = 0;
     ['line1','line2'].forEach(lk => {
       (state[lk] || []).forEach(wo => { if (!wo.tray) wo.tray = []; });
     });
