@@ -200,7 +200,7 @@
     display: block; font-size: 12px; font-weight: 700; color: var(--muted);
     margin: 11px 0 5px 0;
   }
-  input[type="text"], input[type="number"], textarea, select {
+  input[type="text"], input[type="email"], input[type="number"], textarea, select {
     width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
     font-size: 14px; font-weight: 500; background: var(--input-bg); color: var(--text);
     outline: none; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
@@ -303,20 +303,23 @@
     cursor: pointer; margin-bottom: 14px;
   }
 
-  /* Clean 2-Button Sticky Bottom Bar */
+  /* Clean 3-Button Sticky Bottom Bar */
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
     background: var(--topbar-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
     border-top: 1px solid var(--border);
-    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
-    display: grid; grid-template-columns: 1fr 1.35fr; gap: 10px;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: 0.85fr 0.85fr 1.35fr; gap: 8px;
   }
   .btn-act {
-    border: none; border-radius: 12px; padding: 12px 10px; font-size: 14px; font-weight: 800;
-    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    border: none; border-radius: 12px; padding: 12px 8px; font-size: 13px; font-weight: 800;
+    cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    white-space: nowrap;
   }
+  .btn-act:disabled { opacity: 0.65; cursor: wait; }
   .btn-preview { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
   .btn-dl { background: var(--primary); color: #fff; box-shadow: 0 4px 12px var(--primary-glow); }
+  .btn-outlook { background: #0078d4; color: #fff; box-shadow: 0 4px 12px rgba(0,120,212,0.28); }
 
   /* ================= MODALS ================= */
   .modal-bg {
@@ -742,10 +745,11 @@
   </div>
 </div>
 
-<!-- Clean 2-Button Sticky Bottom Bar -->
+<!-- Clean 3-Button Sticky Bottom Bar -->
 <div class="bottom-bar">
   <button class="btn-act btn-preview" onclick="openPreview()">👁️ Preview</button>
-  <button class="btn-act btn-dl" onclick="downloadEML()">⬇️ Download .eml</button>
+  <button class="btn-act btn-dl" onclick="downloadEML()">⬇️ .eml</button>
+  <button class="btn-act btn-outlook" id="btnSendOutlook" onclick="sendToOutlook()">📧 Send to Outlook</button>
 </div>
 
 <!-- SETTINGS MODAL -->
@@ -773,6 +777,17 @@
         <button class="theme-btn" data-t="forest" onclick="pickTheme('forest')"><span class="swatch" style="background:#071410"></span>Forest</button>
         <button class="theme-btn" data-t="violet" onclick="pickTheme('violet')"><span class="swatch" style="background:#18132b"></span>Violet</button>
         <button class="theme-btn" data-t="ambernight" onclick="pickTheme('ambernight')"><span class="swatch" style="background:#f59e0b"></span>Amber</button>
+      </div>
+
+      <label class="lbl" style="margin-top:16px; color:#0078d4;">📧 Send .eml to Outlook (Auto Email)</label>
+      <div class="qc-set-card">
+        <label class="lbl" style="margin-top:2px;">Send .eml To (Your Outlook Email)</label>
+        <input type="email" id="set-outlookEmail" placeholder="your.name@company.com">
+        <div style="font-size:11px; color:var(--muted); margin-top:4px;">
+          Each user can enter their own Outlook email here. The .eml file will be emailed directly to this inbox.
+        </div>
+        <label class="lbl" style="margin-top:10px;">Apps Script Web App URL (Optional Override)</label>
+        <input type="text" id="set-appsScriptUrl" placeholder="Uses built-in automatic URL if left blank">
       </div>
 
       <label class="lbl" style="margin-top:16px;">QC Signatures (Max 4)</label>
@@ -848,6 +863,7 @@
   <div class="preview-head">
     <strong style="font-size:15px;">📧 Report Preview</strong>
     <div style="display:flex; gap:6px;">
+      <button class="icon-btn" style="background:#0078d4; color:#fff; border:none;" onclick="sendToOutlook()">📧 Outlook</button>
       <button class="icon-btn" style="background:var(--primary); color:#fff; border:none;" onclick="downloadEML()">⬇️ .eml</button>
       <button class="icon-btn" onclick="requestCloseModal('preview')">✕</button>
     </div>
@@ -952,10 +968,16 @@
 const COMPANY_LOGO_B64 = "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";
 const COMPANY_LOGO_DATA_URL = "data:image/jpeg;base64," + COMPANY_LOGO_B64;
 
+// ================= AUTO-SEND TO OUTLOOK (GOOGLE APPS SCRIPT) =================
+// Paste your deployed Google Apps Script Web App URL here once so every device works automatically:
+const BUILTIN_APPS_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyXlSoMBKP965vjV7eWnAlzHeIZ5AZFKE5qygRQX3h-GX99XTV6exErSrjUDOv0FKtE/exec';
+
 // ================= PERMANENT SETTINGS =================
 const DEFAULT_SETTINGS = {
   theme: 'emerald',
   showLogo: true,
+  outlookEmail: '',
+  appsScriptUrl: '',
   qcMembers: [
     { name: 'Mohanraj.', title: 'Quality Executive.', hp: '+65 9050 8070' },
     { name: 'Kishore.', title: 'Quality Technician.', hp: '+65 8356 8590' }
@@ -2145,6 +2167,8 @@ function openSettings() {
   tempQCMembers = JSON.parse(JSON.stringify(settings.qcMembers || DEFAULT_SETTINGS.qcMembers));
   renderQCSettingsList();
   document.getElementById('set-showLogo').checked = settings.showLogo !== false;
+  document.getElementById('set-outlookEmail').value = settings.outlookEmail || '';
+  document.getElementById('set-appsScriptUrl').value = settings.appsScriptUrl || '';
   document.getElementById('set-to').value = settings.to;
   document.getElementById('set-cc').value = settings.cc;
   document.getElementById('set-woPrefix').value = settings.woPrefix;
@@ -2170,6 +2194,8 @@ function saveSettingsModal() {
   const cleanedQC = tempQCMembers.filter(m => m.name.trim()).slice(0, 4);
   settings.qcMembers = cleanedQC.length ? cleanedQC : JSON.parse(JSON.stringify(DEFAULT_SETTINGS.qcMembers));
   settings.showLogo = document.getElementById('set-showLogo').checked;
+  settings.outlookEmail = document.getElementById('set-outlookEmail').value.trim();
+  settings.appsScriptUrl = document.getElementById('set-appsScriptUrl').value.trim();
   settings.to = document.getElementById('set-to').value.trim();
   settings.cc = document.getElementById('set-cc').value.trim();
   settings.woPrefix = document.getElementById('set-woPrefix').value.trim() || 'PRD26-0';
@@ -2632,6 +2658,63 @@ function downloadEML() {
   a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   showToast('Downloaded ' + fileName);
+}
+
+let isSendingOutlook = false;
+async function sendToOutlook() {
+  if (isSendingOutlook) return;
+  const scriptUrl = (settings.appsScriptUrl || BUILTIN_APPS_SCRIPT_URL || '').trim();
+  const targetEmail = (settings.outlookEmail || '').trim();
+
+  if (!scriptUrl) {
+    openSettings();
+    setTimeout(() => {
+      const el = document.getElementById('set-appsScriptUrl');
+      if (el) el.focus();
+    }, 150);
+    showToast('Set your Apps Script URL in Settings first');
+    return;
+  }
+
+  if (!targetEmail || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(targetEmail)) {
+    openSettings();
+    setTimeout(() => {
+      const el = document.getElementById('set-outlookEmail');
+      if (el) el.focus();
+    }, 150);
+    showToast('Enter your Outlook email in Settings first');
+    return;
+  }
+
+  const { eml, fileName, subject } = buildEMLString();
+  const sizeMB = eml.length / (1024 * 1024);
+  if (sizeMB > 24) {
+    showToast('EML is ' + sizeMB.toFixed(1) + ' MB (max 24 MB for Gmail)');
+    return;
+  }
+
+  const btn = document.getElementById('btnSendOutlook');
+  const origHtml = btn ? btn.innerHTML : '';
+  isSendingOutlook = true;
+  if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Sending...'; }
+
+  try {
+    const res = await fetch(scriptUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ targetEmail, fileName, subject, eml })
+    });
+    const data = await res.json();
+    if (!data || !data.ok) {
+      throw new Error((data && data.error) || 'Failed to send email');
+    }
+    showToast('✅ Sent .eml to ' + targetEmail);
+  } catch (err) {
+    showToast('❌ Send failed: ' + (err.message || 'Check internet / URL'));
+  } finally {
+    isSendingOutlook = false;
+    if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+  }
 }
 
 // ================= BOOT =================
