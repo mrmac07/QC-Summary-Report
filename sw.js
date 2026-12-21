@@ -1,4 +1,4 @@
-const CACHE_NAME = 'qc-summary-report-v9';
+const CACHE_NAME = 'qc-summary-report-v11';
 const ASSETS = [
   './',
   './index.html',
