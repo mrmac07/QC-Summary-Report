@@ -12,104 +12,173 @@
 <link rel="icon" type="image/png" href="./favicon.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <style>
-  /* ================= 12 CURATED iOS-INSPIRED THEMES ================= */
-  :root, [data-theme="emerald"] {
-    --primary: #059669; --primary-dark: #047857; --primary-soft: rgba(5,150,105,0.11); --primary-glow: rgba(5,150,105,0.22);
-    --bg: #f2f4f7; --card: #ffffff; --surface: #f4f6f8; --text: #111827; --muted: #6b7280;
-    --border: rgba(15,23,42,0.08); --input-bg: #f8fafc; --danger: #ef4444; --danger-bg: rgba(239,68,68,0.10);
-    --topbar-bg: rgba(255,255,255,0.88); --topbar-text: #111827;
-    --radius: 16px; --shadow: 0 1px 3px rgba(15,23,42,0.05), 0 4px 14px rgba(15,23,42,0.03);
+  /* ================= CENTRALIZED THEME SYSTEM (LIGHT, DARK, INDUSTRIAL + ACCENTS) ================= */
+  :root, [data-theme="light"], [data-theme="emerald"] {
+    --primary: #059669; --primary-dark: #047857; --primary-soft: rgba(5,150,105,0.12); --primary-glow: rgba(5,150,105,0.24);
+    --bg: #eef2f6; --card: #ffffff; --surface: #f1f5f9; --surface-hover: #e2e8f0;
+    --text: #0f172a; --muted: #475569;
+    --border: rgba(15,23,42,0.10); --border-strong: rgba(15,23,42,0.18);
+    --input-bg: #f8fafc; --danger: #dc2626; --danger-bg: rgba(220,38,38,0.10);
+    --header-bg: #047857; --header-text: #ffffff; --header-muted: rgba(255,255,255,0.82);
+    --header-btn-bg: rgba(255,255,255,0.16); --header-btn-border: rgba(255,255,255,0.24);
+    --topbar-bg: rgba(255,255,255,0.96); --topbar-text: #0f172a;
+    --bottombar-bg: rgba(255,255,255,0.97); --bottombar-shadow: 0 -4px 18px rgba(15,23,42,0.08);
+    --radius: 16px; --shadow: 0 2px 6px rgba(15,23,42,0.06), 0 6px 20px rgba(15,23,42,0.04);
   }
   [data-theme="ocean"] {
-    --primary: #0284c7; --primary-dark: #0369a1; --primary-soft: rgba(2,132,199,0.11); --primary-glow: rgba(2,132,199,0.22);
-    --bg: #f1f5f9; --card: #ffffff; --surface: #f4f7fb; --text: #0f172a; --muted: #64748b;
-    --border: rgba(15,23,42,0.08); --input-bg: #f8fafc; --topbar-bg: rgba(255,255,255,0.88); --topbar-text: #0f172a;
+    --primary: #0284c7; --primary-dark: #0369a1; --primary-soft: rgba(2,132,199,0.12); --primary-glow: rgba(2,132,199,0.24);
+    --bg: #edf3f8; --card: #ffffff; --surface: #f1f5f9; --text: #0f172a; --muted: #475569;
+    --border: rgba(15,23,42,0.10); --border-strong: rgba(15,23,42,0.18); --input-bg: #f8fafc;
+    --header-bg: #0369a1; --header-text: #ffffff; --header-muted: rgba(255,255,255,0.82);
+    --topbar-bg: rgba(255,255,255,0.96); --topbar-text: #0f172a; --bottombar-bg: rgba(255,255,255,0.97);
   }
   [data-theme="indigo"] {
-    --primary: #4f46e5; --primary-dark: #4338ca; --primary-soft: rgba(79,70,229,0.11); --primary-glow: rgba(79,70,229,0.22);
-    --bg: #f3f4f8; --card: #ffffff; --surface: #f6f7fb; --text: #111827; --muted: #6b7280;
-    --border: rgba(15,23,42,0.08); --input-bg: #f8f9fc; --topbar-bg: rgba(255,255,255,0.88); --topbar-text: #111827;
+    --primary: #4f46e5; --primary-dark: #4338ca; --primary-soft: rgba(79,70,229,0.12); --primary-glow: rgba(79,70,229,0.24);
+    --bg: #eef0f7; --card: #ffffff; --surface: #f3f4f8; --text: #0f172a; --muted: #475569;
+    --border: rgba(15,23,42,0.10); --border-strong: rgba(15,23,42,0.18); --input-bg: #f8f9fc;
+    --header-bg: #3730a3; --header-text: #ffffff; --header-muted: rgba(255,255,255,0.82);
+    --topbar-bg: rgba(255,255,255,0.96); --topbar-text: #0f172a; --bottombar-bg: rgba(255,255,255,0.97);
   }
   [data-theme="sand"] {
-    --primary: #c2410c; --primary-dark: #9a3412; --primary-soft: rgba(194,65,12,0.10); --primary-glow: rgba(194,65,12,0.20);
-    --bg: #f6f3ee; --card: #ffffff; --surface: #faf8f5; --text: #1c1917; --muted: #78716c;
-    --border: rgba(28,25,23,0.09); --input-bg: #faf8f5; --topbar-bg: rgba(255,255,255,0.90); --topbar-text: #1c1917;
+    --primary: #c2410c; --primary-dark: #9a3412; --primary-soft: rgba(194,65,12,0.11); --primary-glow: rgba(194,65,12,0.22);
+    --bg: #f4efe8; --card: #ffffff; --surface: #f8f4ee; --text: #1c1917; --muted: #57534e;
+    --border: rgba(28,25,23,0.11); --border-strong: rgba(28,25,23,0.20); --input-bg: #faf8f5;
+    --header-bg: #9a3412; --header-text: #ffffff; --header-muted: rgba(255,255,255,0.82);
+    --topbar-bg: rgba(255,255,255,0.96); --topbar-text: #1c1917; --bottombar-bg: rgba(255,255,255,0.97);
   }
   [data-theme="rose"] {
-    --primary: #e11d48; --primary-dark: #be123c; --primary-soft: rgba(225,29,72,0.10); --primary-glow: rgba(225,29,72,0.20);
-    --bg: #f8f3f5; --card: #ffffff; --surface: #fbf7f8; --text: #18181b; --muted: #71717a;
-    --border: rgba(24,24,27,0.08); --input-bg: #faf7f8; --topbar-bg: rgba(255,255,255,0.90); --topbar-text: #18181b;
+    --primary: #e11d48; --primary-dark: #be123c; --primary-soft: rgba(225,29,72,0.11); --primary-glow: rgba(225,29,72,0.22);
+    --bg: #f6eff2; --card: #ffffff; --surface: #faf4f6; --text: #18181b; --muted: #52525b;
+    --border: rgba(24,24,27,0.10); --border-strong: rgba(24,24,27,0.18); --input-bg: #faf7f8;
+    --header-bg: #9f1239; --header-text: #ffffff; --header-muted: rgba(255,255,255,0.82);
+    --topbar-bg: rgba(255,255,255,0.96); --topbar-text: #18181b; --bottombar-bg: rgba(255,255,255,0.97);
   }
   [data-theme="slate"] {
-    --primary: #334155; --primary-dark: #1e293b; --primary-soft: rgba(51,65,85,0.10); --primary-glow: rgba(51,65,85,0.20);
-    --bg: #f3f4f6; --card: #ffffff; --surface: #f7f8fa; --text: #111827; --muted: #6b7280;
-    --border: rgba(17,24,39,0.09); --input-bg: #f9fafb; --topbar-bg: rgba(255,255,255,0.90); --topbar-text: #111827;
+    --primary: #334155; --primary-dark: #1e293b; --primary-soft: rgba(51,65,85,0.12); --primary-glow: rgba(51,65,85,0.22);
+    --bg: #edf0f3; --card: #ffffff; --surface: #f3f5f8; --text: #0f172a; --muted: #475569;
+    --border: rgba(15,23,42,0.11); --border-strong: rgba(15,23,42,0.20); --input-bg: #f8fafc;
+    --header-bg: #1e293b; --header-text: #ffffff; --header-muted: rgba(255,255,255,0.80);
+    --topbar-bg: rgba(255,255,255,0.96); --topbar-text: #0f172a; --bottombar-bg: rgba(255,255,255,0.97);
   }
-  [data-theme="obsidian"] {
-    --primary: #10b981; --primary-dark: #059669; --primary-soft: rgba(16,185,129,0.16); --primary-glow: rgba(16,185,129,0.26);
-    --bg: #0b0f17; --card: #151c28; --surface: #1d2636; --text: #f3f4f6; --muted: #9ca3af;
-    --border: rgba(255,255,255,0.08); --input-bg: #0f1520; --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
-    --topbar-bg: rgba(15,21,32,0.88); --topbar-text: #f9fafb; --shadow: 0 2px 12px rgba(0,0,0,0.35);
+  [data-theme="dark"], [data-theme="obsidian"] {
+    --primary: #10b981; --primary-dark: #059669; --primary-soft: rgba(16,185,129,0.18); --primary-glow: rgba(16,185,129,0.28);
+    --bg: #0b0f17; --card: #151d2b; --surface: #1e293b; --surface-hover: #273549;
+    --text: #f8fafc; --muted: #94a3b8;
+    --border: rgba(255,255,255,0.10); --border-strong: rgba(255,255,255,0.18);
+    --input-bg: #0f1623; --danger: #f87171; --danger-bg: rgba(248,113,113,0.16);
+    --header-bg: #111927; --header-text: #f8fafc; --header-muted: #94a3b8;
+    --header-btn-bg: rgba(255,255,255,0.09); --header-btn-border: rgba(255,255,255,0.14);
+    --topbar-bg: rgba(15,22,35,0.96); --topbar-text: #f8fafc;
+    --bottombar-bg: rgba(15,22,35,0.97); --bottombar-shadow: 0 -4px 20px rgba(0,0,0,0.45);
+    --shadow: 0 2px 10px rgba(0,0,0,0.38), 0 1px 0 rgba(255,255,255,0.04) inset;
   }
+  [data-theme="industrial"] {
+    --primary: #f59e0b; --primary-dark: #d97706; --primary-soft: rgba(245,158,11,0.20); --primary-glow: rgba(245,158,11,0.34);
+    --bg: #111315; --card: #1b1f24; --surface: #262c33; --surface-hover: #323942;
+    --text: #ffffff; --muted: #cbd5e1;
+    --border: rgba(255,255,255,0.22); --border-strong: rgba(245,158,11,0.55);
+    --input-bg: #0c0e10; --danger: #ff5a5f; --danger-bg: rgba(255,90,95,0.20);
+    --header-bg: #f59e0b; --header-text: #111315; --header-muted: rgba(17,19,21,0.78);
+    --header-btn-bg: rgba(17,19,21,0.14); --header-btn-border: rgba(17,19,21,0.28);
+    --topbar-bg: #181c20; --topbar-text: #ffffff;
+    --bottombar-bg: #181c20; --bottombar-shadow: 0 -4px 20px rgba(0,0,0,0.55);
+    --radius: 12px; --shadow: 0 2px 0 rgba(0,0,0,0.5);
+  }
+  [data-theme="industrial"] .card,
+  [data-theme="industrial"] .wo-card { border-width: 2px; }
+  [data-theme="industrial"] .seg-shift button.active,
+  [data-theme="industrial"] .qc-bubble.active,
+  [data-theme="industrial"] .chip.active,
+  [data-theme="industrial"] .btn-oneshot,
+  [data-theme="industrial"] .btn-dl,
+  [data-theme="industrial"] .wo-badge,
+  [data-theme="industrial"] .wo-tab.active { color: #111315; }
   [data-theme="midnight"] {
-    --primary: #38bdf8; --primary-dark: #0284c7; --primary-soft: rgba(56,189,248,0.15); --primary-glow: rgba(56,189,248,0.25);
+    --primary: #38bdf8; --primary-dark: #0284c7; --primary-soft: rgba(56,189,248,0.16); --primary-glow: rgba(56,189,248,0.28);
     --bg: #09101d; --card: #111b2e; --surface: #19263f; --text: #f1f5f9; --muted: #94a3b8;
-    --border: rgba(255,255,255,0.08); --input-bg: #0d1626; --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
-    --topbar-bg: rgba(13,22,38,0.88); --topbar-text: #f8fafc; --shadow: 0 2px 12px rgba(0,0,0,0.38);
+    --border: rgba(255,255,255,0.10); --border-strong: rgba(255,255,255,0.18); --input-bg: #0d1626;
+    --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
+    --header-bg: #0c192c; --header-text: #f8fafc; --header-muted: #94a3b8;
+    --header-btn-bg: rgba(255,255,255,0.09); --header-btn-border: rgba(255,255,255,0.14);
+    --topbar-bg: rgba(13,22,38,0.96); --topbar-text: #f8fafc; --bottombar-bg: rgba(13,22,38,0.97);
+    --shadow: 0 2px 12px rgba(0,0,0,0.38);
   }
   [data-theme="amoled"] {
-    --primary: #22c55e; --primary-dark: #16a34a; --primary-soft: rgba(34,197,94,0.16); --primary-glow: rgba(34,197,94,0.26);
+    --primary: #22c55e; --primary-dark: #16a34a; --primary-soft: rgba(34,197,94,0.18); --primary-glow: rgba(34,197,94,0.28);
     --bg: #000000; --card: #111114; --surface: #1c1c21; --text: #fafafa; --muted: #a1a1aa;
-    --border: rgba(255,255,255,0.10); --input-bg: #09090b; --danger: #f87171; --danger-bg: rgba(248,113,113,0.15);
-    --topbar-bg: rgba(10,10,12,0.90); --topbar-text: #ffffff; --shadow: none;
+    --border: rgba(255,255,255,0.12); --border-strong: rgba(255,255,255,0.20); --input-bg: #09090b;
+    --danger: #f87171; --danger-bg: rgba(248,113,113,0.15);
+    --header-bg: #0a0a0c; --header-text: #ffffff; --header-muted: #a1a1aa;
+    --header-btn-bg: rgba(255,255,255,0.10); --header-btn-border: rgba(255,255,255,0.16);
+    --topbar-bg: rgba(10,10,12,0.96); --topbar-text: #ffffff; --bottombar-bg: rgba(10,10,12,0.98); --shadow: none;
   }
   [data-theme="forest"] {
-    --primary: #34d399; --primary-dark: #10b981; --primary-soft: rgba(52,211,153,0.15); --primary-glow: rgba(52,211,153,0.25);
+    --primary: #34d399; --primary-dark: #10b981; --primary-soft: rgba(52,211,153,0.16); --primary-glow: rgba(52,211,153,0.26);
     --bg: #071410; --card: #0e221b; --surface: #153027; --text: #ecfdf5; --muted: #86b3a3;
-    --border: rgba(255,255,255,0.08); --input-bg: #091a14; --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
-    --topbar-bg: rgba(9,26,20,0.88); --topbar-text: #ecfdf5; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+    --border: rgba(255,255,255,0.10); --border-strong: rgba(255,255,255,0.18); --input-bg: #091a14;
+    --danger: #f87171; --danger-bg: rgba(248,113,113,0.14);
+    --header-bg: #0a2018; --header-text: #ecfdf5; --header-muted: #86b3a3;
+    --header-btn-bg: rgba(255,255,255,0.09); --header-btn-border: rgba(255,255,255,0.14);
+    --topbar-bg: rgba(9,26,20,0.96); --topbar-text: #ecfdf5; --bottombar-bg: rgba(9,26,20,0.97);
+    --shadow: 0 2px 12px rgba(0,0,0,0.4);
   }
   [data-theme="violet"] {
-    --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-soft: rgba(167,139,250,0.16); --primary-glow: rgba(167,139,250,0.26);
+    --primary: #a78bfa; --primary-dark: #8b5cf6; --primary-soft: rgba(167,139,250,0.17); --primary-glow: rgba(167,139,250,0.28);
     --bg: #0e0b1a; --card: #18132b; --surface: #231c3d; --text: #f5f3ff; --muted: #a59ec2;
-    --border: rgba(255,255,255,0.09); --input-bg: #120e22; --danger: #fb7185; --danger-bg: rgba(251,113,133,0.15);
-    --topbar-bg: rgba(18,14,34,0.88); --topbar-text: #f5f3ff; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+    --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.19); --input-bg: #120e22;
+    --danger: #fb7185; --danger-bg: rgba(251,113,133,0.15);
+    --header-bg: #1b1433; --header-text: #f5f3ff; --header-muted: #a59ec2;
+    --header-btn-bg: rgba(255,255,255,0.09); --header-btn-border: rgba(255,255,255,0.14);
+    --topbar-bg: rgba(18,14,34,0.96); --topbar-text: #f5f3ff; --bottombar-bg: rgba(18,14,34,0.97);
+    --shadow: 0 2px 12px rgba(0,0,0,0.4);
   }
   [data-theme="ambernight"] {
-    --primary: #f59e0b; --primary-dark: #d97706; --primary-soft: rgba(245,158,11,0.16); --primary-glow: rgba(245,158,11,0.26);
+    --primary: #f59e0b; --primary-dark: #d97706; --primary-soft: rgba(245,158,11,0.17); --primary-glow: rgba(245,158,11,0.28);
     --bg: #120f0c; --card: #1c1814; --surface: #27211c; --text: #fafaf9; --muted: #a8a29e;
-    --border: rgba(255,255,255,0.09); --input-bg: #161310; --danger: #f87171; --danger-bg: rgba(248,113,113,0.15);
-    --topbar-bg: rgba(22,19,16,0.90); --topbar-text: #fafaf9; --shadow: 0 2px 12px rgba(0,0,0,0.4);
+    --border: rgba(255,255,255,0.11); --border-strong: rgba(255,255,255,0.19); --input-bg: #161310;
+    --danger: #f87171; --danger-bg: rgba(248,113,113,0.15);
+    --header-bg: #221a12; --header-text: #fafaf9; --header-muted: #a8a29e;
+    --header-btn-bg: rgba(255,255,255,0.09); --header-btn-border: rgba(255,255,255,0.14);
+    --topbar-bg: rgba(22,19,16,0.96); --topbar-text: #fafaf9; --bottombar-bg: rgba(22,19,16,0.97);
+    --shadow: 0 2px 12px rgba(0,0,0,0.4);
   }
 
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg); color: var(--text); padding-bottom: 94px;
+    background: var(--bg); color: var(--text); padding-bottom: 108px;
     transition: background 0.2s, color 0.2s; -webkit-font-smoothing: antialiased;
   }
 
-  /* Frosted iOS Top Bar */
+  /* Distinct Styled Top App Bar */
   .topbar {
-    position: sticky; top: 0; z-index: 60; background: var(--topbar-bg); color: var(--topbar-text);
-    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between;
-    border-bottom: 1px solid var(--border);
+    position: sticky; top: 0; z-index: 65; background: var(--header-bg); color: var(--header-text);
+    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.12);
   }
-  .topbar-left { display: flex; align-items: center; gap: 9px; min-width: 0; }
-  .topbar-logo { width: 28px; height: 28px; border-radius: 8px; box-shadow: 0 1px 4px rgba(0,0,0,0.15); flex-shrink: 0; }
-  .topbar-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; }
+  .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
+  .topbar-logo { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 2px 6px rgba(0,0,0,0.22); flex-shrink: 0; }
+  .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
+  .topbar-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
+  .topbar-title { font-size: 15px; font-weight: 800; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-sub { font-size: 11px; font-weight: 600; color: var(--header-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .size-pill {
-    font-size: 11px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
-    padding: 3px 8px; border-radius: 99px; white-space: nowrap;
+    font-size: 10px; font-weight: 800; background: var(--header-btn-bg); color: var(--header-text);
+    border: 1px solid var(--header-btn-border);
+    padding: 2px 7px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
   }
-  .topbar-actions { display: flex; align-items: center; gap: 6px; }
+  .topbar-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .topbar .icon-btn {
+    background: var(--header-btn-bg); border: 1px solid var(--header-btn-border); color: var(--header-text);
+    border-radius: 10px; padding: 6px 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; transition: transform 0.12s, background 0.15s;
+  }
   .icon-btn {
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
     border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
     display: inline-flex; align-items: center; gap: 4px; transition: transform 0.12s;
   }
-  .icon-btn:active { transform: scale(0.95); }
+  .icon-btn:active { transform: scale(0.94); }
 
   /* Scrollable Date, Shift & QC Bubbles Bar */
   .meta-bar {
@@ -118,21 +187,21 @@
   }
   .meta-row { display: flex; gap: 8px; align-items: center; }
   .meta-row input[type="date"] {
-    flex: 1; min-width: 130px; padding: 8px 11px; border: 1px solid var(--border);
-    border-radius: 11px; font-size: 14px; font-weight: 600; background: var(--input-bg); color: var(--text);
+    flex: 1; min-width: 130px; padding: 8px 11px; border: 1.5px solid var(--border);
+    border-radius: 11px; font-size: 14px; font-weight: 700; background: var(--input-bg); color: var(--text);
   }
   .seg-shift {
-    display: flex; background: var(--surface); border: 1px solid var(--border);
-    border-radius: 11px; padding: 3px; gap: 2px;
+    display: flex; background: var(--surface); border: 1.5px solid var(--border);
+    border-radius: 11px; padding: 3px; gap: 3px;
   }
   .seg-shift button {
     border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
     font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.15s;
   }
-  .seg-shift button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 6px var(--primary-glow); }
+  .seg-shift button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px var(--primary-glow); }
 
   .qc-bubbles-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .qc-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; margin-right: 2px; }
+  .qc-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; }
   .qc-bubble {
     padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
     border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
@@ -143,27 +212,70 @@
     box-shadow: 0 2px 8px var(--primary-glow);
   }
 
-  /* Sticky Navigation Tabs */
+  /* Sticky Primary Section Navigation Bar with Clear Active Indicator */
   .tabs-sticky {
-    position: sticky; top: 49px; z-index: 50; background: var(--topbar-bg);
+    position: sticky; top: 53px; z-index: 55; background: var(--topbar-bg);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1px solid var(--border); padding: 8px 10px;
-    display: grid; grid-template-columns: 0.85fr 1.08fr 1.08fr; gap: 7px;
+    border-bottom: 1.5px solid var(--border); padding: 8px 10px 0 10px;
+    display: grid; grid-template-columns: 0.92fr 1.04fr 1.04fr; gap: 7px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
   }
   .tab-pill {
-    display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    padding: 8px 10px; border-radius: 12px; border: 1.5px solid transparent;
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px;
+    padding: 9px 10px 11px 10px; border-radius: 12px 12px 0 0; border: 1.5px solid transparent; border-bottom: none;
     background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700;
-    cursor: pointer; transition: all 0.15s; user-select: none;
+    cursor: pointer; transition: all 0.16s ease; user-select: none;
   }
   .tab-pill.center { justify-content: center; }
   .tab-pill.active {
-    background: var(--primary-soft); border-color: var(--primary); color: var(--primary);
+    background: var(--card); border-color: var(--border); color: var(--primary);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
+  }
+  .tab-pill.active::after {
+    content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px;
+    border-radius: 3px 3px 0 0; background: var(--primary);
   }
   .tab-pill.disabled-tab { opacity: 0.45; cursor: not-allowed; }
-  .tab-label { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
-  .dot-active { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; }
+  .tab-label { display: flex; align-items: center; gap: 5px; white-space: nowrap; min-width: 0; }
+  .tab-count {
+    font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+    background: var(--primary-soft); color: var(--primary);
+  }
+  .dot-active { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; flex-shrink: 0; }
   .dot-active.on { background: #10b981; box-shadow: 0 0 0 3px rgba(16,185,129,0.22); }
+
+  /* Horizontal Work Order Tab Bar Inside Each Line */
+  .wo-tabbar-wrap {
+    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
+    padding: 7px 8px; box-shadow: var(--shadow);
+  }
+  .wo-tabbar {
+    display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0;
+    overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
+    padding: 2px 2px;
+  }
+  .wo-tabbar::-webkit-scrollbar { display: none; }
+  .wo-tab {
+    position: relative; flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: flex-start;
+    padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+    background: var(--surface); color: var(--muted); cursor: pointer;
+    transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1); min-width: 78px;
+  }
+  .wo-tab:active { transform: scale(0.96); }
+  .wo-tab.active {
+    background: var(--primary); border-color: var(--primary); color: #fff;
+    box-shadow: 0 3px 10px var(--primary-glow);
+  }
+  .wo-tab-main { font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .wo-tab-sub { font-size: 10px; font-weight: 600; opacity: 0.82; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+  .wo-tab-add {
+    flex-shrink: 0; height: 42px; padding: 0 12px; border-radius: 10px;
+    border: 1.5px dashed var(--primary); background: var(--primary-soft); color: var(--primary);
+    font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+    white-space: nowrap; transition: transform 0.12s, background 0.15s;
+  }
+  .wo-tab-add:active { transform: scale(0.95); }
 
   /* Mini Toggle Switch */
   .mini-switch {
@@ -318,12 +430,24 @@
     cursor: pointer; margin-bottom: 14px;
   }
 
-  /* Clean 3-Button Sticky Bottom Bar */
+  /* Clean 3-Button Sticky Bottom Action & Status Bar */
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
-    background: var(--topbar-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-top: 1px solid var(--border);
-    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: var(--bottombar-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1.5px solid var(--border); box-shadow: var(--bottombar-shadow);
+    padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .bottom-status-strip {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px;
+  }
+  .bottom-status-active {
+    display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 800;
+    min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .bottom-status-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); flex-shrink: 0; }
+  .bottom-actions-grid {
     display: grid; grid-template-columns: 0.85fr 0.85fr 1.35fr; gap: 8px;
   }
   .btn-act {
@@ -641,23 +765,29 @@
 </head>
 <body>
 
-<!-- Frosted iOS Top Bar -->
+<!-- Distinct Styled Top App Bar -->
 <div class="topbar">
   <div class="topbar-left">
     <img src="./icon-192.png" alt="QC" class="topbar-logo" onerror="this.style.display='none'">
-    <span class="topbar-title">QC Summary</span>
-    <span class="size-pill" id="emlSizeBadge">EML: 0 KB</span>
+    <div class="topbar-titles">
+      <div class="topbar-title-row">
+        <span class="topbar-title" id="topbarTitle">General Setup</span>
+        <span class="size-pill" id="emlSizeBadge">EML: 0 KB</span>
+      </div>
+      <div class="topbar-sub" id="topbarSub">QC Summary • Day Shift</div>
+    </div>
   </div>
   <div class="topbar-actions">
+    <button class="icon-btn" id="btnQuickTheme" onclick="cycleCoreTheme()" title="Switch Theme (Light / Dark / Industrial)">☀️</button>
     <button class="icon-btn" onclick="openSettings()" title="Settings">⚙️</button>
-    <button class="icon-btn" onclick="confirmReset()" title="Reset Report">↺ Reset</button>
+    <button class="icon-btn" onclick="confirmReset()" title="Reset Report">↺</button>
   </div>
 </div>
 
 <!-- Scrollable Date, Shift & QC Bubbles Bar -->
 <div class="meta-bar">
   <div class="meta-row">
-    <input type="date" id="reportDate" onchange="state.date=this.value; saveState();">
+    <input type="date" id="reportDate" onchange="state.date=this.value; updateOrientationUI(); saveState();">
     <div class="seg-shift">
       <button id="btnDay" class="active" onclick="setShift('DAY')">☀️ Day</button>
       <button id="btnNight" onclick="setShift('NIGHT')">🌙 Night</button>
@@ -666,17 +796,17 @@
   <div class="qc-bubbles-row" id="qcBubblesBar"></div>
 </div>
 
-<!-- Sticky Navigation Tabs with Inline Line Toggles -->
+<!-- Sticky Navigation Tabs with Active Indicator Bar & Inline Line Toggles -->
 <div class="tabs-sticky">
   <div class="tab-pill center active" id="tabBtn-general" onclick="switchTab('general')">
-    <span>📋 General</span>
+    <span class="tab-label">📋 General</span>
   </div>
   <div class="tab-pill" id="tabBtn-line1" onclick="switchTab('line1')">
-    <span class="tab-label"><span class="dot-active on" id="dot-line1"></span>Line 1</span>
+    <span class="tab-label"><span class="dot-active on" id="dot-line1"></span>L1 <span class="tab-count" id="tabCount-line1">1</span></span>
     <div class="mini-switch on" id="sw-line1" onclick="toggleLine(event, 1)"></div>
   </div>
   <div class="tab-pill" id="tabBtn-line2" onclick="switchTab('line2')">
-    <span class="tab-label"><span class="dot-active on" id="dot-line2"></span>Line 2</span>
+    <span class="tab-label"><span class="dot-active on" id="dot-line2"></span>L2 <span class="tab-count" id="tabCount-line2">1</span></span>
     <div class="mini-switch on" id="sw-line2" onclick="toggleLine(event, 2)"></div>
   </div>
 </div>
@@ -796,24 +926,28 @@
     </div>
   </div>
 
-  <!-- LINE 1 TAB -->
+  <!-- LINE 1 TAB (Tabbed Work Orders) -->
   <div id="pane-line1" class="tab-pane">
     <div id="wo-list-line1"></div>
-    <button class="btn-add-wo" onclick="addWorkOrder(1)">+ Add Line 1 Work Order</button>
   </div>
 
-  <!-- LINE 2 TAB -->
+  <!-- LINE 2 TAB (Tabbed Work Orders) -->
   <div id="pane-line2" class="tab-pane">
     <div id="wo-list-line2"></div>
-    <button class="btn-add-wo" onclick="addWorkOrder(2)">+ Add Line 2 Work Order</button>
   </div>
 </div>
 
-<!-- Clean 3-Button Sticky Bottom Bar -->
+<!-- Sticky Bottom Status & Action Bar -->
 <div class="bottom-bar">
-  <button class="btn-act btn-preview" onclick="openPreview()">👁️ Preview</button>
-  <button class="btn-act btn-dl" onclick="downloadEML()">⬇️ .eml</button>
-  <button class="btn-act btn-outlook" id="btnSendOutlook" onclick="sendToOutlook()">📧 Send to Outlook</button>
+  <div class="bottom-status-strip">
+    <span class="bottom-status-active"><span class="bottom-status-dot"></span><span id="bottomStatusLabel">General Setup</span></span>
+    <span id="bottomShiftBadge">☀️ Day Shift</span>
+  </div>
+  <div class="bottom-actions-grid">
+    <button class="btn-act btn-preview" onclick="openPreview()">👁️ Preview</button>
+    <button class="btn-act btn-dl" onclick="downloadEML()">⬇️ .eml</button>
+    <button class="btn-act btn-outlook" id="btnSendOutlook" onclick="sendToOutlook()">📧 Send to Outlook</button>
+  </div>
 </div>
 
 <!-- SETTINGS MODAL -->
@@ -824,7 +958,13 @@
       <button class="icon-btn" onclick="requestCloseModal('settings')">✕</button>
     </div>
     <div class="modal-body">
-      <label class="lbl">Light Themes</label>
+      <label class="lbl">Core Themes (Quick-Switch in Top Bar)</label>
+      <div class="theme-grid">
+        <button class="theme-btn" data-t="light" onclick="pickTheme('light')"><span class="swatch" style="background:#059669"></span>☀️ Light</button>
+        <button class="theme-btn" data-t="dark" onclick="pickTheme('dark')"><span class="swatch" style="background:#0b0f17"></span>🌙 Dark</button>
+        <button class="theme-btn" data-t="industrial" onclick="pickTheme('industrial')"><span class="swatch" style="background:#f59e0b"></span>🦺 Industrial</button>
+      </div>
+      <label class="lbl">More Light Accents</label>
       <div class="theme-grid">
         <button class="theme-btn" data-t="emerald" onclick="pickTheme('emerald')"><span class="swatch" style="background:#059669"></span>Emerald</button>
         <button class="theme-btn" data-t="ocean" onclick="pickTheme('ocean')"><span class="swatch" style="background:#0284c7"></span>Ocean</button>
@@ -833,7 +973,7 @@
         <button class="theme-btn" data-t="rose" onclick="pickTheme('rose')"><span class="swatch" style="background:#e11d48"></span>Rose</button>
         <button class="theme-btn" data-t="slate" onclick="pickTheme('slate')"><span class="swatch" style="background:#334155"></span>Slate</button>
       </div>
-      <label class="lbl">Dark &amp; Night Shift Themes</label>
+      <label class="lbl">More Dark &amp; Night Accents</label>
       <div class="theme-grid">
         <button class="theme-btn" data-t="obsidian" onclick="pickTheme('obsidian')"><span class="swatch" style="background:#0b0f17"></span>Obsidian</button>
         <button class="theme-btn" data-t="midnight" onclick="pickTheme('midnight')"><span class="swatch" style="background:#09101d"></span>Midnight</button>
@@ -1095,16 +1235,44 @@ function loadSettings() {
 }
 let settings = loadSettings();
 
+const CORE_THEMES = ['light', 'dark', 'industrial'];
+const CORE_THEME_META = {
+  light:      { icon: '☀️', label: 'Light Theme' },
+  dark:       { icon: '🌙', label: 'Dark Theme' },
+  industrial: { icon: '🦺', label: 'High-Contrast Industrial' }
+};
+
 function applyTheme(t) {
-  const valid = ['emerald','ocean','indigo','sand','rose','slate','obsidian','midnight','amoled','forest','violet','ambernight'];
-  const theme = valid.includes(t) ? t : 'emerald';
+  const valid = ['light','dark','industrial','emerald','ocean','indigo','sand','rose','slate','obsidian','midnight','amoled','forest','violet','ambernight'];
+  const theme = valid.includes(t) ? t : 'light';
   document.documentElement.setAttribute('data-theme', theme);
   const meta = document.querySelector('meta[name="theme-color"]');
   const colors = {
-    emerald:'#f2f4f7', ocean:'#f1f5f9', indigo:'#f3f4f8', sand:'#f6f3ee', rose:'#f8f3f5', slate:'#f3f4f6',
-    obsidian:'#0b0f17', midnight:'#09101d', amoled:'#000000', forest:'#071410', violet:'#0e0b1a', ambernight:'#120f0c'
+    light:'#047857', emerald:'#047857', ocean:'#0369a1', indigo:'#3730a3', sand:'#9a3412', rose:'#9f1239', slate:'#1e293b',
+    dark:'#111927', obsidian:'#111927', midnight:'#0c192c', amoled:'#0a0a0c', forest:'#0a2018', violet:'#1b1433', ambernight:'#221a12',
+    industrial:'#f59e0b'
   };
-  if (meta) meta.setAttribute('content', colors[theme] || '#f2f4f7');
+  if (meta) meta.setAttribute('content', colors[theme] || '#047857');
+  const qBtn = document.getElementById('btnQuickTheme');
+  if (qBtn) {
+    if (theme === 'industrial') qBtn.textContent = '🦺';
+    else if (['dark','obsidian','midnight','amoled','forest','violet','ambernight'].includes(theme)) qBtn.textContent = '🌙';
+    else qBtn.textContent = '☀️';
+  }
+}
+
+function cycleCoreTheme() {
+  const cur = settings.theme || 'light';
+  let idx = CORE_THEMES.indexOf(cur);
+  if (idx === -1) {
+    idx = ['obsidian','midnight','amoled','forest','violet','ambernight'].includes(cur) ? 1 : 0;
+  }
+  const next = CORE_THEMES[(idx + 1) % CORE_THEMES.length];
+  settings.theme = next;
+  applyTheme(next);
+  localStorage.setItem('qc_summary_settings_v8', JSON.stringify(settings));
+  document.querySelectorAll('.theme-btn').forEach(b => b.classList.toggle('active', b.dataset.t === next));
+  showToast(CORE_THEME_META[next].icon + ' ' + CORE_THEME_META[next].label);
 }
 applyTheme(settings.theme);
 
@@ -1254,7 +1422,56 @@ function createDefaultState() {
 
 let state = createDefaultState();
 let currentTab = 'general';
+let activeWOIdx = { 1: 0, 2: 0 };
 let saveTimer = null;
+
+function getWOTabSubLabel(wo) {
+  const code = (wo.code || '').trim();
+  const woNo = (wo.woNo || '').trim();
+  const shortWO = woNo && woNo !== (settings.woPrefix || 'PRD26-0') ? woNo.replace(/^PRD\d+-/i, '') : '';
+  if (code && shortWO) return `${code} • ${shortWO}`;
+  return code || shortWO || (wo.lotNo || '').trim() || 'New';
+}
+
+function updateOrientationUI() {
+  const shiftLbl = state.shift === 'NIGHT' ? '🌙 Night Shift' : '☀️ Day Shift';
+  const dateLbl = fmtDateDot(state.date);
+  let title = 'General Setup';
+  let sub = `QC Summary • ${state.shift === 'NIGHT' ? 'Night' : 'Day'} Shift • ${dateLbl}`;
+  let bottomLbl = 'General Setup';
+
+  if (currentTab === 'line1' || currentTab === 'line2') {
+    const n = currentTab === 'line1' ? 1 : 2;
+    const list = state['line' + n] || [];
+    const idx = Math.max(0, Math.min(activeWOIdx[n] || 0, Math.max(0, list.length - 1)));
+    const wo = list[idx];
+    const subTag = wo ? getWOTabSubLabel(wo) : '';
+    title = `Line ${n} • W/O #${idx + 1}`;
+    sub = `${list.length} Work Order${list.length === 1 ? '' : 's'}${subTag && subTag !== 'New' ? ' • ' + subTag : ''} • ${dateLbl}`;
+    bottomLbl = `Line ${n} › W/O #${idx + 1} of ${list.length}`;
+  }
+
+  const tEl = document.getElementById('topbarTitle');
+  const sEl = document.getElementById('topbarSub');
+  const bEl = document.getElementById('bottomStatusLabel');
+  const shEl = document.getElementById('bottomShiftBadge');
+  const c1 = document.getElementById('tabCount-line1');
+  const c2 = document.getElementById('tabCount-line2');
+  if (tEl) tEl.textContent = title;
+  if (sEl) sEl.textContent = sub;
+  if (bEl) bEl.textContent = bottomLbl;
+  if (shEl) shEl.textContent = shiftLbl;
+  if (c1) c1.textContent = String((state.line1 || []).length);
+  if (c2) c2.textContent = String((state.line2 || []).length);
+}
+
+function updateWOTabLabel(lineNum, idx) {
+  const wo = (state['line' + lineNum] || [])[idx];
+  if (!wo) return;
+  const subEl = document.getElementById(`wo-tab-sub-${lineNum}-${idx}`);
+  if (subEl) subEl.textContent = getWOTabSubLabel(wo);
+  updateOrientationUI();
+}
 
 function saveState() {
   clearTimeout(saveTimer);
@@ -1408,6 +1625,7 @@ function setShift(sh) {
   state.sifter.t1 = swap(state.sifter.t1);
   state.sifter.t2 = swap(state.sifter.t2);
   syncSifterTimeInputs();
+  updateOrientationUI();
   saveState();
 }
 
@@ -1445,6 +1663,7 @@ function switchTab(tab, pushHist = true) {
     document.getElementById('tabBtn-'+t).classList.toggle('active', t === tab);
     document.getElementById('pane-'+t).classList.toggle('active', t === tab);
   });
+  updateOrientationUI();
   if (pushHist) { try { history.pushState({ tab }, ''); } catch {} }
   requestAnimationFrame(() => window.scrollTo(0, tabScrollPos[tab] || 0));
 }
@@ -1500,6 +1719,7 @@ function renderAllGeneral() {
   document.getElementById('sealLimit').value = state.sealing.limit;
   renderOps();
   updateLineTogglesUI();
+  updateOrientationUI();
 }
 
 function buildBatchRowsHTML(lineNum, idx, wo) {
@@ -1517,35 +1737,61 @@ function buildBatchRowsHTML(lineNum, idx, wo) {
   `).join('');
 }
 
+function selectWOTab(lineNum, idx) {
+  const list = state['line' + lineNum] || [];
+  if (!list.length) return;
+  activeWOIdx[lineNum] = Math.max(0, Math.min(idx, list.length - 1));
+  renderLine(lineNum);
+}
+
 function renderLine(lineNum) {
-  const list = state['line' + lineNum];
+  const list = state['line' + lineNum] || [];
+  if (!list.length) list.push(createEmptyWO());
+  if (activeWOIdx[lineNum] == null || activeWOIdx[lineNum] >= list.length) {
+    activeWOIdx[lineNum] = Math.max(0, list.length - 1);
+  }
+  const idx = activeWOIdx[lineNum];
+  const wo = list[idx];
+  if (!wo.tray) wo.tray = [];
+  const trayBadge = wo.tray.length > 0 ? ` (${wo.tray.length} unassigned)` : '';
   const container = document.getElementById('wo-list-line' + lineNum);
-  container.innerHTML = list.map((wo, idx) => {
-    if (!wo.tray) wo.tray = [];
-    const trayBadge = wo.tray.length > 0 ? ` (${wo.tray.length} unassigned)` : '';
-    return `
-    <div class="wo-card">
+
+  const tabsHtml = `
+    <div class="wo-tabbar-wrap">
+      <div class="wo-tabbar" id="wo-tabbar-${lineNum}">
+        ${list.map((item, ti) => `
+          <button type="button" class="wo-tab ${ti === idx ? 'active' : ''}" id="wo-tab-${lineNum}-${ti}" onclick="selectWOTab(${lineNum}, ${ti})">
+            <span class="wo-tab-main">W/O #${ti + 1}</span>
+            <span class="wo-tab-sub" id="wo-tab-sub-${lineNum}-${ti}">${esc(getWOTabSubLabel(item))}</span>
+          </button>
+        `).join('')}
+      </div>
+      <button type="button" class="wo-tab-add" onclick="addWorkOrder(${lineNum})" title="Add Work Order">+ Add</button>
+    </div>`;
+
+  const cardHtml = `
+    <div class="wo-card" style="animation: paneFadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);">
       <div class="wo-head">
-        <span class="wo-badge">LINE ${lineNum} • W/O #${idx+1}</span>
-        ${list.length > 1 ? `<button class="btn-x" style="height:30px;width:30px;" onclick="removeWO(${lineNum}, ${idx})">×</button>` : ''}
+        <span class="wo-badge">LINE ${lineNum} • W/O #${idx+1} of ${list.length}</span>
+        ${list.length > 1 ? `<button type="button" class="btn-x" style="height:30px;width:30px;" onclick="removeWO(${lineNum}, ${idx})" title="Remove Work Order">×</button>` : ''}
       </div>
 
       <!-- Fixed Layout: W/O No. on its own row, Code directly paired with its chips -->
       <label class="lbl">Work Order No.</label>
-      <input type="text" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
-        oninput="updateWO(${lineNum},${idx},'woNo',this.value)">
+      <input type="text" id="wono-${lineNum}-${idx}" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
+        oninput="updateWO(${lineNum},${idx},'woNo',this.value); updateWOTabLabel(${lineNum},${idx});">
 
       <label class="lbl">Product Code (Optional)</label>
-      <div class="chips">
-        ${settings.codes.map(c => `<button class="chip ${wo.code===c?'active':''}" onclick="setWOCode(${lineNum},${idx},'${esc(c)}')">${esc(c)}</button>`).join('')}
-        ${wo.code ? `<button class="chip" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>` : ''}
+      <div class="chips" id="codeChips-${lineNum}-${idx}">
+        ${settings.codes.map(c => `<button type="button" tabindex="-1" class="chip ${wo.code===c?'active':''}" data-val="${esc(c)}" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},'${esc(c)}')">${esc(c)}</button>`).join('')}
+        <button type="button" tabindex="-1" class="chip" id="codeClear-${lineNum}-${idx}" style="${wo.code?'':'display:none;'}" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>
       </div>
       <input type="text" id="code-${lineNum}-${idx}" value="${esc(wo.code)}" placeholder="e.g. CC030"
-        oninput="updateWO(${lineNum},${idx},'code',this.value)">
+        oninput="updateWO(${lineNum},${idx},'code',this.value); syncCodeChipsUI(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
 
       <label class="lbl">Product Name (Left — Sealing Description)</label>
       <div class="chips">
-        ${settings.prodPrefixes.map(p => `<button class="chip" onclick="applyProdPrefix(${lineNum},${idx},'${esc(p)}')">${esc(p)}</button>`).join('')}
+        ${settings.prodPrefixes.map(p => `<button type="button" tabindex="-1" class="chip" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="applyProdPrefix(${lineNum},${idx},'${esc(p)}')">${esc(p)}</button>`).join('')}
       </div>
       <input type="text" id="prodL-${lineNum}-${idx}" value="${esc(wo.prodLeft)}" placeholder="GOLDLEAF SMP"
         oninput="onProdLeftInput(${lineNum},${idx},this.value)">
@@ -1559,16 +1805,16 @@ function renderLine(lineNum) {
 
       <label class="lbl">Lot Number</label>
       <div class="chips">
-        ${settings.lotPrefixes.map(lp => `<button class="chip" onclick="applyLotPrefix(${lineNum},${idx},'${esc(lp)}')">${esc(lp)}</button>`).join('')}
+        ${settings.lotPrefixes.map(lp => `<button type="button" tabindex="-1" class="chip" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="applyLotPrefix(${lineNum},${idx},'${esc(lp)}')">${esc(lp)}</button>`).join('')}
       </div>
       <input type="text" id="lot-${lineNum}-${idx}" value="${esc(wo.lotNo)}" placeholder="REG11899"
-        oninput="updateWO(${lineNum},${idx},'lotNo',this.value); refreshBatchPreview(${lineNum},${idx});">
+        oninput="updateWO(${lineNum},${idx},'lotNo',this.value); refreshBatchPreview(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
 
       <label class="lbl">FG Sample Batch Ranges (enter numbers only, e.g. 1 → B001)</label>
       <div id="batches-${lineNum}-${idx}">
         ${buildBatchRowsHTML(lineNum, idx, wo)}
       </div>
-      <button type="button" class="btn-add-sm" onmousedown="event.preventDefault()" onclick="addBatchRange(${lineNum},${idx})">+ Add Batch Range</button>
+      <button type="button" class="btn-add-sm" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="addBatchRange(${lineNum},${idx})">+ Add Batch Range</button>
       <div class="batch-preview" id="bprev-${lineNum}-${idx}">FG Sample: ${esc(formatFGSampleLine(wo) || 'Enter Lot & Batch numbers...')}</div>
 
       <div class="row-2">
@@ -1578,14 +1824,14 @@ function renderLine(lineNum) {
         </div>
         <div>
           <label class="lbl">Net Weight</label>
-          <input type="text" id="wt-${lineNum}-${idx}" value="${esc(wo.weight)}" oninput="updateWO(${lineNum},${idx},'weight',this.value)">
+          <input type="text" id="wt-${lineNum}-${idx}" value="${esc(wo.weight)}" oninput="updateWO(${lineNum},${idx},'weight',this.value); syncWeightChipsUI(${lineNum},${idx});">
         </div>
       </div>
-      <div class="chips" style="margin-top:6px;">
-        ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button class="chip ${wo.weight===w?'active':''}" onclick="setWOWeight(${lineNum},${idx},'${w}')">${w}</button>`).join('')}
+      <div class="chips" id="wtChips-${lineNum}-${idx}" style="margin-top:6px;">
+        ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button type="button" tabindex="-1" class="chip ${wo.weight===w?'active':''}" data-val="${w}" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="setWOWeight(${lineNum},${idx},'${w}')">${w}</button>`).join('')}
       </div>
 
-      <button class="btn-oneshot" onclick="openPhotoOrganizer(${lineNum},${idx}, ${wo.tray.length===0})">
+      <button type="button" class="btn-oneshot" onclick="openPhotoOrganizer(${lineNum},${idx}, ${wo.tray.length===0})">
         📸 ${wo.tray.length > 0 ? 'Open Photo Organizer' + trayBadge : '+ Upload All Photos (One-Shot)'}
       </button>
 
@@ -1594,7 +1840,11 @@ function renderLine(lineNum) {
       ${renderPhotoSection(lineNum, idx, 'stencil', '🏷️ Stencilling Photos')}
       ${renderPhotoSection(lineNum, idx, 'paper', '📦 Paper Bag Code & Lot Photos')}
     </div>`;
-  }).join('');
+
+  container.innerHTML = tabsHtml + cardHtml;
+  const activeTabBtn = document.getElementById(`wo-tab-${lineNum}-${idx}`);
+  if (activeTabBtn) activeTabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  updateOrientationUI();
 }
 
 function renderPhotoSection(lineNum, idx, sec, title) {
@@ -1943,16 +2193,106 @@ function viewerDeletePhoto() {
   requestCloseModal('viewer');
 }
 
-// ================= W/O FIELD HELPERS =================
+// ================= W/O FIELD HELPERS (ZERO KEYBOARD DISMISSAL) =================
+function keepInputFocusWithCaret(inp, pos) {
+  if (!inp) return;
+  try {
+    inp.focus({ preventScroll: true });
+    const p = Math.max(0, Math.min(pos, inp.value.length));
+    inp.setSelectionRange(p, p);
+  } catch {}
+}
+
+function insertTextAtCursor(inp, text) {
+  const val = inp.value || '';
+  const start = typeof inp.selectionStart === 'number' ? inp.selectionStart : val.length;
+  const end = typeof inp.selectionEnd === 'number' ? inp.selectionEnd : val.length;
+  const nextVal = val.slice(0, start) + text + val.slice(end);
+  const nextPos = start + text.length;
+  inp.value = nextVal;
+  keepInputFocusWithCaret(inp, nextPos);
+  return nextVal;
+}
+
+function syncCodeChipsUI(lineNum, idx) {
+  const wo = state['line' + lineNum][idx];
+  const wrap = document.getElementById(`codeChips-${lineNum}-${idx}`);
+  if (!wrap) return;
+  wrap.querySelectorAll('.chip[data-val]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.val === wo.code);
+  });
+  const clr = document.getElementById(`codeClear-${lineNum}-${idx}`);
+  if (clr) clr.style.display = wo.code ? '' : 'none';
+}
+
+function syncWeightChipsUI(lineNum, idx) {
+  const wo = state['line' + lineNum][idx];
+  const wrap = document.getElementById(`wtChips-${lineNum}-${idx}`);
+  if (!wrap) return;
+  wrap.querySelectorAll('.chip[data-val]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.val === wo.weight);
+  });
+}
+
 function updateWO(lineNum, idx, key, val) { state['line'+lineNum][idx][key] = val; saveState(); }
-function setWOCode(lineNum, idx, code) { state['line'+lineNum][idx].code = code; renderLine(lineNum); saveState(); }
+
+function setWOCode(lineNum, idx, code) {
+  const wo = state['line'+lineNum][idx];
+  const inp = document.getElementById(`code-${lineNum}-${idx}`);
+  if (!inp) {
+    wo.code = code;
+    syncCodeChipsUI(lineNum, idx);
+    updateWOTabLabel(lineNum, idx);
+    saveState();
+    return;
+  }
+  if (!code) {
+    inp.value = '';
+    wo.code = '';
+    keepInputFocusWithCaret(inp, 0);
+  } else if (document.activeElement === inp && inp.value && !settings.codes.includes(inp.value)) {
+    wo.code = insertTextAtCursor(inp, code);
+  } else {
+    inp.value = code;
+    wo.code = code;
+    keepInputFocusWithCaret(inp, code.length);
+  }
+  syncCodeChipsUI(lineNum, idx);
+  updateWOTabLabel(lineNum, idx);
+  saveState();
+}
+
 function applyProdPrefix(lineNum, idx, pref) {
   const wo = state['line'+lineNum][idx];
-  const rest = (wo.prodLeft || '').replace(new RegExp('^(' + settings.prodPrefixes.map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')\\s*', 'i'), '');
-  wo.prodLeft = pref + ' ' + rest;
-  if (!wo.rightEdited) wo.prodRight = wo.prodLeft;
-  renderLine(lineNum); saveState();
+  const inp = document.getElementById(`prodL-${lineNum}-${idx}`);
+  let nextVal = '';
+  let nextCaret = 0;
+
+  if (inp && document.activeElement === inp && typeof inp.selectionStart === 'number' && inp.selectionStart > 0) {
+    const insertStr = pref + ' ';
+    nextVal = insertTextAtCursor(inp, insertStr);
+    nextCaret = inp.selectionStart;
+  } else {
+    const rest = (wo.prodLeft || '').replace(new RegExp('^(' + settings.prodPrefixes.map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')\\s*', 'i'), '');
+    nextVal = pref + ' ' + rest;
+    nextCaret = pref.length + 1;
+    if (inp) {
+      inp.value = nextVal;
+      keepInputFocusWithCaret(inp, nextCaret);
+    }
+  }
+
+  wo.prodLeft = nextVal;
+  if (!wo.rightEdited) {
+    wo.prodRight = nextVal;
+    const rEl = document.getElementById(`prodR-${lineNum}-${idx}`);
+    if (rEl) rEl.value = nextVal;
+    const pEl = document.getElementById(`remPrev-${lineNum}-${idx}`);
+    if (pEl) pEl.textContent = nextVal || '...';
+  }
+  saveState();
 }
+
 function onProdLeftInput(lineNum, idx, val) {
   const wo = state['line'+lineNum][idx];
   wo.prodLeft = val;
@@ -1965,6 +2305,7 @@ function onProdLeftInput(lineNum, idx, val) {
   }
   saveState();
 }
+
 function onProdRightInput(lineNum, idx, val) {
   const wo = state['line'+lineNum][idx];
   wo.prodRight = val;
@@ -1973,13 +2314,36 @@ function onProdRightInput(lineNum, idx, val) {
   if (pEl) pEl.textContent = val || '...';
   saveState();
 }
+
 function applyLotPrefix(lineNum, idx, lp) {
   const wo = state['line'+lineNum][idx];
-  const digits = (wo.lotNo || '').replace(/^[A-Z]+/i, '');
-  wo.lotNo = lp + digits;
-  renderLine(lineNum); saveState();
+  const inp = document.getElementById(`lot-${lineNum}-${idx}`);
+  if (inp && document.activeElement === inp && typeof inp.selectionStart === 'number' && inp.selectionStart > 0) {
+    wo.lotNo = insertTextAtCursor(inp, lp);
+  } else {
+    const digits = (wo.lotNo || '').replace(/^[A-Z]+/i, '');
+    wo.lotNo = lp + digits;
+    if (inp) {
+      inp.value = wo.lotNo;
+      keepInputFocusWithCaret(inp, lp.length + digits.length);
+    }
+  }
+  refreshBatchPreview(lineNum, idx);
+  updateWOTabLabel(lineNum, idx);
+  saveState();
 }
-function setWOWeight(lineNum, idx, w) { state['line'+lineNum][idx].weight = w; renderLine(lineNum); saveState(); }
+
+function setWOWeight(lineNum, idx, w) {
+  const wo = state['line'+lineNum][idx];
+  const inp = document.getElementById(`wt-${lineNum}-${idx}`);
+  wo.weight = w;
+  if (inp) {
+    inp.value = w;
+    keepInputFocusWithCaret(inp, w.length);
+  }
+  syncWeightChipsUI(lineNum, idx);
+  saveState();
+}
 
 function addBatchRange(lineNum, idx) {
   const wo = state['line'+lineNum][idx];
@@ -2005,10 +2369,20 @@ function refreshBatchPreview(lineNum, idx) {
   const el = document.getElementById(`bprev-${lineNum}-${idx}`);
   if (el) el.textContent = 'FG Sample: ' + (formatFGSampleLine(wo) || 'Enter Lot & Batch numbers...');
 }
-function addWorkOrder(lineNum) { state['line'+lineNum].push(createEmptyWO()); renderLine(lineNum); saveState(); }
+function addWorkOrder(lineNum) {
+  state['line'+lineNum].push(createEmptyWO());
+  activeWOIdx[lineNum] = state['line'+lineNum].length - 1;
+  renderLine(lineNum);
+  saveState();
+  showToast(`Added Line ${lineNum} W/O #${activeWOIdx[lineNum] + 1}`);
+}
 function removeWO(lineNum, idx) {
   if (!confirm('Remove this work order?')) return;
-  state['line'+lineNum].splice(idx, 1); renderLine(lineNum); saveState();
+  state['line'+lineNum].splice(idx, 1);
+  if (!state['line'+lineNum].length) state['line'+lineNum].push(createEmptyWO());
+  activeWOIdx[lineNum] = Math.max(0, Math.min(activeWOIdx[lineNum], state['line'+lineNum].length - 1));
+  renderLine(lineNum);
+  saveState();
 }
 
 // ================= HD CROP & STRAIGHTEN EDITOR =================
@@ -2431,6 +2805,7 @@ function confirmReset() {
   const keepQC = state.qcIndex || 0;
   state = createDefaultState();
   state.qcIndex = keepQC;
+  activeWOIdx = { 1: 0, 2: 0 };
   tabScrollPos.general = 0; tabScrollPos.line1 = 0; tabScrollPos.line2 = 0;
   renderAllGeneral();
   renderLine(1); renderLine(2);
@@ -2959,9 +3334,11 @@ async function sendToOutlook() {
       (state[lk] || []).forEach(wo => { if (!wo.tray) wo.tray = []; });
     });
   }
+  applyTheme(settings.theme);
   renderAllGeneral();
   renderLine(1);
   renderLine(2);
+  updateOrientationUI();
   updateEMLSizeBadge();
 })();
 </script>
