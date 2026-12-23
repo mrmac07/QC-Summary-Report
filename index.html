@@ -999,6 +999,12 @@
       <label class="lbl" style="margin-top:16px;">QC Signatures (Max 4)</label>
       <div id="set-qcList"></div>
       <button class="btn-add-sm" id="btnAddQCSet" onclick="addQCMemberSetting()">+ Add QC Member</button>
+      <label class="lbl">Signature Sign-off</label>
+      <select id="set-signOff">
+        <option value="Best Regards,">Best Regards,</option>
+        <option value="Warmest Regards,">Warmest Regards,</option>
+        <option value="Warm Regards,">Warm Regards,</option>
+      </select>
       <label style="display:flex; align-items:center; gap:8px; margin-top:10px; font-size:13px; font-weight:700; cursor:pointer;">
         <input type="checkbox" id="set-showLogo" style="width:18px; height:18px; accent-color:var(--primary);">
         Include Company Logo in Signature
@@ -1199,6 +1205,7 @@ function getImagePreset() {
 const DEFAULT_SETTINGS = {
   theme: 'emerald',
   showLogo: true,
+  signOff: 'Best Regards,',
   imageQuality: 'hd',
   outlookEmail: '',
   outlookCc: '',
@@ -2736,6 +2743,7 @@ function openSettings() {
   tempQCMembers = JSON.parse(JSON.stringify(settings.qcMembers || DEFAULT_SETTINGS.qcMembers));
   renderQCSettingsList();
   document.getElementById('set-showLogo').checked = settings.showLogo !== false;
+  document.getElementById('set-signOff').value = settings.signOff || 'Best Regards,';
   document.getElementById('set-outlookEmail').value = settings.outlookEmail || '';
   document.getElementById('set-outlookCc').value = settings.outlookCc || '';
   document.getElementById('set-appsScriptUrl').value = settings.appsScriptUrl || '';
@@ -2765,6 +2773,7 @@ function saveSettingsModal() {
   const cleanedQC = tempQCMembers.filter(m => m.name.trim()).slice(0, 4);
   settings.qcMembers = cleanedQC.length ? cleanedQC : JSON.parse(JSON.stringify(DEFAULT_SETTINGS.qcMembers));
   settings.showLogo = document.getElementById('set-showLogo').checked;
+  settings.signOff = document.getElementById('set-signOff').value || 'Best Regards,';
   settings.outlookEmail = document.getElementById('set-outlookEmail').value.trim();
   settings.outlookCc = document.getElementById('set-outlookCc').value.trim();
   settings.appsScriptUrl = document.getElementById('set-appsScriptUrl').value.trim();
@@ -2901,18 +2910,18 @@ function buildReport(forEML = false) {
         + `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%;">${esc(wo.prodLeft.trim())}</p>`
         + (lotStr ? `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%; white-space:nowrap;">${lotStr}</p>` : '');
       const photoHtml = (wo.photos.sealing || []).map(p =>
-        `<p style="margin:3pt 0pt; text-align:center;"><img src="${imgSrc(p.dataUrl)}" width="330" style="max-width:330px; height:auto; display:block; margin:0 auto;"></p>`
+        `<div style="margin:3pt 0pt; text-align:center;"><img src="${imgSrc(p.dataUrl)}" width="320" style="max-width:320px; width:100%; height:auto; display:block; margin:0 auto;"></div>`
       ).join('') || '&nbsp;';
       const pr = (wo.prodRight || wo.prodLeft || '').trim();
-      const remHtml = `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%;">Sealing machine and seal condition during <b>${esc(pr)}</b> production is good.</p>`;
+      const remHtml = `<div style="margin:0pt; text-align:left; ${F_BASE} line-height:130%;">Sealing machine and seal condition during <b>${esc(pr)}</b> production is good.</div>`;
       const lineCell = wi === 0
-        ? `<td rowspan="${wos.length}" style="${TD} font-weight:bold; vertical-align:middle; width:72px;">LINE ${n}</td>`
+        ? `<td rowspan="${wos.length}" nowrap style="${TD} font-weight:bold; vertical-align:middle; white-space:nowrap; padding:4pt 10pt;">LINE&nbsp;${n}</td>`
         : '';
       return `<tr>
         ${lineCell}
-        <td style="${TD} text-align:left; vertical-align:middle; width:235px; padding:4pt 7pt;">${descHtml}</td>
-        <td style="${TD} text-align:center; vertical-align:middle; width:348px; padding:4pt 6pt;">${photoHtml}</td>
-        <td style="${TD} text-align:left; vertical-align:middle; width:265px; padding:4pt 7pt;">${remHtml}</td>
+        <td style="${TD} text-align:left; vertical-align:middle; padding:4pt 8pt;">${descHtml}</td>
+        <td style="${TD} text-align:center; vertical-align:middle; padding:4pt 6pt;">${photoHtml}</td>
+        <td style="${TD} text-align:left; vertical-align:middle; padding:4pt 8pt;">${remHtml}</td>
       </tr>`;
     }).join('');
   }).join('');
@@ -2983,19 +2992,17 @@ function buildReport(forEML = false) {
   const hlLines = (state.highlights || 'Nil').split('\n').map(s=>s.trim()).filter(Boolean);
   const hlHtml = `<ul style="margin:4pt 0pt 10pt 20pt; padding-left:16pt;">${(hlLines.length ? hlLines : ['Nil']).map(h => `<li style="${LI_STYLE}">${esc(h)}</li>`).join('')}</ul>`;
 
-  // Exact QC Signature + Company Logo
+  // Exact QC Signature + Company Logo (HR Format — tight spacing for Outlook)
   const qc = (settings.qcMembers && settings.qcMembers[state.qcIndex]) || settings.qcMembers[0] || DEFAULT_SETTINGS.qcMembers[0];
-  const SIG_F = `font-family:'Aptos','Calibri',Arial,sans-serif; font-size:10pt; line-height:130%; margin:0pt;`;
+  const signOff = settings.signOff || 'Best Regards,';
+  const SIG_FONT = `font-family:'Aptos','Calibri',Arial,sans-serif; font-size:10.5pt; line-height:1.25;`;
   const logoHtml = (settings.showLogo !== false)
-    ? `<p style="margin:6pt 0pt 0pt 0pt;"><img src="${imgSrc(COMPANY_LOGO_DATA_URL)}" width="210" height="85" style="width:210px; height:85px; display:block;"></p>`
+    ? `<div style="margin:6pt 0pt 0pt 0pt; mso-margin-top-alt:6pt; mso-margin-bottom-alt:0pt;"><img src="${imgSrc(COMPANY_LOGO_DATA_URL)}" width="210" height="85" style="width:210px; height:85px; display:block;"></div>`
     : '';
   const sigHtml = `
-  <p style="margin:14pt 0pt 8pt 0pt; font-weight:bold; font-family:'Aptos','Calibri',Arial,sans-serif; font-size:12pt; color:#000; line-height:150%;">Thank You,</p>
-  <p style="${SIG_F} color:#1F497D;">Best Regards,</p>
-  <p style="${SIG_F} color:#1F497D;">${esc(qc.name)}</p>
-  <p style="${SIG_F} color:#1F497D;">&nbsp;</p>
-  <p style="${SIG_F} color:#1F497D;">${esc(qc.title)}</p>
-  ${qc.hp ? `<p style="${SIG_F} color:gray;">HP: ${esc(qc.hp)}</p>` : ''}
+  <div style="margin:12pt 0pt 10pt 0pt; mso-margin-top-alt:12pt; mso-margin-bottom-alt:10pt; font-weight:bold; font-family:'Aptos','Calibri',Arial,sans-serif; font-size:12pt; color:#000000; line-height:1.25;">Thank You,</div>
+  <div style="margin:0pt 0pt 10pt 0pt; mso-margin-top-alt:0pt; mso-margin-bottom-alt:10pt; ${SIG_FONT} color:#1F497D;">${esc(signOff)}<br>${esc(qc.name)}</div>
+  <div style="margin:0pt 0pt 6pt 0pt; mso-margin-top-alt:0pt; mso-margin-bottom-alt:6pt; ${SIG_FONT} color:#1F497D;">${esc(qc.title)}${qc.hp ? `<br><span style="color:#666666;">HP: ${esc(qc.hp)}</span>` : ''}</div>
   ${logoHtml}`;
 
   const bodyInner = `
@@ -3062,7 +3069,7 @@ function buildReport(forEML = false) {
     ${sealTempRows}
   </table>
   ${SPACER_P}
-  <table border="0" cellspacing="0" cellpadding="0" style="border-collapse:collapse; margin:0pt 0pt 6pt 36pt; width:900px;">
+  <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse; margin:0pt 0pt 6pt 36pt; width:95%; max-width:920px; table-layout:auto;">
     <tr>
       <th colspan="2" style="${TH}">DESCRIPTION</th>
       <th style="${TH}">SEALING DESCRIPTIONS</th>
