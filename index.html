@@ -146,57 +146,57 @@
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   body {
     margin: 0; font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Inter, sans-serif;
-    background: var(--bg); color: var(--text); padding-bottom: 108px;
-    transition: background 0.2s, color 0.2s; -webkit-font-smoothing: antialiased;
+    background: var(--bg); color: var(--text); padding-bottom: 118px;
+    transition: background 0.18s, color 0.18s; -webkit-font-smoothing: antialiased;
   }
 
   /* Distinct Styled Top App Bar */
   .topbar {
     position: sticky; top: 0; z-index: 65; background: var(--header-bg); color: var(--header-text);
-    padding: 10px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    border-bottom: 1px solid var(--border); box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+    padding: 11px 14px; display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    border-bottom: 1px solid rgba(255,255,255,0.10); box-shadow: 0 2px 14px rgba(0,0,0,0.14);
   }
   .topbar-left { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1; }
-  .topbar-logo { width: 32px; height: 32px; border-radius: 9px; box-shadow: 0 2px 6px rgba(0,0,0,0.22); flex-shrink: 0; }
+  .topbar-logo { width: 34px; height: 34px; border-radius: 10px; box-shadow: 0 2px 6px rgba(0,0,0,0.22); flex-shrink: 0; }
   .topbar-titles { display: flex; flex-direction: column; min-width: 0; }
   .topbar-title-row { display: flex; align-items: center; gap: 7px; min-width: 0; }
-  .topbar-title { font-size: 15px; font-weight: 800; letter-spacing: -0.25px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .topbar-sub { font-size: 11px; font-weight: 600; color: var(--header-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
+  .topbar-title { font-size: 16px; font-weight: 800; letter-spacing: -0.3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .topbar-sub { font-size: 11.5px; font-weight: 600; color: var(--header-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 1px; }
   .size-pill {
     font-size: 10px; font-weight: 800; background: var(--header-btn-bg); color: var(--header-text);
     border: 1px solid var(--header-btn-border);
-    padding: 2px 7px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
+    padding: 2px 8px; border-radius: 99px; white-space: nowrap; flex-shrink: 0;
   }
-  .topbar-actions { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .topbar-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
   .topbar .icon-btn {
     background: var(--header-btn-bg); border: 1px solid var(--header-btn-border); color: var(--header-text);
-    border-radius: 10px; padding: 6px 9px; font-size: 13px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 4px; transition: transform 0.12s, background 0.15s;
+    border-radius: 11px; width: 36px; height: 36px; padding: 0; font-size: 15px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; transition: transform 0.1s, background 0.15s;
   }
   .icon-btn {
     background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    border-radius: 10px; padding: 6px 10px; font-size: 13px; font-weight: 700; cursor: pointer;
-    display: inline-flex; align-items: center; gap: 4px; transition: transform 0.12s;
+    border-radius: 10px; padding: 7px 11px; font-size: 13px; font-weight: 700; cursor: pointer;
+    display: inline-flex; align-items: center; gap: 4px; transition: transform 0.1s;
   }
   .icon-btn:active { transform: scale(0.94); }
 
-  /* Scrollable Date, Shift & QC Bubbles Bar */
+  /* Clean Date, Shift & QC Strip */
   .meta-bar {
     background: var(--card); border-bottom: 1px solid var(--border);
-    padding: 10px 14px; display: flex; flex-direction: column; gap: 9px;
+    padding: 12px 14px; display: flex; flex-direction: column; gap: 10px;
   }
-  .meta-row { display: flex; gap: 8px; align-items: center; }
+  .meta-row { display: flex; gap: 10px; align-items: center; }
   .meta-row input[type="date"] {
-    flex: 1; min-width: 130px; padding: 8px 11px; border: 1.5px solid var(--border);
-    border-radius: 11px; font-size: 14px; font-weight: 700; background: var(--input-bg); color: var(--text);
+    flex: 1; min-width: 130px; min-height: 44px; padding: 9px 12px; border: 1.5px solid var(--border-strong);
+    border-radius: 12px; font-size: 15px; font-weight: 700; background: var(--input-bg); color: var(--text);
   }
   .seg-shift {
-    display: flex; background: var(--surface); border: 1.5px solid var(--border);
-    border-radius: 11px; padding: 3px; gap: 3px;
+    display: flex; background: var(--surface); border: 1.5px solid var(--border-strong);
+    border-radius: 12px; padding: 3px; gap: 3px; flex-shrink: 0;
   }
   .seg-shift button {
-    border: none; background: transparent; padding: 6px 12px; border-radius: 8px;
-    font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.15s;
+    border: none; background: transparent; padding: 8px 13px; border-radius: 9px;
+    font-size: 13.5px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.14s;
   }
   .seg-shift button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px var(--primary-glow); }
   .seg-shift.shift-missing {
@@ -209,22 +209,22 @@
     60% { transform: translateX(-3px); }
     80% { transform: translateX(3px); }
   }
-  .seg-shift.shake { animation: shiftShake 0.36s ease; }
+  .seg-shift.shake { animation: shiftShake 0.3s ease; }
   .shift-warn-badge { color: var(--danger); font-weight: 800; }
 
   /* Compact ABC/123 Keyboard Mode Toggle inside Inputs */
   .kb-wrap { position: relative; display: flex; align-items: center; width: 100%; }
-  .kb-wrap input { padding-right: 48px; }
-  .kb-wrap.sm input { padding-right: 36px; }
+  .kb-wrap input { padding-right: 56px; }
+  .kb-wrap.sm input { padding-right: 48px; }
   .kb-toggle {
-    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
-    height: 26px; padding: 0 7px; border-radius: 7px;
+    position: absolute; right: 7px; top: 50%; transform: translateY(-50%);
+    height: 30px; padding: 0 9px; border-radius: 8px;
     border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted);
-    font-size: 10px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer;
     display: inline-flex; align-items: center; justify-content: center;
-    user-select: none; -webkit-user-select: none; transition: 0.15s;
+    user-select: none; -webkit-user-select: none; transition: 0.12s;
   }
-  .kb-wrap.sm .kb-toggle { right: 4px; height: 22px; padding: 0 5px; font-size: 9px; border-radius: 6px; }
+  .kb-wrap.sm .kb-toggle { right: 6px; height: 28px; padding: 0 7px; font-size: 10px; border-radius: 7px; }
   .kb-toggle.abc-mode {
     background: var(--primary-soft); color: var(--primary); border-color: var(--primary);
   }
@@ -233,55 +233,51 @@
   .modal-bg.shift-modal-bg { z-index: 185; }
   .shift-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
   .shift-pick-btn {
-    padding: 14px 10px; border-radius: 13px; border: 1.5px solid var(--border-strong);
+    padding: 15px 10px; border-radius: 14px; border: 1.5px solid var(--border-strong);
     background: var(--surface); color: var(--text); font-size: 15px; font-weight: 800;
     cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;
-    transition: transform 0.12s, border-color 0.15s, background 0.15s;
+    transition: transform 0.1s, border-color 0.14s, background 0.14s;
   }
   .shift-pick-btn:active { transform: scale(0.96); }
   .shift-pick-btn.day { border-color: #f59e0b; background: rgba(245,158,11,0.12); }
   .shift-pick-btn.night { border-color: #6366f1; background: rgba(99,102,241,0.12); }
   .shift-pick-btn span.sub { font-size: 11px; font-weight: 600; color: var(--muted); }
 
-  .qc-bubbles-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
-  .qc-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; }
+  .qc-bubbles-row { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; }
+  .qc-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.6px; margin-right: 2px; }
   .qc-bubble {
-    padding: 5px 12px; border-radius: 99px; font-size: 12px; font-weight: 700;
+    padding: 6px 13px; border-radius: 99px; font-size: 12.5px; font-weight: 700;
     border: 1.5px solid var(--border); background: var(--surface); color: var(--text);
-    cursor: pointer; transition: 0.15s; display: inline-flex; align-items: center; gap: 5px;
+    cursor: pointer; transition: 0.14s; display: inline-flex; align-items: center; gap: 5px;
   }
   .qc-bubble.active {
     background: var(--primary); border-color: var(--primary); color: #fff;
     box-shadow: 0 2px 8px var(--primary-glow);
   }
 
-  /* Sticky Primary Section Navigation Bar with Clear Active Indicator */
+  /* Modern Sticky Segmented Navigation Bar */
   .tabs-sticky {
-    position: sticky; top: 53px; z-index: 55; background: var(--topbar-bg);
+    position: sticky; top: 57px; z-index: 55; background: var(--topbar-bg);
     backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-bottom: 1.5px solid var(--border); padding: 8px 10px 0 10px;
-    display: grid; grid-template-columns: 0.92fr 1.04fr 1.04fr; gap: 7px;
-    box-shadow: 0 3px 10px rgba(0,0,0,0.04);
+    border-bottom: 1px solid var(--border); padding: 8px 12px;
+    display: grid; grid-template-columns: 0.94fr 1.03fr 1.03fr; gap: 8px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.05);
   }
   .tab-pill {
-    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 4px;
-    padding: 9px 10px 11px 10px; border-radius: 12px 12px 0 0; border: 1.5px solid transparent; border-bottom: none;
-    background: var(--surface); color: var(--muted); font-size: 13px; font-weight: 700;
-    cursor: pointer; transition: all 0.16s ease; user-select: none;
+    position: relative; display: flex; align-items: center; justify-content: space-between; gap: 5px;
+    padding: 9px 11px; border-radius: 12px; border: 1.5px solid transparent;
+    background: var(--surface); color: var(--muted); font-size: 13.5px; font-weight: 700;
+    cursor: pointer; transition: all 0.14s ease; user-select: none;
   }
   .tab-pill.center { justify-content: center; }
   .tab-pill.active {
-    background: var(--card); border-color: var(--border); color: var(--primary);
-    box-shadow: 0 -2px 8px rgba(0,0,0,0.04);
-  }
-  .tab-pill.active::after {
-    content: ''; position: absolute; left: 8px; right: 8px; bottom: 0; height: 3px;
-    border-radius: 3px 3px 0 0; background: var(--primary);
+    background: var(--card); border-color: var(--primary); color: var(--primary);
+    box-shadow: 0 2px 10px var(--primary-glow);
   }
   .tab-pill.disabled-tab { opacity: 0.45; cursor: not-allowed; }
   .tab-label { display: flex; align-items: center; gap: 5px; white-space: nowrap; min-width: 0; }
   .tab-count {
-    font-size: 10px; font-weight: 800; padding: 1px 6px; border-radius: 99px;
+    font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px;
     background: var(--primary-soft); color: var(--primary);
   }
   .dot-active { width: 7px; height: 7px; border-radius: 50%; background: #9ca3af; flex-shrink: 0; }
@@ -289,169 +285,232 @@
 
   /* Horizontal Work Order Tab Bar Inside Each Line */
   .wo-tabbar-wrap {
-    display: flex; align-items: center; gap: 8px; margin-bottom: 12px;
-    background: var(--card); border: 1.5px solid var(--border); border-radius: 14px;
-    padding: 7px 8px; box-shadow: var(--shadow);
+    display: flex; align-items: center; gap: 8px; margin-bottom: 14px;
+    background: var(--card); border: 1.5px solid var(--border); border-radius: 15px;
+    padding: 8px; box-shadow: var(--shadow);
   }
   .wo-tabbar {
-    display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0;
+    display: flex; align-items: center; gap: 7px; flex: 1; min-width: 0;
     overflow-x: auto; -webkit-overflow-scrolling: touch; scrollbar-width: none;
-    padding: 2px 2px;
+    padding: 2px;
   }
   .wo-tabbar::-webkit-scrollbar { display: none; }
   .wo-tab {
     position: relative; flex-shrink: 0; display: inline-flex; flex-direction: column; align-items: flex-start;
-    padding: 7px 12px; border-radius: 10px; border: 1.5px solid var(--border);
+    padding: 8px 13px; border-radius: 11px; border: 1.5px solid var(--border);
     background: var(--surface); color: var(--muted); cursor: pointer;
-    transition: all 0.16s cubic-bezier(0.22, 1, 0.36, 1); min-width: 78px;
+    transition: all 0.14s ease; min-width: 82px;
   }
   .wo-tab:active { transform: scale(0.96); }
   .wo-tab.active {
     background: var(--primary); border-color: var(--primary); color: #fff;
     box-shadow: 0 3px 10px var(--primary-glow);
   }
-  .wo-tab-main { font-size: 12px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
-  .wo-tab-sub { font-size: 10px; font-weight: 600; opacity: 0.82; max-width: 96px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 1px; }
+  .wo-tab-main { font-size: 12.5px; font-weight: 800; line-height: 1.2; white-space: nowrap; }
+  .wo-tab-sub { font-size: 10.5px; font-weight: 600; opacity: 0.85; max-width: 104px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; margin-top: 2px; }
   .wo-tab-add {
-    flex-shrink: 0; height: 42px; padding: 0 12px; border-radius: 10px;
+    flex-shrink: 0; height: 44px; padding: 0 13px; border-radius: 11px;
     border: 1.5px dashed var(--primary); background: var(--primary-soft); color: var(--primary);
     font-size: 13px; font-weight: 800; cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
-    white-space: nowrap; transition: transform 0.12s, background 0.15s;
+    white-space: nowrap; transition: transform 0.1s;
   }
   .wo-tab-add:active { transform: scale(0.95); }
 
   /* Mini Toggle Switch */
   .mini-switch {
     position: relative; width: 34px; height: 20px; border-radius: 99px;
-    background: #cbd5e1; transition: 0.2s; flex-shrink: 0; cursor: pointer;
+    background: #cbd5e1; transition: 0.18s; flex-shrink: 0; cursor: pointer;
   }
-  [data-theme="obsidian"] .mini-switch, [data-theme="midnight"] .mini-switch, [data-theme="amoled"] .mini-switch,
-  [data-theme="forest"] .mini-switch, [data-theme="violet"] .mini-switch, [data-theme="ambernight"] .mini-switch { background: #334155; }
+  [data-theme="dark"] .mini-switch, [data-theme="obsidian"] .mini-switch, [data-theme="midnight"] .mini-switch,
+  [data-theme="amoled"] .mini-switch, [data-theme="forest"] .mini-switch, [data-theme="violet"] .mini-switch,
+  [data-theme="ambernight"] .mini-switch, [data-theme="industrial"] .mini-switch { background: #334155; }
   .mini-switch.on { background: #10b981; }
   .mini-switch::after {
     content: ''; position: absolute; top: 2px; left: 2px; width: 16px; height: 16px;
-    border-radius: 50%; background: #fff; transition: 0.2s; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+    border-radius: 50%; background: #fff; transition: 0.18s; box-shadow: 0 1px 3px rgba(0,0,0,0.25);
   }
   .mini-switch.on::after { transform: translateX(14px); }
 
-  /* Main Container & iOS Cards */
-  .container { max-width: 720px; margin: 0 auto; padding: 12px; }
+  /* Main Container & Spacious Section Cards */
+  .container { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
   .tab-pane { display: none; }
-  .tab-pane.active { display: block; animation: paneFadeIn 0.2s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes paneFadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
-  .card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 15px; margin-bottom: 12px; box-shadow: var(--shadow);
+  .tab-pane.active { display: block; animation: paneFadeIn 0.14s ease-out; }
+  @keyframes paneFadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .card, .wo-card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    padding: 16px; margin-bottom: 14px; box-shadow: var(--shadow);
   }
   .card-title {
-    font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase;
-    letter-spacing: 0.6px; margin: 0 0 12px 0; display: flex; align-items: center;
-    justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+    font-size: 12.5px; font-weight: 800; color: var(--primary); text-transform: uppercase;
+    letter-spacing: 0.55px; margin: 0 0 14px 0; display: flex; align-items: center;
+    justify-content: space-between; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
   }
   .collapsible-head { cursor: pointer; user-select: none; margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-  .collapsible-head.open { margin-bottom: 12px; padding-bottom: 9px; border-bottom: 1px solid var(--border); }
+  .collapsible-head.open { margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border); }
 
-  /* Inputs & Labels */
+  /* Field Groups & Crisp Form Hierarchy */
+  .field-group { margin-bottom: 16px; }
+  .field-group:last-child { margin-bottom: 0; }
+  .field-head {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin: 0 0 7px 0; flex-wrap: wrap;
+  }
+  .field-head .lbl { margin: 0; }
+  .field-hint { font-size: 11.5px; font-weight: 600; color: var(--muted); }
+  .sub-panel {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 14px;
+    padding: 12px 13px; margin-bottom: 12px;
+  }
+  .sub-panel:last-child { margin-bottom: 0; }
+  .sub-panel-title {
+    font-size: 12.5px; font-weight: 800; color: var(--primary);
+    margin: 0 0 10px 0; display: flex; align-items: center; justify-content: space-between;
+  }
+  .remark-box {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 11px 12px; margin-top: 12px;
+  }
+  .remark-preview {
+    font-size: 12.5px; line-height: 1.45; color: var(--muted); margin-top: 8px;
+  }
+  .remark-preview strong { color: var(--text); }
+
+  /* Inputs & Labels — Comfortable Mobile Touch Targets */
   label.lbl {
-    display: block; font-size: 12px; font-weight: 700; color: var(--muted);
-    margin: 11px 0 5px 0;
+    display: block; font-size: 12.5px; font-weight: 700; color: var(--muted);
+    margin: 13px 0 6px 0; letter-spacing: 0.1px;
   }
   input[type="text"], input[type="email"], input[type="number"], input[type="time"], textarea, select {
-    width: 100%; padding: 10px 12px; border: 1.5px solid var(--border); border-radius: 11px;
-    font-size: 14px; font-weight: 500; background: var(--input-bg); color: var(--text);
-    outline: none; transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+    width: 100%; min-height: 45px; padding: 10px 13px; border: 1.5px solid var(--border-strong); border-radius: 12px;
+    font-size: 16px; font-weight: 500; background: var(--input-bg); color: var(--text);
+    outline: none; transition: border-color 0.14s, box-shadow 0.14s, background 0.14s;
   }
   input:focus, textarea:focus, select:focus {
     border-color: var(--primary); background: var(--card); box-shadow: 0 0 0 3px var(--primary-glow);
   }
-  textarea { resize: vertical; min-height: 58px; font-family: inherit; }
+  textarea { resize: vertical; min-height: 68px; font-family: inherit; line-height: 1.4; }
 
   .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
   .row-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+  .row-2 > *, .row-3 > * { min-width: 0; }
 
-  /* Sifter Time Picker Row */
-  .sifter-time-wrap { display: flex; gap: 6px; align-items: center; }
-  .sifter-time-wrap input[type="time"] { flex: 1; min-width: 0; font-weight: 700; padding: 9px 10px; }
+  /* Sifter Time Picker Rows — Full-Width, Zero Overflow on Small Phones */
+  .sifter-rows { display: flex; flex-direction: column; gap: 9px; }
+  .sifter-line-row { display: flex; align-items: center; gap: 8px; }
+  .sifter-line-tag {
+    width: 56px; flex-shrink: 0; font-size: 12.5px; font-weight: 800; color: var(--primary);
+    background: var(--primary-soft); border-radius: 10px; height: 45px;
+    display: inline-flex; align-items: center; justify-content: center;
+  }
+  .sifter-time-wrap { display: flex; gap: 7px; align-items: center; flex: 1; min-width: 0; }
+  .sifter-time-wrap input[type="time"] { flex: 1; min-width: 0; font-weight: 700; padding: 9px 11px; font-size: 15px; }
   .btn-now {
-    padding: 9px 10px; border-radius: 10px; border: 1px solid var(--border);
-    background: var(--primary-soft); color: var(--primary); font-size: 11px; font-weight: 800;
-    cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: transform 0.12s;
+    height: 45px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--border-strong);
+    background: var(--primary-soft); color: var(--primary); font-size: 12.5px; font-weight: 800;
+    cursor: pointer; white-space: nowrap; flex-shrink: 0; transition: transform 0.1s;
   }
   .btn-now:active { transform: scale(0.94); }
   .sifter-badge {
-    font-size: 10px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
-    padding: 2px 8px; border-radius: 99px; text-transform: none; letter-spacing: 0;
+    font-size: 10.5px; font-weight: 700; background: var(--primary-soft); color: var(--primary);
+    padding: 3px 9px; border-radius: 99px; text-transform: none; letter-spacing: 0;
+  }
+  .sifter-actions-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 7px; margin-top: 12px;
+  }
+  .sifter-actions-grid .chip {
+    justify-content: center; text-align: center; padding: 9px 8px;
   }
 
-  /* Quick Chips */
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 7px; }
-  .chip {
-    padding: 5px 11px; border-radius: 99px; font-size: 12px; font-weight: 700;
-    background: var(--surface); border: 1px solid var(--border); color: var(--text);
-    cursor: pointer; transition: 0.15s;
+  /* Quick Chips — Crisp Rounded Pills & Structured Grids */
+  .chips { display: flex; flex-wrap: wrap; gap: 7px; margin-bottom: 8px; }
+  .chips.inline { margin-bottom: 0; gap: 5px; }
+  .chips-codes {
+    display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 9px;
   }
-  .chip.active, .chip:active { background: var(--primary); border-color: var(--primary); color: #fff; }
+  .chips-codes .chip {
+    width: 100%; padding: 8px 4px; font-size: 12px; text-align: center;
+  }
+  .chips-prod {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 7px; margin-bottom: 9px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; justify-content: center; gap: 4px;
+    padding: 8px 12px; border-radius: 10px; font-size: 12.5px; font-weight: 700; line-height: 1.2;
+    background: var(--surface); border: 1.5px solid var(--border); color: var(--text);
+    cursor: pointer; transition: background 0.12s, border-color 0.12s, color 0.12s, transform 0.08s;
+  }
+  .chips.inline .chip { padding: 5px 10px; font-size: 12px; border-radius: 8px; }
+  .chips-prod .chip {
+    width: 100%; min-height: 38px; padding: 7px 8px; font-size: 11.5px; text-align: center;
+    white-space: normal; word-break: break-word;
+  }
+  .chip.clear-chip { color: var(--danger); border-color: var(--danger-bg); background: var(--danger-bg); }
+  .chip.active { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 2px 8px var(--primary-glow); }
+  .chip:active { transform: scale(0.96); }
 
   /* Dynamic Box Lists */
-  .dyn-row { display: flex; gap: 6px; align-items: center; margin-bottom: 7px; }
+  .dyn-row { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; }
   .dyn-row input { flex: 1; }
   .btn-x {
-    width: 36px; height: 38px; border-radius: 10px; border: none;
-    background: var(--danger-bg); color: var(--danger); font-weight: 800; font-size: 16px;
+    width: 42px; height: 44px; border-radius: 11px; border: none;
+    background: var(--danger-bg); color: var(--danger); font-weight: 800; font-size: 18px;
     cursor: pointer; flex-shrink: 0; display: inline-flex; align-items: center; justify-content: center;
   }
   .btn-add-sm {
-    display: inline-flex; align-items: center; gap: 5px; padding: 7px 13px;
-    border-radius: 10px; border: 1.5px dashed var(--primary); background: var(--primary-soft);
-    color: var(--primary); font-size: 12px; font-weight: 700; cursor: pointer; margin-top: 2px;
+    display: inline-flex; align-items: center; gap: 5px; padding: 9px 14px;
+    border-radius: 11px; border: 1.5px dashed var(--primary); background: var(--primary-soft);
+    color: var(--primary); font-size: 13px; font-weight: 700; cursor: pointer; margin-top: 2px;
   }
 
   /* Batch Range Row */
-  .batch-row { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 6px; align-items: center; margin-bottom: 7px; }
+  .batch-row { display: grid; grid-template-columns: 1fr auto 1fr auto; gap: 8px; align-items: center; margin-bottom: 8px; }
   .batch-preview {
-    font-size: 12px; font-weight: 700; color: var(--primary); background: var(--primary-soft);
-    padding: 8px 11px; border-radius: 10px; margin-top: 6px; word-break: break-word;
+    font-size: 12.5px; font-weight: 700; color: var(--primary); background: var(--primary-soft);
+    padding: 10px 12px; border-radius: 11px; margin-top: 8px; word-break: break-word; line-height: 1.4;
   }
 
-  /* Work Order Card */
-  .wo-card {
-    background: var(--card); border: 1px solid var(--border); border-radius: var(--radius);
-    padding: 15px; margin-bottom: 14px; box-shadow: var(--shadow);
-  }
+  /* Work Order Section Header */
   .wo-head {
     display: flex; align-items: center; justify-content: space-between;
-    margin-bottom: 10px; padding-bottom: 9px; border-bottom: 1px solid var(--border);
+    margin-bottom: 14px; padding-bottom: 10px; border-bottom: 1px solid var(--border);
   }
   .wo-badge {
-    background: var(--primary); color: #fff; padding: 4px 11px; border-radius: 99px;
+    background: var(--primary); color: #fff; padding: 5px 12px; border-radius: 99px;
     font-size: 12px; font-weight: 800; letter-spacing: 0.3px;
+  }
+  .wo-sec-label {
+    font-size: 12px; font-weight: 800; color: var(--primary); text-transform: uppercase;
+    letter-spacing: 0.55px; margin: 0 0 12px 0; display: flex; align-items: center;
+    justify-content: space-between; padding-bottom: 9px; border-bottom: 1px solid var(--border);
   }
 
   /* One-Shot Photo Launcher Button */
   .btn-oneshot {
-    width: 100%; margin-top: 14px; padding: 12px; border-radius: 12px; border: none;
-    background: var(--primary); color: #fff; font-size: 14px; font-weight: 800;
-    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 7px;
-    box-shadow: 0 4px 12px var(--primary-glow); transition: transform 0.12s;
+    width: 100%; margin: 2px 0 12px 0; padding: 13px 14px; border-radius: 13px; border: none;
+    background: var(--primary); color: #fff; font-size: 14.5px; font-weight: 800;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+    box-shadow: 0 4px 12px var(--primary-glow); transition: transform 0.1s;
   }
   .btn-oneshot:active { transform: scale(0.98); }
 
   /* Assigned Photo Sections (Tap photo to view full-screen!) */
   .photo-sec {
-    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 10px; margin-top: 10px;
+    background: var(--surface); border: 1px solid var(--border); border-radius: 13px;
+    padding: 11px 12px; margin-top: 10px;
   }
-  .photo-sec-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 8px; }
-  .photo-sec-title { font-size: 12px; font-weight: 800; color: var(--text); }
+  .photo-sec-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .photo-sec-head.has-items { margin-bottom: 9px; }
+  .photo-sec-title { font-size: 13px; font-weight: 800; color: var(--text); }
   .btn-upload-sm {
     background: var(--primary-soft); color: var(--primary); border: none;
-    border-radius: 8px; padding: 5px 10px; font-size: 11px; font-weight: 800; cursor: pointer;
+    border-radius: 9px; padding: 6px 12px; font-size: 12px; font-weight: 800; cursor: pointer;
   }
   .photo-stack { display: flex; flex-direction: column; gap: 8px; }
-  .photo-card { background: var(--card); border: 1px solid var(--border); border-radius: 11px; overflow: hidden; }
-  .photo-card-top { display: flex; align-items: center; gap: 10px; padding: 8px; }
+  .photo-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+  .photo-card-top { display: flex; align-items: center; gap: 10px; padding: 9px; }
   .photo-card-top img {
-    width: 78px; height: 66px; object-fit: cover; border-radius: 8px; background: #000;
+    width: 78px; height: 66px; object-fit: cover; border-radius: 9px; background: #000;
     flex-shrink: 0; cursor: pointer; border: 1px solid var(--border);
   }
   .photo-card-info { flex: 1; min-width: 0; }
@@ -459,10 +518,10 @@
     display: inline-block; background: var(--primary-soft); color: var(--primary);
     font-size: 11px; font-weight: 800; padding: 2px 8px; border-radius: 99px; margin-bottom: 6px;
   }
-  .photo-card-btns { display: flex; flex-wrap: wrap; gap: 5px; }
+  .photo-card-btns { display: flex; flex-wrap: wrap; gap: 6px; }
   .pbtn {
     border: 1px solid var(--border); background: var(--surface); color: var(--text);
-    border-radius: 8px; padding: 5px 9px; font-size: 11px; font-weight: 700; cursor: pointer;
+    border-radius: 8px; padding: 6px 10px; font-size: 11.5px; font-weight: 700; cursor: pointer;
   }
   .pbtn:disabled { opacity: 0.35; cursor: not-allowed; }
   .pbtn.del { color: var(--danger); background: var(--danger-bg); border-color: transparent; }
@@ -477,13 +536,13 @@
   .bottom-bar {
     position: fixed; bottom: 0; left: 0; right: 0; z-index: 60;
     background: var(--bottombar-bg); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
-    border-top: 1.5px solid var(--border); box-shadow: var(--bottombar-shadow);
-    padding: 6px 12px calc(10px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border); box-shadow: var(--bottombar-shadow);
+    padding: 7px 12px calc(11px + env(safe-area-inset-bottom));
     display: flex; flex-direction: column; gap: 6px;
   }
   .bottom-status-strip {
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
-    font-size: 11px; font-weight: 700; color: var(--muted); padding: 0 2px;
+    font-size: 11.5px; font-weight: 700; color: var(--muted); padding: 0 2px;
   }
   .bottom-status-active {
     display: inline-flex; align-items: center; gap: 6px; color: var(--primary); font-weight: 800;
@@ -494,13 +553,13 @@
     display: grid; grid-template-columns: 0.85fr 0.85fr 1.35fr; gap: 8px;
   }
   .btn-act {
-    border: none; border-radius: 12px; padding: 12px 8px; font-size: 13px; font-weight: 800;
+    border: none; border-radius: 13px; padding: 13px 8px; font-size: 13.5px; font-weight: 800;
     cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    white-space: nowrap; transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.15s;
+    white-space: nowrap; transition: transform 0.1s, opacity 0.14s;
   }
   .btn-act:active:not(:disabled) { transform: scale(0.96); }
   .btn-act:disabled { opacity: 0.65; cursor: wait; }
-  .btn-preview { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+  .btn-preview { background: var(--surface); color: var(--text); border: 1px solid var(--border-strong); }
   .btn-dl { background: var(--primary); color: #fff; box-shadow: 0 4px 12px var(--primary-glow); }
   .btn-outlook { background: #0078d4; color: #fff; box-shadow: 0 4px 12px rgba(0,120,212,0.28); }
 
@@ -509,15 +568,15 @@
     position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,0.58);
     display: none; flex-direction: column; backdrop-filter: blur(6px);
   }
-  .modal-bg.open { display: flex; animation: modalBgIn 0.18s ease-out; }
+  .modal-bg.open { display: flex; animation: modalBgIn 0.14s ease-out; }
   @keyframes modalBgIn { from { opacity: 0; } to { opacity: 1; } }
   .modal-sheet {
     background: var(--card); color: var(--text); width: 100%; max-width: 560px;
     margin: auto; border-radius: 20px; max-height: 90vh; display: flex; flex-direction: column;
     overflow: hidden; box-shadow: 0 24px 60px rgba(0,0,0,0.35);
-    animation: modalSheetIn 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+    animation: modalSheetIn 0.16s ease-out;
   }
-  @keyframes modalSheetIn { from { opacity: 0; transform: translateY(18px) scale(0.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
+  @keyframes modalSheetIn { from { opacity: 0; transform: translateY(12px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   .modal-head {
     padding: 14px 16px; border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between;
@@ -541,16 +600,16 @@
   /* QC Member Settings Row */
   .qc-set-card {
     background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
-    padding: 10px; margin-bottom: 8px;
+    padding: 11px; margin-bottom: 9px;
   }
 
-  /* ================= FULL-SCREEN PHOTO ORGANIZER (OPTION B) ================= */
+  /* ================= FULL-SCREEN PHOTO ORGANIZER (FAST GPU-ACCELERATED) ================= */
   .org-modal {
     position: fixed; inset: 0; z-index: 130; background: var(--bg); color: var(--text);
     display: none; flex-direction: column;
   }
-  .org-modal.open { display: flex; animation: orgSlideUp 0.24s cubic-bezier(0.22, 1, 0.36, 1); }
-  @keyframes orgSlideUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .org-modal.open { display: flex; animation: orgSlideUp 0.12s ease-out; }
+  @keyframes orgSlideUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
   .org-head {
     padding: 12px 14px; background: var(--card); border-bottom: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between; gap: 8px;
@@ -568,19 +627,19 @@
     position: relative; width: 88px; height: 88px; flex-shrink: 0; border-radius: 12px;
     overflow: hidden; border: 2.5px solid var(--border); background: #000;
     touch-action: none; cursor: grab; user-select: none;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease, border-color 0.16s, box-shadow 0.16s;
+    transition: transform 0.08s ease-out, opacity 0.08s ease-out, border-color 0.08s ease-out;
   }
-  .org-thumb.selected { border-color: var(--primary); transform: scale(1.06); box-shadow: 0 0 0 4px var(--primary-glow); }
+  .org-thumb.selected { border-color: var(--primary); transform: scale(1.05); box-shadow: 0 0 0 3px var(--primary-glow); }
   .org-thumb.dragging-source {
-    opacity: 0.18; transform: scale(0.84); border: 2px dashed var(--primary);
+    opacity: 0.2; transform: scale(0.88); border: 2px dashed var(--primary);
     background: var(--primary-soft); box-shadow: none; pointer-events: none;
   }
   .org-thumb.dragging-source img,
   .org-thumb.dragging-source .drag-tag,
-  .org-thumb.dragging-source .tray-del { opacity: 0; transition: opacity 0.12s ease; }
+  .org-thumb.dragging-source .tray-del { opacity: 0; }
   .org-thumb img { width: 100%; height: 100%; object-fit: cover; pointer-events: none; display: block; }
   .org-thumb .drag-tag {
-    position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.62);
+    position: absolute; bottom: 0; left: 0; right: 0; background: rgba(0,0,0,0.64);
     color: #fff; font-size: 9px; font-weight: 700; text-align: center; padding: 2px 0; pointer-events: none;
   }
   .org-thumb .tray-del {
@@ -593,26 +652,26 @@
     background: var(--card); border: 2px dashed var(--primary); border-radius: 16px;
     padding: 12px 10px; min-height: 136px; display: flex; flex-direction: column;
     align-items: center; justify-content: flex-start; gap: 8px; cursor: pointer;
-    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), background 0.18s, box-shadow 0.18s, border-color 0.18s;
+    transition: transform 0.08s ease-out, background 0.08s ease-out, border-color 0.08s ease-out;
   }
   .org-drop-zone.drag-active { border-color: var(--primary); background: var(--surface); }
   .org-drop-zone.drag-over {
-    background: var(--primary-soft); transform: scale(1.04) translateY(-2px);
-    box-shadow: 0 10px 24px var(--primary-glow), 0 0 0 3px var(--primary); border-style: solid;
+    background: var(--primary-soft); transform: scale(1.03);
+    box-shadow: 0 6px 16px var(--primary-glow), 0 0 0 2px var(--primary); border-style: solid;
   }
-  .org-drop-zone.pop { animation: zonePop 0.38s cubic-bezier(0.22, 1, 0.36, 1); }
+  .org-drop-zone.pop { animation: zonePop 0.14s ease-out; }
   @keyframes zonePop {
-    0% { transform: scale(1); } 35% { transform: scale(1.06); background: var(--primary-soft); } 100% { transform: scale(1); }
+    0% { transform: scale(1); } 45% { transform: scale(1.04); background: var(--primary-soft); } 100% { transform: scale(1); }
   }
   .org-dz-head { font-size: 13px; font-weight: 800; color: var(--text); text-align: center; }
-  .org-dz-thumbs { display: flex; flex-wrap: wrap; gap: 5px; justify-content: center; width: 100%; }
+  .org-dz-thumbs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; width: 100%; }
   .org-mini {
-    position: relative; width: 46px; height: 46px; border-radius: 8px; overflow: hidden;
-    border: 1.5px solid var(--border); animation: miniIn 0.26s cubic-bezier(0.18,0.89,0.32,1.28);
-    transition: transform 0.14s ease;
+    position: relative; width: 48px; height: 48px; border-radius: 8px; overflow: hidden;
+    border: 1.5px solid var(--border); transition: transform 0.08s ease;
   }
-  .org-mini:active { transform: scale(0.88); }
-  @keyframes miniIn { from { transform: scale(0.35); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+  .org-mini.just-added { animation: miniIn 0.11s ease-out; }
+  .org-mini:active { transform: scale(0.9); }
+  @keyframes miniIn { from { transform: scale(0.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
   .org-mini img { width: 100%; height: 100%; object-fit: cover; display: block; }
   .org-foot {
     padding: 12px 14px calc(14px + env(safe-area-inset-bottom));
@@ -620,27 +679,16 @@
     display: grid; grid-template-columns: 1fr 1.2fr; gap: 10px;
   }
   .drag-ghost {
-    position: fixed; z-index: 400; width: 88px; height: 88px; border-radius: 14px;
+    position: fixed; left: 0; top: 0; z-index: 400; width: 88px; height: 88px; border-radius: 14px;
     overflow: hidden; border: 3px solid var(--primary); pointer-events: none;
-    box-shadow: 0 20px 42px rgba(0,0,0,0.42); opacity: 0.96;
-    transform: translate(-50%, -50%) scale(1.12) rotate(-2deg);
-    transition: transform 0.16s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.16s ease, box-shadow 0.16s ease;
-    will-change: left, top, transform, opacity;
-  }
-  .drag-ghost.over-zone {
-    transform: translate(-50%, -50%) scale(0.76) rotate(0deg);
-    box-shadow: 0 10px 24px var(--primary-glow);
+    box-shadow: 0 14px 28px rgba(0,0,0,0.36); opacity: 0.96;
+    will-change: transform, opacity;
   }
   .drag-ghost.animating-back {
-    transition: left 0.22s cubic-bezier(0.22, 1, 0.36, 1), top 0.22s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.22s ease;
-    transform: translate(-50%, -50%) scale(1) rotate(0deg);
-    opacity: 0.9;
+    transition: transform 0.095s ease-out, opacity 0.095s ease-out;
   }
   .drag-ghost.animating-drop {
-    transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1), top 0.18s cubic-bezier(0.22, 1, 0.36, 1),
-                transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.18s ease;
-    transform: translate(-50%, -50%) scale(0.35) rotate(0deg);
+    transition: transform 0.07s ease-out, opacity 0.07s ease-out;
     opacity: 0;
   }
   .drag-ghost img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -879,130 +927,151 @@
     </div>
 
     <div class="card">
-      <div class="card-title"><span>1. Batching, Weighing and Labelling (OPRP1)</span></div>
-      <label class="lbl">Batching Work Orders</label>
-      <div id="list-batching"></div>
-      <button type="button" class="btn-add-sm" onclick="addOpWO('batching')">+ Add Batching W/O</button>
-
-      <label class="lbl">Weighing Work Orders</label>
-      <div id="list-weighing"></div>
-      <button type="button" class="btn-add-sm" onclick="addOpWO('weighing')">+ Add Weighing W/O</button>
-
-      <label class="lbl">Labelling Work Orders</label>
-      <div id="list-labelling"></div>
-      <button type="button" class="btn-add-sm" onclick="addOpWO('labelling')">+ Add Labelling W/O</button>
+      <div class="card-title"><span>1. Batching, Weighing &amp; Labelling (OPRP1)</span></div>
+      <div class="sub-panel">
+        <div class="sub-panel-title"><span>Batching Work Orders</span></div>
+        <div id="list-batching"></div>
+        <button type="button" class="btn-add-sm" onclick="addOpWO('batching')">+ Add Batching W/O</button>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-panel-title"><span>Weighing Work Orders</span></div>
+        <div id="list-weighing"></div>
+        <button type="button" class="btn-add-sm" onclick="addOpWO('weighing')">+ Add Weighing W/O</button>
+      </div>
+      <div class="sub-panel">
+        <div class="sub-panel-title"><span>Labelling Work Orders</span></div>
+        <div id="list-labelling"></div>
+        <button type="button" class="btn-add-sm" onclick="addOpWO('labelling')">+ Add Labelling W/O</button>
+      </div>
     </div>
 
     <div class="card">
       <div class="card-title">
         <span>2. Sifter Mesh Checking</span>
-        <span class="sifter-badge">Both lines always checked</span>
+        <span class="sifter-badge">Both lines checked</span>
       </div>
-      <label class="lbl">Summary Bullet</label>
-      <textarea id="sifterSummary" rows="2" oninput="state.sifter.summary=this.value; saveState();"></textarea>
-      <div class="row-2" style="margin-top:4px;">
-        <div>
-          <label class="lbl">Line 1 Time</label>
+      <div class="field-group">
+        <label class="lbl" style="margin-top:0;">Summary Bullet</label>
+        <textarea id="sifterSummary" rows="2" oninput="state.sifter.summary=this.value; saveState();"></textarea>
+      </div>
+      <div class="sifter-rows">
+        <div class="sifter-line-row">
+          <span class="sifter-line-tag">Line 1</span>
           <div class="sifter-time-wrap">
             <input type="time" id="sifterTime1" onchange="onSifterTimeChange(1, this.value)">
             <button type="button" class="btn-now" onclick="setSifterNow(1)" title="Set to current time">Now</button>
           </div>
         </div>
-        <div>
-          <label class="lbl">Line 2 Time</label>
+        <div class="sifter-line-row">
+          <span class="sifter-line-tag">Line 2</span>
           <div class="sifter-time-wrap">
             <input type="time" id="sifterTime2" onchange="onSifterTimeChange(2, this.value)">
             <button type="button" class="btn-now" onclick="setSifterNow(2)" title="Set to current time">Now</button>
           </div>
         </div>
       </div>
-      <div class="chips" style="margin-top:9px; margin-bottom:0;">
-        <button type="button" class="chip" onclick="setSifterPreset('shift')">⏱ Shift Start (8:00 / 8:05)</button>
-        <button type="button" class="chip" onclick="setSifterBothNow()">⚡ Both Now (+5m)</button>
+      <div class="sifter-actions-grid">
+        <button type="button" class="chip" onclick="setSifterBothNow()">⚡ Both Now (+10m)</button>
+        <button type="button" class="chip" onclick="setSifterPreset('shift')">⏱ Shift Start (8:00 / 8:10)</button>
+        <button type="button" class="chip" onclick="setSifterOffsetFrom(1, 10)">➕ L2 = L1 +10m</button>
+        <button type="button" class="chip" onclick="setSifterOffsetFrom(2, 10)">➕ L1 = L2 +10m</button>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title"><span>3. Metal Detector (CCP2)</span></div>
-      <div id="md-line1-box">
-        <label class="lbl" style="color:var(--primary)">Line 1 — Metal Detector</label>
-        <div class="row-3">
-          <div><label class="lbl">Status</label><select id="md1-ok" onchange="state.md.l1.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
-          <div>
-            <label class="lbl">Rej. by MD</label>
-            <div class="kb-wrap sm">
-              <input type="text" id="md1-rej" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.rej=this.value; saveState();">
-              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-rej', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
-            </div>
-          </div>
-          <div>
-            <label class="lbl">After 5x</label>
-            <div class="kb-wrap sm">
-              <input type="text" id="md1-re5" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.re5=this.value; saveState();">
-              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-re5', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
-            </div>
-          </div>
-        </div>
+      <div id="md-line1-box" class="sub-panel">
+        <div class="sub-panel-title"><span>Line 1 — Metal Detector</span></div>
         <div class="row-2">
-          <div><label class="lbl">Remarks</label><input type="text" id="md1-rem" inputmode="text" enterkeyhint="next" oninput="state.md.l1.rem=this.value; saveState();"></div>
           <div>
-            <label class="lbl">Total Rejected</label>
+            <label class="lbl" style="margin-top:0;">Status</label>
+            <select id="md1-ok" onchange="state.md.l1.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select>
+          </div>
+          <div>
+            <label class="lbl" style="margin-top:0;">Total Rejected</label>
             <div class="kb-wrap sm">
               <input type="text" id="md1-tot" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.tot=this.value; saveState();">
               <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-tot', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
             </div>
           </div>
         </div>
-      </div>
-      <div id="md-line2-box" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
-        <label class="lbl" style="color:var(--primary)">Line 2 — Metal Detector</label>
-        <div class="row-3">
-          <div><label class="lbl">Status</label><select id="md2-ok" onchange="state.md.l2.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
+        <div class="row-2">
           <div>
-            <label class="lbl">Rej. by MD</label>
+            <label class="lbl">Rejected by MD</label>
             <div class="kb-wrap sm">
-              <input type="text" id="md2-rej" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.rej=this.value; saveState();">
-              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-rej', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+              <input type="text" id="md1-rej" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.rej=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-rej', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
             </div>
           </div>
           <div>
-            <label class="lbl">After 5x</label>
+            <label class="lbl">After 5x Repass</label>
             <div class="kb-wrap sm">
-              <input type="text" id="md2-re5" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.re5=this.value; saveState();">
-              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-re5', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+              <input type="text" id="md1-re5" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.re5=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-re5', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
             </div>
           </div>
         </div>
+        <div>
+          <label class="lbl">Remarks</label>
+          <input type="text" id="md1-rem" inputmode="text" enterkeyhint="next" oninput="state.md.l1.rem=this.value; saveState();">
+        </div>
+      </div>
+
+      <div id="md-line2-box" class="sub-panel">
+        <div class="sub-panel-title"><span>Line 2 — Metal Detector</span></div>
         <div class="row-2">
-          <div><label class="lbl">Remarks</label><input type="text" id="md2-rem" inputmode="text" enterkeyhint="next" oninput="state.md.l2.rem=this.value; saveState();"></div>
           <div>
-            <label class="lbl">Total Rejected</label>
+            <label class="lbl" style="margin-top:0;">Status</label>
+            <select id="md2-ok" onchange="state.md.l2.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select>
+          </div>
+          <div>
+            <label class="lbl" style="margin-top:0;">Total Rejected</label>
             <div class="kb-wrap sm">
               <input type="text" id="md2-tot" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.tot=this.value; saveState();">
               <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-tot', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
             </div>
           </div>
         </div>
+        <div class="row-2">
+          <div>
+            <label class="lbl">Rejected by MD</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md2-rej" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.rej=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-rej', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
+          <div>
+            <label class="lbl">After 5x Repass</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md2-re5" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.re5=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-re5', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
+        </div>
+        <div>
+          <label class="lbl">Remarks</label>
+          <input type="text" id="md2-rem" inputmode="text" enterkeyhint="next" oninput="state.md.l2.rem=this.value; saveState();">
+        </div>
       </div>
     </div>
 
     <div class="card">
       <div class="card-title"><span>4. Sealing Temperature (°C)</span></div>
-      <div class="row-3">
+      <div class="row-2">
         <div id="seal-t1-wrap">
-          <label class="lbl">Line 1 (°C)</label>
+          <label class="lbl" style="margin-top:0;">Line 1 (°C)</label>
           <input type="text" id="sealTemp1" inputmode="numeric" enterkeyhint="next" oninput="state.sealing.t1=this.value; saveState();">
         </div>
         <div id="seal-t2-wrap">
-          <label class="lbl">Line 2 (°C)</label>
+          <label class="lbl" style="margin-top:0;">Line 2 (°C)</label>
           <input type="text" id="sealTemp2" inputmode="numeric" enterkeyhint="next" oninput="state.sealing.t2=this.value; saveState();">
         </div>
-        <div>
-          <label class="lbl">Temp Limit</label>
-          <div class="kb-wrap sm">
-            <input type="text" id="sealLimit" inputmode="numeric" enterkeyhint="done" oninput="state.sealing.limit=this.value; saveState();">
-            <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('sealLimit', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
-          </div>
+      </div>
+      <div>
+        <label class="lbl">Temperature Limit (°C)</label>
+        <div class="kb-wrap">
+          <input type="text" id="sealLimit" inputmode="numeric" enterkeyhint="done" oninput="state.sealing.limit=this.value; saveState();">
+          <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('sealLimit', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
         </div>
       </div>
     </div>
@@ -1108,7 +1177,7 @@
       </div>
 
       <label class="lbl">Code Quick Chips (comma separated)</label>
-      <input type="text" id="set-codes" placeholder="CC030, CT018, CC035">
+      <input type="text" id="set-codes" placeholder="CC030, CT018, CC035, CA041, CD017">
 
       <label class="lbl">Product Name Bubbles (comma separated)</label>
       <textarea id="set-prodPrefixes" rows="3" placeholder="GOLDLEAF SMP, GOLDLEAF WPC, GOLDLEAF MPF, ..."></textarea>
@@ -1330,7 +1399,7 @@ const DEFAULT_SETTINGS = {
   temp1: '275',
   temp2: '240',
   tempLimit: '230 - 275',
-  codes: ['CC030', 'CT018', 'CC035'],
+  codes: ['CC030', 'CT018', 'CC035', 'CA041', 'CD017'],
   prodPrefixes: [
     'GOLDLEAF SMP',
     'GOLDLEAF WPC',
@@ -1351,6 +1420,13 @@ function migrateProdBubblesIfLegacy(list) {
   return list;
 }
 
+function migrateCodesIfLegacy(list) {
+  if (!Array.isArray(list) || !list.length) return [...DEFAULT_SETTINGS.codes];
+  const sig = list.map(s => String(s || '').trim().toUpperCase()).join('|');
+  if (sig === 'CC030|CT018|CC035') return [...DEFAULT_SETTINGS.codes];
+  return list;
+}
+
 function loadSettings() {
   try {
     const raw = localStorage.getItem('qc_summary_settings_v8');
@@ -1360,9 +1436,10 @@ function loadSettings() {
         ...DEFAULT_SETTINGS,
         ...p,
         qcMembers: (p.qcMembers && p.qcMembers.length) ? p.qcMembers : DEFAULT_SETTINGS.qcMembers,
+        codes: migrateCodesIfLegacy(p.codes),
         prodPrefixes: migrateProdBubblesIfLegacy(p.prodPrefixes)
       };
-      if (JSON.stringify(merged.prodPrefixes) !== JSON.stringify(p.prodPrefixes)) {
+      if (JSON.stringify(merged.prodPrefixes) !== JSON.stringify(p.prodPrefixes) || JSON.stringify(merged.codes) !== JSON.stringify(p.codes)) {
         try { localStorage.setItem('qc_summary_settings_v8', JSON.stringify(merged)); } catch {}
       }
       return merged;
@@ -1374,6 +1451,7 @@ function loadSettings() {
         ...DEFAULT_SETTINGS,
         ...p,
         qcMembers: DEFAULT_SETTINGS.qcMembers,
+        codes: migrateCodesIfLegacy(p.codes),
         prodPrefixes: migrateProdBubblesIfLegacy(p.prodPrefixes)
       };
     }
@@ -1480,6 +1558,9 @@ function closeModalImmediate(modalName) {
   if (id) document.getElementById(id).classList.remove('open');
   const idx = activeModalStack.lastIndexOf(modalName);
   if (idx !== -1) activeModalStack.splice(idx, 1);
+  if (modalName === 'organizer' && typeof flushOrganizerChanges === 'function') {
+    flushOrganizerChanges();
+  }
   if (activeModalStack.length === 0) {
     requestAnimationFrame(() => window.scrollTo(0, savedModalScrollY));
   }
@@ -1550,7 +1631,7 @@ function createDefaultState() {
     sifter: {
       summary: 'Line 1 & 2 mesh condition physically checked; no abnormalities found',
       t1: '08:00 AM',
-      t2: '08:05 AM'
+      t2: '08:10 AM'
     },
     md: {
       l1: { ok: '✓', rej: 'NIL', re5: 'NIL', rem: 'NIL', tot: 'NIL' },
@@ -1626,11 +1707,11 @@ function updateWOTabLabel(lineNum, idx) {
   updateOrientationUI();
 }
 
-function saveState() {
+function saveState(skipBadge = false) {
   clearTimeout(saveTimer);
   saveTimer = setTimeout(() => {
     idbSet('reportState', state);
-    updateEMLSizeBadge();
+    if (!skipBadge) updateEMLSizeBadge();
   }, 180);
 }
 
@@ -1725,6 +1806,15 @@ function time24To12(val) {
   return String(h).padStart(2, '0') + ':' + min + ' ' + ap;
 }
 
+function addMinutesTo12Time(str12, mins) {
+  const t24 = time12To24(str12);
+  const [h, m] = t24.split(':').map(n => parseInt(n, 10) || 0);
+  const total = ((h * 60 + m + mins) % 1440 + 1440) % 1440;
+  const nh = String(Math.floor(total / 60)).padStart(2, '0');
+  const nm = String(total % 60).padStart(2, '0');
+  return time24To12(`${nh}:${nm}`);
+}
+
 function syncSifterTimeInputs() {
   document.getElementById('sifterTime1').value = time12To24(state.sifter.t1);
   document.getElementById('sifterTime2').value = time12To24(state.sifter.t2);
@@ -1753,12 +1843,23 @@ function setSifterNow(lineNum) {
 
 function setSifterBothNow() {
   const now = new Date();
-  const plus5 = new Date(now.getTime() + 5 * 60000);
+  const plus10 = new Date(now.getTime() + 10 * 60000);
   state.sifter.t1 = formatDateObjTo12(now);
-  state.sifter.t2 = formatDateObjTo12(plus5);
+  state.sifter.t2 = formatDateObjTo12(plus10);
   syncSifterTimeInputs();
   saveState();
   showToast('Sifter times set to ' + state.sifter.t1 + ' & ' + state.sifter.t2);
+}
+
+function setSifterOffsetFrom(sourceLine, mins = 10) {
+  const targetLine = sourceLine === 1 ? 2 : 1;
+  const srcInput = document.getElementById('sifterTime' + sourceLine);
+  const srcTime = (srcInput && srcInput.value) ? time24To12(srcInput.value) : state.sifter['t' + sourceLine];
+  state.sifter['t' + sourceLine] = srcTime;
+  state.sifter['t' + targetLine] = addMinutesTo12Time(srcTime, mins);
+  syncSifterTimeInputs();
+  saveState();
+  showToast(`Line ${targetLine} set to ${state.sifter['t' + targetLine]} (Line ${sourceLine} +${mins}m)`);
 }
 
 function setSifterPreset() {
@@ -1769,7 +1870,7 @@ function setSifterPreset() {
   }
   const ap = state.shift === 'NIGHT' ? 'PM' : 'AM';
   state.sifter.t1 = '08:00 ' + ap;
-  state.sifter.t2 = '08:05 ' + ap;
+  state.sifter.t2 = '08:10 ' + ap;
   syncSifterTimeInputs();
   saveState();
   showToast('Set to ' + state.sifter.t1 + ' & ' + state.sifter.t2);
@@ -1943,6 +2044,7 @@ function renderLine(lineNum) {
   const trayBadge = wo.tray.length > 0 ? ` (${wo.tray.length} unassigned)` : '';
   const container = document.getElementById('wo-list-line' + lineNum);
   const prodTrim = (wo.prodLeft || '').trim();
+  const totalPhotos = ['sealing', 'weight', 'stencil', 'paper'].reduce((sum, k) => sum + ((wo.photos[k] || []).length), 0);
 
   const tabsHtml = `
     <div class="wo-tabbar-wrap">
@@ -1954,82 +2056,122 @@ function renderLine(lineNum) {
           </button>
         `).join('')}
       </div>
-      <button type="button" class="wo-tab-add" onclick="addWorkOrder(${lineNum})" title="Add Work Order">+ Add</button>
+      <button type="button" class="wo-tab-add" onclick="addWorkOrder(${lineNum})" title="Add Work Order">+ Add W/O</button>
     </div>`;
 
   const cardHtml = `
+    <!-- Card 1: Work Order & Product Details -->
     <div class="wo-card">
       <div class="wo-head">
         <span class="wo-badge">LINE ${lineNum} • W/O #${idx+1} of ${list.length}</span>
-        ${list.length > 1 ? `<button type="button" class="btn-x" style="height:30px;width:30px;" onclick="removeWO(${lineNum}, ${idx})" title="Remove Work Order">×</button>` : ''}
+        ${list.length > 1 ? `<button type="button" class="btn-x" style="height:34px;width:34px;font-size:16px;" onclick="removeWO(${lineNum}, ${idx})" title="Remove Work Order">×</button>` : ''}
       </div>
 
-      <!-- Fixed Layout: W/O No. on its own row, Code directly paired with its chips -->
-      <label class="lbl">Work Order No.</label>
-      <div class="kb-wrap">
-        <input type="text" id="wono-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
-          oninput="updateWO(${lineNum},${idx},'woNo',this.value); updateWOTabLabel(${lineNum},${idx});">
-        <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('wono-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
-      </div>
-
-      <label class="lbl">Product Code (Optional)</label>
-      <div class="chips" id="codeChips-${lineNum}-${idx}">
-        ${settings.codes.map(c => `<button type="button" tabindex="-1" class="chip ${wo.code===c?'active':''}" data-val="${esc(c)}" onmousedown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},this.dataset.val)">${esc(c)}</button>`).join('')}
-        <button type="button" tabindex="-1" class="chip" id="codeClear-${lineNum}-${idx}" style="${wo.code?'':'display:none;'}" onmousedown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>
-      </div>
-      <div class="kb-wrap">
-        <input type="text" id="code-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.code)}" placeholder="e.g. CC030"
-          oninput="updateWO(${lineNum},${idx},'code',this.value); syncCodeChipsUI(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
-        <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('code-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
-      </div>
-
-      <label class="lbl">Product Name (Left — Sealing Description)</label>
-      <div class="chips" id="prodChips-${lineNum}-${idx}">
-        ${settings.prodPrefixes.map(p => `<button type="button" tabindex="-1" class="chip ${prodTrim===p?'active':''}" data-val="${esc(p)}" onmousedown="event.preventDefault()" onclick="setWOProduct(${lineNum},${idx},this.dataset.val)">${esc(p)}</button>`).join('')}
-        <button type="button" tabindex="-1" class="chip" id="prodClear-${lineNum}-${idx}" style="${prodTrim?'':'display:none;'}" onmousedown="event.preventDefault()" onclick="setWOProduct(${lineNum},${idx},'')">Clear</button>
-      </div>
-      <input type="text" id="prodL-${lineNum}-${idx}" inputmode="text" enterkeyhint="next" value="${esc(wo.prodLeft)}" placeholder="Tap bubble or type product name"
-        oninput="onProdLeftInput(${lineNum},${idx},this.value)">
-
-      <label class="lbl">Product Name (Right — Sealing Remark, Bold)</label>
-      <input type="text" id="prodR-${lineNum}-${idx}" inputmode="text" enterkeyhint="next" value="${esc(wo.prodRight)}" placeholder="GOLDLEAF SMP"
-        oninput="onProdRightInput(${lineNum},${idx},this.value)">
-      <div style="font-size:11px; color:var(--muted); margin-top:4px;">
-        Remark: Sealing machine and seal condition during <strong id="remPrev-${lineNum}-${idx}">${esc(wo.prodRight || '...')}</strong> production is good.
-      </div>
-
-      <label class="lbl">Lot Number</label>
-      <div class="chips" id="lotChips-${lineNum}-${idx}">
-        ${settings.lotPrefixes.map(lp => `<button type="button" tabindex="-1" class="chip ${(wo.lotNo||'').toUpperCase().startsWith(lp.toUpperCase())?'active':''}" data-val="${esc(lp)}" onmousedown="event.preventDefault()" onclick="applyLotPrefix(${lineNum},${idx},this.dataset.val)">${esc(lp)}</button>`).join('')}
-      </div>
-      <div class="kb-wrap">
-        <input type="text" id="lot-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.lotNo)}" placeholder="REG11899"
-          oninput="updateWO(${lineNum},${idx},'lotNo',this.value); syncLotChipsUI(${lineNum},${idx}); refreshBatchPreview(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
-        <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('lot-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
-      </div>
-
-      <label class="lbl">FG Sample Batch Ranges (enter numbers only, e.g. 1 → B001)</label>
-      <div id="batches-${lineNum}-${idx}">
-        ${buildBatchRowsHTML(lineNum, idx, wo)}
-      </div>
-      <button type="button" class="btn-add-sm" onmousedown="event.preventDefault()" onclick="addBatchRange(${lineNum},${idx})">+ Add Batch Range</button>
-      <div class="batch-preview" id="bprev-${lineNum}-${idx}">FG Sample: ${esc(formatFGSampleLine(wo) || 'Enter Lot & Batch numbers...')}</div>
-
-      <div class="row-2">
-        <div>
-          <label class="lbl">FG Sample Remark</label>
-          <input type="text" inputmode="text" enterkeyhint="next" value="${esc(wo.fgRemark)}" oninput="updateWO(${lineNum},${idx},'fgRemark',this.value); refreshBatchPreview(${lineNum},${idx});">
+      <div class="field-group">
+        <div class="field-head">
+          <label class="lbl">Work Order No.</label>
+          <span class="field-hint">Numbers keyboard</span>
         </div>
-        <div>
-          <label class="lbl">Net Weight</label>
-          <div class="kb-wrap sm">
-            <input type="text" id="wt-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="done" value="${esc(wo.weight)}" oninput="updateWO(${lineNum},${idx},'weight',this.value); syncWeightChipsUI(${lineNum},${idx});">
-            <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('wt-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+        <div class="kb-wrap">
+          <input type="text" id="wono-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
+            oninput="updateWO(${lineNum},${idx},'woNo',this.value); updateWOTabLabel(${lineNum},${idx});">
+          <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('wono-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-head">
+          <label class="lbl">Product Code <span class="field-hint">(Optional)</span></label>
+          <button type="button" tabindex="-1" class="chip clear-chip" id="codeClear-${lineNum}-${idx}" style="padding:4px 10px; font-size:11.5px; ${wo.code?'':'display:none;'}" onmousedown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>
+        </div>
+        <div class="chips-codes" id="codeChips-${lineNum}-${idx}">
+          ${settings.codes.map(c => `<button type="button" tabindex="-1" class="chip ${wo.code===c?'active':''}" data-val="${esc(c)}" onmousedown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},this.dataset.val)">${esc(c)}</button>`).join('')}
+        </div>
+        <input type="text" id="code-${lineNum}-${idx}" inputmode="text" enterkeyhint="next" value="${esc(wo.code)}" placeholder="e.g. CC030"
+          oninput="updateWO(${lineNum},${idx},'code',this.value); syncCodeChipsUI(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
+      </div>
+
+      <div class="field-group">
+        <div class="field-head">
+          <label class="lbl">Product Name</label>
+          <button type="button" tabindex="-1" class="chip clear-chip" id="prodClear-${lineNum}-${idx}" style="padding:4px 10px; font-size:11.5px; ${prodTrim?'':'display:none;'}" onmousedown="event.preventDefault()" onclick="setWOProduct(${lineNum},${idx},'')">Clear</button>
+        </div>
+        <div class="chips-prod" id="prodChips-${lineNum}-${idx}">
+          ${settings.prodPrefixes.map(p => `<button type="button" tabindex="-1" class="chip ${prodTrim===p?'active':''}" data-val="${esc(p)}" onmousedown="event.preventDefault()" onclick="setWOProduct(${lineNum},${idx},this.dataset.val)">${esc(p)}</button>`).join('')}
+        </div>
+        <input type="text" id="prodL-${lineNum}-${idx}" inputmode="text" enterkeyhint="next" value="${esc(wo.prodLeft)}" placeholder="Tap a product above or type custom name"
+          oninput="onProdLeftInput(${lineNum},${idx},this.value)">
+
+        <div class="remark-box">
+          <div class="field-head" style="margin-bottom:6px;">
+            <label class="lbl">Sealing Remark Product (Bold)</label>
+            <span class="field-hint">Auto-synced</span>
+          </div>
+          <input type="text" id="prodR-${lineNum}-${idx}" inputmode="text" enterkeyhint="next" value="${esc(wo.prodRight)}" placeholder="Matches Product Name automatically"
+            oninput="onProdRightInput(${lineNum},${idx},this.value)">
+          <div class="remark-preview">
+            Sealing machine and seal condition during <strong id="remPrev-${lineNum}-${idx}">${esc(wo.prodRight || '...')}</strong> production is good.
           </div>
         </div>
       </div>
-      <div class="chips" id="wtChips-${lineNum}-${idx}" style="margin-top:6px;">
-        ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button type="button" tabindex="-1" class="chip ${wo.weight===w?'active':''}" data-val="${w}" onmousedown="event.preventDefault()" onclick="setWOWeight(${lineNum},${idx},this.dataset.val)">${w}</button>`).join('')}
+    </div>
+
+    <!-- Card 2: Lot, Batches & Net Weight -->
+    <div class="wo-card">
+      <div class="wo-sec-label">
+        <span>📦 Lot, Batches &amp; Weight</span>
+      </div>
+
+      <div class="field-group">
+        <div class="field-head">
+          <label class="lbl">Lot Number</label>
+          <div class="chips inline" id="lotChips-${lineNum}-${idx}">
+            ${settings.lotPrefixes.map(lp => `<button type="button" tabindex="-1" class="chip ${(wo.lotNo||'').toUpperCase().startsWith(lp.toUpperCase())?'active':''}" data-val="${esc(lp)}" onmousedown="event.preventDefault()" onclick="applyLotPrefix(${lineNum},${idx},this.dataset.val)">${esc(lp)}</button>`).join('')}
+          </div>
+        </div>
+        <div class="kb-wrap">
+          <input type="text" id="lot-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.lotNo)}" placeholder="REG11899"
+            oninput="updateWO(${lineNum},${idx},'lotNo',this.value); syncLotChipsUI(${lineNum},${idx}); refreshBatchPreview(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
+          <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('lot-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <div class="field-head">
+          <label class="lbl">FG Sample Batch Ranges</label>
+          <span class="field-hint">Numbers only (1 → B001)</span>
+        </div>
+        <div id="batches-${lineNum}-${idx}">
+          ${buildBatchRowsHTML(lineNum, idx, wo)}
+        </div>
+        <button type="button" class="btn-add-sm" onmousedown="event.preventDefault()" onclick="addBatchRange(${lineNum},${idx})">+ Add Batch Range</button>
+        <div class="batch-preview" id="bprev-${lineNum}-${idx}">FG Sample: ${esc(formatFGSampleLine(wo) || 'Enter Lot & Batch numbers...')}</div>
+      </div>
+
+      <div class="field-group">
+        <label class="lbl" style="margin-top:0;">FG Sample Remark</label>
+        <input type="text" inputmode="text" enterkeyhint="next" value="${esc(wo.fgRemark)}" oninput="updateWO(${lineNum},${idx},'fgRemark',this.value); refreshBatchPreview(${lineNum},${idx});">
+      </div>
+
+      <div class="field-group">
+        <div class="field-head">
+          <label class="lbl">Net Weight</label>
+          <div class="chips inline" id="wtChips-${lineNum}-${idx}">
+            ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button type="button" tabindex="-1" class="chip ${wo.weight===w?'active':''}" data-val="${w}" onmousedown="event.preventDefault()" onclick="setWOWeight(${lineNum},${idx},this.dataset.val)">${w}</button>`).join('')}
+          </div>
+        </div>
+        <div class="kb-wrap">
+          <input type="text" id="wt-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="done" value="${esc(wo.weight)}" oninput="updateWO(${lineNum},${idx},'weight',this.value); syncWeightChipsUI(${lineNum},${idx});">
+          <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('wt-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 3: Photos -->
+    <div class="wo-card">
+      <div class="wo-sec-label">
+        <span>📸 Work Order Photos</span>
+        <span class="sifter-badge">${totalPhotos} assigned</span>
       </div>
 
       <button type="button" class="btn-oneshot" onclick="openPhotoOrganizer(${lineNum},${idx}, ${wo.tray.length===0})">
@@ -2054,26 +2196,26 @@ function renderPhotoSection(lineNum, idx, sec, title) {
   const arr = state['line'+lineNum][idx].photos[sec] || [];
   return `
     <div class="photo-sec">
-      <div class="photo-sec-head">
+      <div class="photo-sec-head ${arr.length ? 'has-items' : ''}">
         <span class="photo-sec-title">${title} (${arr.length})</span>
-        <button class="btn-upload-sm" onclick="triggerDirectUpload(${lineNum},${idx},'${sec}')">+ Add</button>
+        <button type="button" class="btn-upload-sm" onclick="triggerDirectUpload(${lineNum},${idx},'${sec}')">+ Add</button>
       </div>
       ${arr.length ? `
         <div class="photo-stack">
           ${arr.map((p, pi) => `
             <div class="photo-card">
               <div class="photo-card-top">
-                <img src="${p.dataUrl}" alt="Photo" onclick="openPhotoViewer(${lineNum},${idx},'${sec}',${pi})" title="Tap to view & edit">
+                <img src="${p.thumbUrl || p.dataUrl}" loading="lazy" decoding="async" alt="Photo" onclick="openPhotoViewer(${lineNum},${idx},'${sec}',${pi})" title="Tap to view & edit">
                 <div class="photo-card-info">
                   <span class="photo-num-badge">#${pi+1} • Tap photo to view</span>
                   <div class="photo-card-btns">
                     ${arr.length > 1 ? `
-                      <button class="pbtn" ${pi===0?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},-1)">↑ Up</button>
-                      <button class="pbtn" ${pi===arr.length-1?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},1)">↓ Down</button>
+                      <button type="button" class="pbtn" ${pi===0?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},-1)">↑ Up</button>
+                      <button type="button" class="pbtn" ${pi===arr.length-1?'disabled':''} onclick="movePhoto(${lineNum},${idx},'${sec}',${pi},1)">↓ Down</button>
                     ` : ''}
-                    <button class="pbtn" onclick="openCropExisting(${lineNum},${idx},'${sec}',${pi})">✂️ Crop</button>
-                    <button class="pbtn" onclick="openMarkupExisting(${lineNum},${idx},'${sec}',${pi})">✏️ Markup</button>
-                    <button class="pbtn del" onclick="deletePhoto(${lineNum},${idx},'${sec}',${pi})">🗑️</button>
+                    <button type="button" class="pbtn" onclick="openCropExisting(${lineNum},${idx},'${sec}',${pi})">✂️ Crop</button>
+                    <button type="button" class="pbtn" onclick="openMarkupExisting(${lineNum},${idx},'${sec}',${pi})">✏️ Markup</button>
+                    <button type="button" class="pbtn del" onclick="deletePhoto(${lineNum},${idx},'${sec}',${pi})">🗑️</button>
                   </div>
                 </div>
               </div>
@@ -2085,9 +2227,10 @@ function renderPhotoSection(lineNum, idx, sec, title) {
   `;
 }
 
-// ================= DEDICATED FULL-SCREEN PHOTO ORGANIZER =================
+// ================= DEDICATED FULL-SCREEN PHOTO ORGANIZER (FAST & LAG-FREE) =================
 let orgCtx = null; // { lineNum, idx }
 let selectedOrgTray = 0;
+let orgDirtyLine = null;
 
 function readFileAsDataURL(file) {
   return new Promise(res => {
@@ -2097,7 +2240,7 @@ function readFileAsDataURL(file) {
   });
 }
 
-function compressHD(dataUrl, maxDim = 1920, q = 0.88) {
+function compressHDWithThumb(dataUrl, maxDim = 1920, q = 0.88) {
   return new Promise(res => {
     const im = new Image();
     im.onload = () => {
@@ -2109,15 +2252,58 @@ function compressHD(dataUrl, maxDim = 1920, q = 0.88) {
       const c = document.createElement('canvas');
       c.width = w; c.height = h;
       c.getContext('2d').drawImage(im, 0, 0, w, h);
-      res(c.toDataURL('image/jpeg', q));
+      const hd = c.toDataURL('image/jpeg', q);
+
+      // Tiny fast thumbnail (~200px) so organizer drag/drop never lags decoding full HD images
+      const tMax = 200;
+      let tw = w, th = h;
+      if (tw > tMax || th > tMax) {
+        if (tw >= th) { th = Math.max(1, Math.round(th * tMax / tw)); tw = tMax; }
+        else { tw = Math.max(1, Math.round(tw * tMax / th)); th = tMax; }
+      }
+      const tc = document.createElement('canvas');
+      tc.width = tw; tc.height = th;
+      tc.getContext('2d').drawImage(c, 0, 0, tw, th);
+      const thumbUrl = tc.toDataURL('image/jpeg', 0.72);
+      res({ dataUrl: hd, origUrl: hd, thumbUrl });
     };
     im.src = dataUrl;
   });
 }
 
+function makeThumbFromDataUrl(dataUrl) {
+  return new Promise(res => {
+    const im = new Image();
+    im.onload = () => {
+      const tMax = 200;
+      let tw = im.width, th = im.height;
+      if (tw > tMax || th > tMax) {
+        if (tw >= th) { th = Math.max(1, Math.round(th * tMax / tw)); tw = tMax; }
+        else { tw = Math.max(1, Math.round(tw * tMax / th)); th = tMax; }
+      }
+      const tc = document.createElement('canvas');
+      tc.width = tw; tc.height = th;
+      tc.getContext('2d').drawImage(im, 0, 0, tw, th);
+      res(tc.toDataURL('image/jpeg', 0.72));
+    };
+    im.onerror = () => res(dataUrl);
+    im.src = dataUrl;
+  });
+}
+
+function flushOrganizerChanges() {
+  if (orgDirtyLine != null) {
+    const ln = orgDirtyLine;
+    orgDirtyLine = null;
+    renderLine(ln);
+    updateEMLSizeBadge();
+  }
+}
+
 function openPhotoOrganizer(lineNum, idx, triggerPickerFirst = false) {
   orgCtx = { lineNum, idx };
   selectedOrgTray = 0;
+  orgDirtyLine = null;
   document.getElementById('orgTitle').textContent = `📸 Line ${lineNum} • W/O #${idx+1} Photos`;
   const modal = document.getElementById('orgModal');
   if (!modal.classList.contains('open')) {
@@ -2141,13 +2327,13 @@ function addMoreToOrganizer() {
     const preset = getImagePreset();
     for (const f of files) {
       const raw = await readFileAsDataURL(f);
-      const hd = await compressHD(raw, preset.maxDim, preset.quality);
-      wo.tray.push({ dataUrl: hd, origUrl: hd });
+      const photoObj = await compressHDWithThumb(raw, preset.maxDim, preset.quality);
+      wo.tray.push(photoObj);
     }
     selectedOrgTray = 0;
+    orgDirtyLine = orgCtx.lineNum;
     renderOrganizer();
-    renderLine(orgCtx.lineNum);
-    saveState();
+    saveState(true);
   };
   inp.click();
 }
@@ -2174,9 +2360,9 @@ function renderOrganizer(popSec = null) {
       </div>
       <div class="org-tray-strip">
         ${wo.tray.length ? wo.tray.map((p, ti) => `
-          <div class="org-thumb ${selectedOrgTray===ti?'selected':''}"
+          <div class="org-thumb ${selectedOrgTray===ti?'selected':''}" data-tray-idx="${ti}"
             onpointerdown="startOrgDrag(event, ${ti})">
-            <img src="${p.dataUrl}" alt="Photo">
+            <img src="${p.thumbUrl || p.dataUrl}" decoding="async" alt="Photo">
             <span class="drag-tag">✥ Drag</span>
             <button type="button" class="tray-del" onpointerdown="event.stopPropagation()" onclick="orgDeleteTray(${ti})">×</button>
           </div>
@@ -2192,8 +2378,8 @@ function renderOrganizer(popSec = null) {
             <div class="org-dz-head">${z.icon} ${z.label} (${arr.length})</div>
             <div class="org-dz-thumbs">
               ${arr.length ? arr.map((p, pi) => `
-                <div class="org-mini" onclick="event.stopPropagation(); orgReturnToTray('${z.sec}', ${pi})" title="Tap to move back to tray">
-                  <img src="${p.dataUrl}" alt="">
+                <div class="org-mini ${(popSec===z.sec && pi===arr.length-1)?'just-added':''}" onclick="event.stopPropagation(); orgReturnToTray('${z.sec}', ${pi})" title="Tap to move back to tray">
+                  <img src="${p.thumbUrl || p.dataUrl}" decoding="async" alt="">
                 </div>
               `).join('') : `<span style="font-size:11px; color:var(--muted);">Drop photo here</span>`}
             </div>
@@ -2212,9 +2398,9 @@ function orgAssign(ti, sec) {
   if (!wo.tray[ti]) return;
   const [item] = wo.tray.splice(ti, 1);
   wo.photos[sec].push(item);
+  orgDirtyLine = orgCtx.lineNum;
   renderOrganizer(sec);
-  renderLine(orgCtx.lineNum);
-  saveState();
+  saveState(true);
 }
 
 function orgTapAssign(sec) {
@@ -2230,17 +2416,17 @@ function orgReturnToTray(sec, pi) {
   const [item] = wo.photos[sec].splice(pi, 1);
   wo.tray.push(item);
   selectedOrgTray = wo.tray.length - 1;
+  orgDirtyLine = orgCtx.lineNum;
   renderOrganizer();
-  renderLine(orgCtx.lineNum);
-  saveState();
+  saveState(true);
 }
 
 function orgDeleteTray(ti) {
   if (!orgCtx) return;
   state['line'+orgCtx.lineNum][orgCtx.idx].tray.splice(ti, 1);
+  orgDirtyLine = orgCtx.lineNum;
   renderOrganizer();
-  renderLine(orgCtx.lineNum);
-  saveState();
+  saveState(true);
 }
 
 let dragGhost = null;
@@ -2249,36 +2435,60 @@ function startOrgDrag(e, ti) {
   const thumbEl = e.currentTarget;
   const startX = e.clientX, startY = e.clientY;
   let dragging = false;
+  let rafId = 0;
+  let curX = startX, curY = startY;
+  let zoneRects = [];
+  let hoveredZone = null;
   const item = state['line'+orgCtx.lineNum][orgCtx.idx].tray[ti];
   if (!item) return;
 
+  const positionGhost = (x, y, scale) => {
+    if (!dragGhost) return;
+    dragGhost.style.transform = `translate3d(${x - 44}px, ${y - 44}px, 0) scale(${scale})`;
+  };
+
+  const findZone = (x, y) => {
+    for (let i = 0; i < zoneRects.length; i++) {
+      const zr = zoneRects[i];
+      if (x >= zr.left && x <= zr.right && y >= zr.top && y <= zr.bottom) return zr;
+    }
+    return null;
+  };
+
+  const updateFrame = () => {
+    rafId = 0;
+    if (!dragging || !dragGhost) return;
+    const hit = findZone(curX, curY);
+    if (hit !== hoveredZone) {
+      if (hoveredZone) hoveredZone.el.classList.remove('drag-over');
+      hoveredZone = hit;
+      if (hoveredZone) hoveredZone.el.classList.add('drag-over');
+    }
+    positionGhost(curX, curY, hoveredZone ? 0.82 : 1.08);
+  };
+
   const onMove = (ev) => {
-    const dx = ev.clientX - startX, dy = ev.clientY - startY;
-    if (!dragging && Math.hypot(dx, dy) > 6) {
+    curX = ev.clientX;
+    curY = ev.clientY;
+    if (!dragging && Math.hypot(curX - startX, curY - startY) > 6) {
       dragging = true;
       if (thumbEl) thumbEl.classList.add('dragging-source');
-      document.querySelectorAll('.org-drop-zone').forEach(z => z.classList.add('drag-active'));
-      if (navigator.vibrate) { try { navigator.vibrate(10); } catch {} }
+      const zones = Array.from(document.querySelectorAll('.org-drop-zone'));
+      zoneRects = zones.map(el => {
+        el.classList.add('drag-active');
+        const r = el.getBoundingClientRect();
+        return { el, sec: el.dataset.orgSec, left: r.left, right: r.right, top: r.top, bottom: r.bottom, cx: r.left + r.width / 2, cy: r.top + r.height / 2 };
+      });
+      if (navigator.vibrate) { try { navigator.vibrate(8); } catch {} }
       dragGhost = document.createElement('div');
       dragGhost.className = 'drag-ghost';
-      dragGhost.style.left = ev.clientX + 'px';
-      dragGhost.style.top = ev.clientY + 'px';
-      dragGhost.innerHTML = `<img src="${item.dataUrl}">`;
+      dragGhost.innerHTML = `<img src="${item.thumbUrl || item.dataUrl}">`;
+      positionGhost(curX, curY, 1.08);
       document.body.appendChild(dragGhost);
     }
     if (dragging && dragGhost) {
       ev.preventDefault();
-      dragGhost.style.left = ev.clientX + 'px';
-      dragGhost.style.top = ev.clientY + 'px';
-      document.querySelectorAll('.org-drop-zone').forEach(z => z.classList.remove('drag-over'));
-      const el = document.elementFromPoint(ev.clientX, ev.clientY);
-      const dz = el ? el.closest('.org-drop-zone') : null;
-      if (dz) {
-        dz.classList.add('drag-over');
-        dragGhost.classList.add('over-zone');
-      } else {
-        dragGhost.classList.remove('over-zone');
-      }
+      if (!rafId) rafId = requestAnimationFrame(updateFrame);
     }
   };
 
@@ -2286,44 +2496,37 @@ function startOrgDrag(e, ti) {
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerup', onUp);
     window.removeEventListener('pointercancel', onUp);
-    document.querySelectorAll('.org-drop-zone').forEach(z => z.classList.remove('drag-over', 'drag-active'));
+    if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    zoneRects.forEach(z => z.el.classList.remove('drag-over', 'drag-active'));
     if (dragging && dragGhost) {
       const ghost = dragGhost;
       dragGhost = null;
-      const el = document.elementFromPoint(ev.clientX, ev.clientY);
-      const dz = el ? el.closest('.org-drop-zone') : null;
-      if (dz && dz.dataset.orgSec) {
-        const sec = dz.dataset.orgSec;
-        const r = dz.getBoundingClientRect();
-        if (navigator.vibrate) { try { navigator.vibrate(15); } catch {} }
-        ghost.classList.remove('over-zone');
+      const hit = findZone(ev.clientX, ev.clientY);
+      if (hit && hit.sec) {
+        if (navigator.vibrate) { try { navigator.vibrate(12); } catch {} }
         ghost.classList.add('animating-drop');
-        ghost.style.left = (r.left + r.width / 2) + 'px';
-        ghost.style.top = (r.top + r.height / 2) + 'px';
+        ghost.style.transform = `translate3d(${hit.cx - 44}px, ${hit.cy - 44}px, 0) scale(0.45)`;
         setTimeout(() => {
           ghost.remove();
-          orgAssign(ti, sec);
-        }, 175);
-      } else {
-        // Spring smoothly back to the tray slot
-        if (thumbEl && document.body.contains(thumbEl)) {
-          const r = thumbEl.getBoundingClientRect();
-          ghost.classList.remove('over-zone');
-          ghost.classList.add('animating-back');
-          ghost.style.left = (r.left + r.width / 2) + 'px';
-          ghost.style.top = (r.top + r.height / 2) + 'px';
-          setTimeout(() => {
-            ghost.remove();
-            if (thumbEl) thumbEl.classList.remove('dragging-source');
-          }, 220);
-        } else {
+          orgAssign(ti, hit.sec);
+        }, 70);
+      } else if (thumbEl && document.body.contains(thumbEl)) {
+        const r = thumbEl.getBoundingClientRect();
+        ghost.classList.add('animating-back');
+        ghost.style.transform = `translate3d(${r.left + r.width / 2 - 44}px, ${r.top + r.height / 2 - 44}px, 0) scale(1)`;
+        setTimeout(() => {
           ghost.remove();
-        }
+          if (thumbEl) thumbEl.classList.remove('dragging-source');
+        }, 95);
+      } else {
+        ghost.remove();
       }
     } else {
       if (thumbEl) thumbEl.classList.remove('dragging-source');
       selectedOrgTray = ti;
-      renderOrganizer();
+      document.querySelectorAll('#orgBody .org-thumb').forEach(el => {
+        el.classList.toggle('selected', Number(el.dataset.trayIdx) === ti);
+      });
     }
   };
 
@@ -2341,8 +2544,8 @@ function triggerDirectUpload(lineNum, idx, sec) {
     const preset = getImagePreset();
     for (const f of files) {
       const raw = await readFileAsDataURL(f);
-      const hd = await compressHD(raw, preset.maxDim, preset.quality);
-      state['line'+lineNum][idx].photos[sec].push({ dataUrl: hd, origUrl: hd });
+      const photoObj = await compressHDWithThumb(raw, preset.maxDim, preset.quality);
+      state['line'+lineNum][idx].photos[sec].push(photoObj);
     }
     renderLine(lineNum);
     saveState();
@@ -2858,8 +3061,9 @@ function applyCrop() {
   outC.width = outW; outC.height = outH;
   outC.getContext('2d').drawImage(fullC, cx, cy, cw, ch, 0, 0, outW, outH);
   const finalUrl = outC.toDataURL('image/jpeg', 0.88);
-
-  state['line'+cropTarget.lineNum][cropTarget.idx].photos[cropTarget.sec][cropTarget.pi].dataUrl = finalUrl;
+  const photoItem = state['line'+cropTarget.lineNum][cropTarget.idx].photos[cropTarget.sec][cropTarget.pi];
+  photoItem.dataUrl = finalUrl;
+  photoItem.thumbUrl = canvasToThumb(outC);
   if (viewerCtx && document.getElementById('viewerModal').classList.contains('open')) {
     document.getElementById('viewerImg').src = finalUrl;
   }
@@ -2867,6 +3071,18 @@ function applyCrop() {
   requestCloseModal('crop');
   saveState();
   showToast('Crop applied');
+}
+
+function canvasToThumb(srcCanvas, tMax = 200) {
+  let tw = srcCanvas.width, th = srcCanvas.height;
+  if (tw > tMax || th > tMax) {
+    if (tw >= th) { th = Math.max(1, Math.round(th * tMax / tw)); tw = tMax; }
+    else { tw = Math.max(1, Math.round(tw * tMax / th)); th = tMax; }
+  }
+  const tc = document.createElement('canvas');
+  tc.width = tw; tc.height = th;
+  tc.getContext('2d').drawImage(srcCanvas, 0, 0, tw, th);
+  return tc.toDataURL('image/jpeg', 0.72);
 }
 
 // ================= MARKUP EDITOR (Pen, Arrow, Box, Circle, Text) =================
@@ -3014,8 +3230,9 @@ function applyMarkup() {
   const sx = mkImg.width / mkDispW, sy = mkImg.height / mkDispH;
   mkStrokes.forEach(s => drawStrokeOnCtx(ctx, s, sx, sy));
   const finalUrl = outC.toDataURL('image/jpeg', 0.88);
-
-  state['line'+mkTarget.lineNum][mkTarget.idx].photos[mkTarget.sec][mkTarget.pi].dataUrl = finalUrl;
+  const photoItem = state['line'+mkTarget.lineNum][mkTarget.idx].photos[mkTarget.sec][mkTarget.pi];
+  photoItem.dataUrl = finalUrl;
+  photoItem.thumbUrl = canvasToThumb(outC);
   if (viewerCtx && document.getElementById('viewerModal').classList.contains('open')) {
     document.getElementById('viewerImg').src = finalUrl;
   }
