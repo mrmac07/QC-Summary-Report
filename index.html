@@ -199,6 +199,49 @@
     font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; transition: 0.15s;
   }
   .seg-shift button.active { background: var(--primary); color: #fff; box-shadow: 0 2px 8px var(--primary-glow); }
+  .seg-shift.shift-missing {
+    border-color: var(--danger); box-shadow: 0 0 0 3px var(--danger-bg);
+  }
+  @keyframes shiftShake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-4px); }
+    40% { transform: translateX(4px); }
+    60% { transform: translateX(-3px); }
+    80% { transform: translateX(3px); }
+  }
+  .seg-shift.shake { animation: shiftShake 0.36s ease; }
+  .shift-warn-badge { color: var(--danger); font-weight: 800; }
+
+  /* Compact ABC/123 Keyboard Mode Toggle inside Inputs */
+  .kb-wrap { position: relative; display: flex; align-items: center; width: 100%; }
+  .kb-wrap input { padding-right: 48px; }
+  .kb-wrap.sm input { padding-right: 36px; }
+  .kb-toggle {
+    position: absolute; right: 6px; top: 50%; transform: translateY(-50%);
+    height: 26px; padding: 0 7px; border-radius: 7px;
+    border: 1px solid var(--border-strong); background: var(--surface); color: var(--muted);
+    font-size: 10px; font-weight: 800; letter-spacing: 0.2px; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center;
+    user-select: none; -webkit-user-select: none; transition: 0.15s;
+  }
+  .kb-wrap.sm .kb-toggle { right: 4px; height: 22px; padding: 0 5px; font-size: 9px; border-radius: 6px; }
+  .kb-toggle.abc-mode {
+    background: var(--primary-soft); color: var(--primary); border-color: var(--primary);
+  }
+
+  /* Quick Shift Warning Picker Modal */
+  .modal-bg.shift-modal-bg { z-index: 185; }
+  .shift-pick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px; }
+  .shift-pick-btn {
+    padding: 14px 10px; border-radius: 13px; border: 1.5px solid var(--border-strong);
+    background: var(--surface); color: var(--text); font-size: 15px; font-weight: 800;
+    cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px;
+    transition: transform 0.12s, border-color 0.15s, background 0.15s;
+  }
+  .shift-pick-btn:active { transform: scale(0.96); }
+  .shift-pick-btn.day { border-color: #f59e0b; background: rgba(245,158,11,0.12); }
+  .shift-pick-btn.night { border-color: #6366f1; background: rgba(99,102,241,0.12); }
+  .shift-pick-btn span.sub { font-size: 11px; font-weight: 600; color: var(--muted); }
 
   .qc-bubbles-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
   .qc-lbl { font-size: 11px; font-weight: 800; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; margin-right: 2px; }
@@ -774,7 +817,7 @@
         <span class="topbar-title" id="topbarTitle">General Setup</span>
         <span class="size-pill" id="emlSizeBadge">EML: 0 KB</span>
       </div>
-      <div class="topbar-sub" id="topbarSub">QC Summary • Day Shift</div>
+      <div class="topbar-sub" id="topbarSub">QC Summary • Select Shift</div>
     </div>
   </div>
   <div class="topbar-actions">
@@ -788,9 +831,9 @@
 <div class="meta-bar">
   <div class="meta-row">
     <input type="date" id="reportDate" onchange="state.date=this.value; updateOrientationUI(); saveState();">
-    <div class="seg-shift">
-      <button id="btnDay" class="active" onclick="setShift('DAY')">☀️ Day</button>
-      <button id="btnNight" onclick="setShift('NIGHT')">🌙 Night</button>
+    <div class="seg-shift shift-missing" id="segShift">
+      <button type="button" id="btnDay" onclick="setShift('DAY')">☀️ Day</button>
+      <button type="button" id="btnNight" onclick="setShift('NIGHT')">🌙 Night</button>
     </div>
   </div>
   <div class="qc-bubbles-row" id="qcBubblesBar"></div>
@@ -839,15 +882,15 @@
       <div class="card-title"><span>1. Batching, Weighing and Labelling (OPRP1)</span></div>
       <label class="lbl">Batching Work Orders</label>
       <div id="list-batching"></div>
-      <button class="btn-add-sm" onclick="addOpWO('batching')">+ Add Batching W/O</button>
+      <button type="button" class="btn-add-sm" onclick="addOpWO('batching')">+ Add Batching W/O</button>
 
       <label class="lbl">Weighing Work Orders</label>
       <div id="list-weighing"></div>
-      <button class="btn-add-sm" onclick="addOpWO('weighing')">+ Add Weighing W/O</button>
+      <button type="button" class="btn-add-sm" onclick="addOpWO('weighing')">+ Add Weighing W/O</button>
 
       <label class="lbl">Labelling Work Orders</label>
       <div id="list-labelling"></div>
-      <button class="btn-add-sm" onclick="addOpWO('labelling')">+ Add Labelling W/O</button>
+      <button type="button" class="btn-add-sm" onclick="addOpWO('labelling')">+ Add Labelling W/O</button>
     </div>
 
     <div class="card">
@@ -885,24 +928,60 @@
         <label class="lbl" style="color:var(--primary)">Line 1 — Metal Detector</label>
         <div class="row-3">
           <div><label class="lbl">Status</label><select id="md1-ok" onchange="state.md.l1.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
-          <div><label class="lbl">Rej. by MD</label><input type="text" id="md1-rej" oninput="state.md.l1.rej=this.value; saveState();"></div>
-          <div><label class="lbl">After 5x</label><input type="text" id="md1-re5" oninput="state.md.l1.re5=this.value; saveState();"></div>
+          <div>
+            <label class="lbl">Rej. by MD</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md1-rej" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.rej=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-rej', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
+          <div>
+            <label class="lbl">After 5x</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md1-re5" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.re5=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-re5', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
         </div>
         <div class="row-2">
-          <div><label class="lbl">Remarks</label><input type="text" id="md1-rem" oninput="state.md.l1.rem=this.value; saveState();"></div>
-          <div><label class="lbl">Total Rejected</label><input type="text" id="md1-tot" oninput="state.md.l1.tot=this.value; saveState();"></div>
+          <div><label class="lbl">Remarks</label><input type="text" id="md1-rem" inputmode="text" enterkeyhint="next" oninput="state.md.l1.rem=this.value; saveState();"></div>
+          <div>
+            <label class="lbl">Total Rejected</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md1-tot" inputmode="numeric" enterkeyhint="next" oninput="state.md.l1.tot=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md1-tot', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
         </div>
       </div>
       <div id="md-line2-box" style="margin-top:12px; padding-top:10px; border-top:1px dashed var(--border);">
         <label class="lbl" style="color:var(--primary)">Line 2 — Metal Detector</label>
         <div class="row-3">
           <div><label class="lbl">Status</label><select id="md2-ok" onchange="state.md.l2.ok=this.value; saveState();"><option value="✓">✓ Pass</option><option value="x">x Fail</option></select></div>
-          <div><label class="lbl">Rej. by MD</label><input type="text" id="md2-rej" oninput="state.md.l2.rej=this.value; saveState();"></div>
-          <div><label class="lbl">After 5x</label><input type="text" id="md2-re5" oninput="state.md.l2.re5=this.value; saveState();"></div>
+          <div>
+            <label class="lbl">Rej. by MD</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md2-rej" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.rej=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-rej', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
+          <div>
+            <label class="lbl">After 5x</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md2-re5" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.re5=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-re5', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
         </div>
         <div class="row-2">
-          <div><label class="lbl">Remarks</label><input type="text" id="md2-rem" oninput="state.md.l2.rem=this.value; saveState();"></div>
-          <div><label class="lbl">Total Rejected</label><input type="text" id="md2-tot" oninput="state.md.l2.tot=this.value; saveState();"></div>
+          <div><label class="lbl">Remarks</label><input type="text" id="md2-rem" inputmode="text" enterkeyhint="next" oninput="state.md.l2.rem=this.value; saveState();"></div>
+          <div>
+            <label class="lbl">Total Rejected</label>
+            <div class="kb-wrap sm">
+              <input type="text" id="md2-tot" inputmode="numeric" enterkeyhint="next" oninput="state.md.l2.tot=this.value; saveState();">
+              <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('md2-tot', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -912,15 +991,18 @@
       <div class="row-3">
         <div id="seal-t1-wrap">
           <label class="lbl">Line 1 (°C)</label>
-          <input type="text" id="sealTemp1" oninput="state.sealing.t1=this.value; saveState();">
+          <input type="text" id="sealTemp1" inputmode="numeric" enterkeyhint="next" oninput="state.sealing.t1=this.value; saveState();">
         </div>
         <div id="seal-t2-wrap">
           <label class="lbl">Line 2 (°C)</label>
-          <input type="text" id="sealTemp2" oninput="state.sealing.t2=this.value; saveState();">
+          <input type="text" id="sealTemp2" inputmode="numeric" enterkeyhint="next" oninput="state.sealing.t2=this.value; saveState();">
         </div>
         <div>
           <label class="lbl">Temp Limit</label>
-          <input type="text" id="sealLimit" oninput="state.sealing.limit=this.value; saveState();">
+          <div class="kb-wrap sm">
+            <input type="text" id="sealLimit" inputmode="numeric" enterkeyhint="done" oninput="state.sealing.limit=this.value; saveState();">
+            <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('sealLimit', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+          </div>
         </div>
       </div>
     </div>
@@ -941,7 +1023,7 @@
 <div class="bottom-bar">
   <div class="bottom-status-strip">
     <span class="bottom-status-active"><span class="bottom-status-dot"></span><span id="bottomStatusLabel">General Setup</span></span>
-    <span id="bottomShiftBadge">☀️ Day Shift</span>
+    <span id="bottomShiftBadge" class="shift-warn-badge">⚠️ Select Shift</span>
   </div>
   <div class="bottom-actions-grid">
     <button class="btn-act btn-preview" onclick="openPreview()">👁️ Preview</button>
@@ -1020,16 +1102,16 @@
       <input type="text" id="set-woPrefix" placeholder="PRD26-0">
 
       <div class="row-3">
-        <div><label class="lbl">Line 1 Temp (°C)</label><input type="text" id="set-t1" placeholder="275"></div>
-        <div><label class="lbl">Line 2 Temp (°C)</label><input type="text" id="set-t2" placeholder="240"></div>
+        <div><label class="lbl">Line 1 Temp (°C)</label><input type="text" id="set-t1" inputmode="numeric" placeholder="275"></div>
+        <div><label class="lbl">Line 2 Temp (°C)</label><input type="text" id="set-t2" inputmode="numeric" placeholder="240"></div>
         <div><label class="lbl">Temp Limit</label><input type="text" id="set-tlim" placeholder="230 - 275"></div>
       </div>
 
       <label class="lbl">Code Quick Chips (comma separated)</label>
       <input type="text" id="set-codes" placeholder="CC030, CT018, CC035">
 
-      <label class="lbl">Product Prefixes (comma separated)</label>
-      <input type="text" id="set-prodPrefixes" placeholder="GOLDLEAF, AMPEC, NO. 0">
+      <label class="lbl">Product Name Bubbles (comma separated)</label>
+      <textarea id="set-prodPrefixes" rows="3" placeholder="GOLDLEAF SMP, GOLDLEAF WPC, GOLDLEAF MPF, ..."></textarea>
 
       <label class="lbl">Lot Prefixes (comma separated)</label>
       <input type="text" id="set-lotPrefixes" placeholder="REG, ZER, WZO">
@@ -1180,6 +1262,34 @@
   </div>
 </div>
 
+<!-- SHIFT WARNING QUICK-PICK MODAL -->
+<div class="modal-bg shift-modal-bg" id="shiftWarnModal" onclick="if(event.target===this) closeShiftWarnModal(true)">
+  <div class="modal-sheet" style="max-width:400px;">
+    <div class="modal-head">
+      <h3>⚠️ Select Shift First</h3>
+      <button type="button" class="icon-btn" onclick="closeShiftWarnModal(true)">✕</button>
+    </div>
+    <div class="modal-body">
+      <div id="shiftWarnMsg" style="font-size:14px; line-height:1.45; color:var(--text);">
+        Please select <strong>Day Shift</strong> or <strong>Night Shift</strong> before continuing.
+      </div>
+      <div class="shift-pick-grid">
+        <button type="button" class="shift-pick-btn day" onclick="pickShiftFromWarn('DAY')">
+          <span>☀️ Day Shift</span>
+          <span class="sub">Select &amp; continue</span>
+        </button>
+        <button type="button" class="shift-pick-btn night" onclick="pickShiftFromWarn('NIGHT')">
+          <span>🌙 Night Shift</span>
+          <span class="sub">Select &amp; continue</span>
+        </button>
+      </div>
+    </div>
+    <div class="modal-foot">
+      <button type="button" class="btn-act btn-preview" style="padding:9px 14px; font-size:13px;" onclick="closeShiftWarnModal(true)">Cancel</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>
@@ -1221,21 +1331,51 @@ const DEFAULT_SETTINGS = {
   temp2: '240',
   tempLimit: '230 - 275',
   codes: ['CC030', 'CT018', 'CC035'],
-  prodPrefixes: ['GOLDLEAF', 'AMPEC', 'NO. 0'],
+  prodPrefixes: [
+    'GOLDLEAF SMP',
+    'GOLDLEAF WPC',
+    'GOLDLEAF MPF',
+    'GOLDLEAF MPF20/20',
+    'GOLDLEAF STOCKFOOD',
+    'AMPEC STOCKFOOD',
+    'NO. 0',
+    'PLAIN BAG WPC 34 KOREA'
+  ],
   lotPrefixes: ['REG', 'ZER', 'WZO']
 };
+
+function migrateProdBubblesIfLegacy(list) {
+  if (!Array.isArray(list) || !list.length) return [...DEFAULT_SETTINGS.prodPrefixes];
+  const sig = list.map(s => String(s || '').trim().toUpperCase()).join('|');
+  if (sig === 'GOLDLEAF|AMPEC|NO. 0') return [...DEFAULT_SETTINGS.prodPrefixes];
+  return list;
+}
 
 function loadSettings() {
   try {
     const raw = localStorage.getItem('qc_summary_settings_v8');
     if (raw) {
       const p = JSON.parse(raw);
-      return { ...DEFAULT_SETTINGS, ...p, qcMembers: (p.qcMembers && p.qcMembers.length) ? p.qcMembers : DEFAULT_SETTINGS.qcMembers };
+      const merged = {
+        ...DEFAULT_SETTINGS,
+        ...p,
+        qcMembers: (p.qcMembers && p.qcMembers.length) ? p.qcMembers : DEFAULT_SETTINGS.qcMembers,
+        prodPrefixes: migrateProdBubblesIfLegacy(p.prodPrefixes)
+      };
+      if (JSON.stringify(merged.prodPrefixes) !== JSON.stringify(p.prodPrefixes)) {
+        try { localStorage.setItem('qc_summary_settings_v8', JSON.stringify(merged)); } catch {}
+      }
+      return merged;
     }
     const old = localStorage.getItem('qc_summary_settings_v5');
     if (old) {
       const p = JSON.parse(old);
-      return { ...DEFAULT_SETTINGS, ...p, qcMembers: DEFAULT_SETTINGS.qcMembers };
+      return {
+        ...DEFAULT_SETTINGS,
+        ...p,
+        qcMembers: DEFAULT_SETTINGS.qcMembers,
+        prodPrefixes: migrateProdBubblesIfLegacy(p.prodPrefixes)
+      };
     }
     return JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
   } catch { return JSON.parse(JSON.stringify(DEFAULT_SETTINGS)); }
@@ -1335,7 +1475,7 @@ function pushModalState(modalName) {
 }
 
 function closeModalImmediate(modalName) {
-  const map = { preview:'previewModal', settings:'settingsModal', organizer:'orgModal', viewer:'viewerModal', crop:'cropModal', markup:'markupModal' };
+  const map = { preview:'previewModal', settings:'settingsModal', organizer:'orgModal', viewer:'viewerModal', crop:'cropModal', markup:'markupModal', shiftWarn:'shiftWarnModal' };
   const id = map[modalName];
   if (id) document.getElementById(id).classList.remove('open');
   const idx = activeModalStack.lastIndexOf(modalName);
@@ -1377,13 +1517,12 @@ function todayISO() {
 }
 
 function createEmptyWO() {
-  const defProd = (settings.prodPrefixes[0] || 'GOLDLEAF') + ' ';
   return {
     id: 'wo_' + Date.now() + '_' + Math.random().toString(36).slice(2,6),
     woNo: settings.woPrefix,
     code: '',
-    prodLeft: defProd,
-    prodRight: defProd,
+    prodLeft: '',
+    prodRight: '',
     rightEdited: false,
     lotNo: settings.lotPrefixes[0] || 'REG',
     batches: [{ start: '', end: '' }],
@@ -1397,7 +1536,7 @@ function createEmptyWO() {
 function createDefaultState() {
   return {
     date: todayISO(),
-    shift: 'DAY',
+    shift: '',
     qcIndex: 0,
     to: settings.to,
     cc: settings.cc,
@@ -1441,10 +1580,12 @@ function getWOTabSubLabel(wo) {
 }
 
 function updateOrientationUI() {
-  const shiftLbl = state.shift === 'NIGHT' ? '🌙 Night Shift' : '☀️ Day Shift';
+  const hasShift = state.shift === 'DAY' || state.shift === 'NIGHT';
+  const shiftLbl = state.shift === 'NIGHT' ? '🌙 Night Shift' : (state.shift === 'DAY' ? '☀️ Day Shift' : '⚠️ Select Shift');
+  const shiftShort = state.shift === 'NIGHT' ? 'Night Shift' : (state.shift === 'DAY' ? 'Day Shift' : 'Select Shift');
   const dateLbl = fmtDateDot(state.date);
   let title = 'General Setup';
-  let sub = `QC Summary • ${state.shift === 'NIGHT' ? 'Night' : 'Day'} Shift • ${dateLbl}`;
+  let sub = `QC Summary • ${shiftShort} • ${dateLbl}`;
   let bottomLbl = 'General Setup';
 
   if (currentTab === 'line1' || currentTab === 'line2') {
@@ -1462,12 +1603,17 @@ function updateOrientationUI() {
   const sEl = document.getElementById('topbarSub');
   const bEl = document.getElementById('bottomStatusLabel');
   const shEl = document.getElementById('bottomShiftBadge');
+  const segEl = document.getElementById('segShift');
   const c1 = document.getElementById('tabCount-line1');
   const c2 = document.getElementById('tabCount-line2');
   if (tEl) tEl.textContent = title;
   if (sEl) sEl.textContent = sub;
   if (bEl) bEl.textContent = bottomLbl;
-  if (shEl) shEl.textContent = shiftLbl;
+  if (shEl) {
+    shEl.textContent = shiftLbl;
+    shEl.classList.toggle('shift-warn-badge', !hasShift);
+  }
+  if (segEl) segEl.classList.toggle('shift-missing', !hasShift);
   if (c1) c1.textContent = String((state.line1 || []).length);
   if (c2) c2.textContent = String((state.line2 || []).length);
 }
@@ -1532,7 +1678,7 @@ function renderQCBubbles() {
   const list = settings.qcMembers || [];
   if (state.qcIndex >= list.length) state.qcIndex = 0;
   bar.innerHTML = `<span class="qc-lbl">QC:</span>` + list.map((m, i) => `
-    <button class="qc-bubble ${state.qcIndex===i?'active':''}" onclick="selectQC(${i})">
+    <button type="button" class="qc-bubble ${state.qcIndex===i?'active':''}" onclick="selectQC(${i})">
       👤 ${esc(m.name.replace(/\.$/, ''))}
     </button>
   `).join('');
@@ -1616,6 +1762,11 @@ function setSifterBothNow() {
 }
 
 function setSifterPreset() {
+  if (state.shift !== 'DAY' && state.shift !== 'NIGHT') {
+    highlightShiftSelector();
+    showToast('⚠️ Select Day or Night shift first');
+    return;
+  }
   const ap = state.shift === 'NIGHT' ? 'PM' : 'AM';
   state.sifter.t1 = '08:00 ' + ap;
   state.sifter.t2 = '08:05 ' + ap;
@@ -1624,14 +1775,25 @@ function setSifterPreset() {
   showToast('Set to ' + state.sifter.t1 + ' & ' + state.sifter.t2);
 }
 
+function highlightShiftSelector() {
+  const seg = document.getElementById('segShift');
+  if (!seg) return;
+  seg.classList.add('shift-missing');
+  seg.classList.remove('shake');
+  void seg.offsetWidth;
+  seg.classList.add('shake');
+}
+
 function setShift(sh) {
   state.shift = sh;
   document.getElementById('btnDay').classList.toggle('active', sh === 'DAY');
   document.getElementById('btnNight').classList.toggle('active', sh === 'NIGHT');
-  const swap = t => sh === 'DAY' ? t.replace(/PM/gi, 'AM') : t.replace(/AM/gi, 'PM');
-  state.sifter.t1 = swap(state.sifter.t1);
-  state.sifter.t2 = swap(state.sifter.t2);
-  syncSifterTimeInputs();
+  if (sh === 'DAY' || sh === 'NIGHT') {
+    const swap = t => sh === 'DAY' ? t.replace(/PM/gi, 'AM') : t.replace(/AM/gi, 'PM');
+    state.sifter.t1 = swap(state.sifter.t1);
+    state.sifter.t2 = swap(state.sifter.t2);
+    syncSifterTimeInputs();
+  }
   updateOrientationUI();
   saveState();
 }
@@ -1685,9 +1847,12 @@ function renderOps() {
     }
     box.innerHTML = arr.map((val, idx) => `
       <div class="dyn-row">
-        <input type="text" id="op-${key}-${idx}" value="${esc(val)}" placeholder="${esc(settings.woPrefix)}XXX"
-          oninput="state.ops.${key}[${idx}]=this.value; saveState();">
-        <button class="btn-x" onclick="removeOpWO('${key}', ${idx})">×</button>
+        <div class="kb-wrap" style="flex:1;">
+          <input type="text" id="op-${key}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(val)}" placeholder="${esc(settings.woPrefix)}XXX"
+            oninput="state.ops.${key}[${idx}]=this.value; saveState();">
+          <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('op-${key}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+        </div>
+        <button type="button" class="btn-x" onclick="removeOpWO('${key}', ${idx})">×</button>
       </div>
     `).join('');
   });
@@ -1698,7 +1863,7 @@ function addOpWO(key) {
   renderOps(); saveState();
   const newIdx = state.ops[key].length - 1;
   const inp = document.getElementById(`op-${key}-${newIdx}`);
-  if (inp) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); }
+  if (inp) focusInputAtEnd(inp);
 }
 function removeOpWO(key, idx) { state.ops[key].splice(idx, 1); renderOps(); saveState(); }
 
@@ -1732,11 +1897,11 @@ function renderAllGeneral() {
 function buildBatchRowsHTML(lineNum, idx, wo) {
   return (wo.batches || []).map((b, bi) => `
     <div class="batch-row">
-      <input type="text" id="bstart-${lineNum}-${idx}-${bi}" value="${esc(b.start)}" placeholder="Start (e.g. 1)"
+      <input type="text" id="bstart-${lineNum}-${idx}-${bi}" inputmode="numeric" enterkeyhint="next" value="${esc(b.start)}" placeholder="Start (e.g. 1)"
         oninput="state.line${lineNum}[${idx}].batches[${bi}].start=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();"
         onblur="this.value=formatBatchNum(this.value); state.line${lineNum}[${idx}].batches[${bi}].start=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();">
       <span style="font-weight:800;color:var(--muted);">–</span>
-      <input type="text" id="bend-${lineNum}-${idx}-${bi}" value="${esc(b.end)}" placeholder="End (e.g. 10)"
+      <input type="text" id="bend-${lineNum}-${idx}-${bi}" inputmode="numeric" enterkeyhint="next" value="${esc(b.end)}" placeholder="End (e.g. 10)"
         oninput="state.line${lineNum}[${idx}].batches[${bi}].end=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();"
         onblur="this.value=formatBatchNum(this.value); state.line${lineNum}[${idx}].batches[${bi}].end=this.value; refreshBatchPreview(${lineNum},${idx}); saveState();">
       ${wo.batches.length > 1 ? `<button type="button" class="btn-x" onclick="removeBatchRange(${lineNum},${idx},${bi})">×</button>` : `<div></div>`}
@@ -1751,7 +1916,22 @@ function selectWOTab(lineNum, idx) {
   renderLine(lineNum);
 }
 
+function scrollWOTabBarHorizontally(lineNum, idx) {
+  const tabbar = document.getElementById(`wo-tabbar-${lineNum}`);
+  const activeTabBtn = document.getElementById(`wo-tab-${lineNum}-${idx}`);
+  if (!tabbar || !activeTabBtn) return;
+  const left = activeTabBtn.offsetLeft - tabbar.offsetLeft;
+  const right = left + activeTabBtn.offsetWidth;
+  if (left < tabbar.scrollLeft) {
+    tabbar.scrollLeft = Math.max(0, left - 8);
+  } else if (right > tabbar.scrollLeft + tabbar.clientWidth) {
+    tabbar.scrollLeft = right - tabbar.clientWidth + 8;
+  }
+}
+
 function renderLine(lineNum) {
+  const prevScrollY = window.scrollY || 0;
+  const isCurrentPane = currentTab === ('line' + lineNum);
   const list = state['line' + lineNum] || [];
   if (!list.length) list.push(createEmptyWO());
   if (activeWOIdx[lineNum] == null || activeWOIdx[lineNum] >= list.length) {
@@ -1762,6 +1942,7 @@ function renderLine(lineNum) {
   if (!wo.tray) wo.tray = [];
   const trayBadge = wo.tray.length > 0 ? ` (${wo.tray.length} unassigned)` : '';
   const container = document.getElementById('wo-list-line' + lineNum);
+  const prodTrim = (wo.prodLeft || '').trim();
 
   const tabsHtml = `
     <div class="wo-tabbar-wrap">
@@ -1777,7 +1958,7 @@ function renderLine(lineNum) {
     </div>`;
 
   const cardHtml = `
-    <div class="wo-card" style="animation: paneFadeIn 0.18s cubic-bezier(0.22, 1, 0.36, 1);">
+    <div class="wo-card">
       <div class="wo-head">
         <span class="wo-badge">LINE ${lineNum} • W/O #${idx+1} of ${list.length}</span>
         ${list.length > 1 ? `<button type="button" class="btn-x" style="height:30px;width:30px;" onclick="removeWO(${lineNum}, ${idx})" title="Remove Work Order">×</button>` : ''}
@@ -1785,57 +1966,70 @@ function renderLine(lineNum) {
 
       <!-- Fixed Layout: W/O No. on its own row, Code directly paired with its chips -->
       <label class="lbl">Work Order No.</label>
-      <input type="text" id="wono-${lineNum}-${idx}" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
-        oninput="updateWO(${lineNum},${idx},'woNo',this.value); updateWOTabLabel(${lineNum},${idx});">
+      <div class="kb-wrap">
+        <input type="text" id="wono-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.woNo)}" placeholder="${esc(settings.woPrefix)}XXX"
+          oninput="updateWO(${lineNum},${idx},'woNo',this.value); updateWOTabLabel(${lineNum},${idx});">
+        <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('wono-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+      </div>
 
       <label class="lbl">Product Code (Optional)</label>
       <div class="chips" id="codeChips-${lineNum}-${idx}">
-        ${settings.codes.map(c => `<button type="button" tabindex="-1" class="chip ${wo.code===c?'active':''}" data-val="${esc(c)}" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},'${esc(c)}')">${esc(c)}</button>`).join('')}
-        <button type="button" tabindex="-1" class="chip" id="codeClear-${lineNum}-${idx}" style="${wo.code?'':'display:none;'}" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>
+        ${settings.codes.map(c => `<button type="button" tabindex="-1" class="chip ${wo.code===c?'active':''}" data-val="${esc(c)}" onmousedown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},this.dataset.val)">${esc(c)}</button>`).join('')}
+        <button type="button" tabindex="-1" class="chip" id="codeClear-${lineNum}-${idx}" style="${wo.code?'':'display:none;'}" onmousedown="event.preventDefault()" onclick="setWOCode(${lineNum},${idx},'')">Clear</button>
       </div>
-      <input type="text" id="code-${lineNum}-${idx}" value="${esc(wo.code)}" placeholder="e.g. CC030"
-        oninput="updateWO(${lineNum},${idx},'code',this.value); syncCodeChipsUI(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
+      <div class="kb-wrap">
+        <input type="text" id="code-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.code)}" placeholder="e.g. CC030"
+          oninput="updateWO(${lineNum},${idx},'code',this.value); syncCodeChipsUI(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
+        <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('code-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+      </div>
 
       <label class="lbl">Product Name (Left — Sealing Description)</label>
-      <div class="chips">
-        ${settings.prodPrefixes.map(p => `<button type="button" tabindex="-1" class="chip" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="applyProdPrefix(${lineNum},${idx},'${esc(p)}')">${esc(p)}</button>`).join('')}
+      <div class="chips" id="prodChips-${lineNum}-${idx}">
+        ${settings.prodPrefixes.map(p => `<button type="button" tabindex="-1" class="chip ${prodTrim===p?'active':''}" data-val="${esc(p)}" onmousedown="event.preventDefault()" onclick="setWOProduct(${lineNum},${idx},this.dataset.val)">${esc(p)}</button>`).join('')}
+        <button type="button" tabindex="-1" class="chip" id="prodClear-${lineNum}-${idx}" style="${prodTrim?'':'display:none;'}" onmousedown="event.preventDefault()" onclick="setWOProduct(${lineNum},${idx},'')">Clear</button>
       </div>
-      <input type="text" id="prodL-${lineNum}-${idx}" value="${esc(wo.prodLeft)}" placeholder="GOLDLEAF SMP"
+      <input type="text" id="prodL-${lineNum}-${idx}" inputmode="text" enterkeyhint="next" value="${esc(wo.prodLeft)}" placeholder="Tap bubble or type product name"
         oninput="onProdLeftInput(${lineNum},${idx},this.value)">
 
       <label class="lbl">Product Name (Right — Sealing Remark, Bold)</label>
-      <input type="text" id="prodR-${lineNum}-${idx}" value="${esc(wo.prodRight)}" placeholder="GOLDLEAF SMP"
+      <input type="text" id="prodR-${lineNum}-${idx}" inputmode="text" enterkeyhint="next" value="${esc(wo.prodRight)}" placeholder="GOLDLEAF SMP"
         oninput="onProdRightInput(${lineNum},${idx},this.value)">
       <div style="font-size:11px; color:var(--muted); margin-top:4px;">
         Remark: Sealing machine and seal condition during <strong id="remPrev-${lineNum}-${idx}">${esc(wo.prodRight || '...')}</strong> production is good.
       </div>
 
       <label class="lbl">Lot Number</label>
-      <div class="chips">
-        ${settings.lotPrefixes.map(lp => `<button type="button" tabindex="-1" class="chip" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="applyLotPrefix(${lineNum},${idx},'${esc(lp)}')">${esc(lp)}</button>`).join('')}
+      <div class="chips" id="lotChips-${lineNum}-${idx}">
+        ${settings.lotPrefixes.map(lp => `<button type="button" tabindex="-1" class="chip ${(wo.lotNo||'').toUpperCase().startsWith(lp.toUpperCase())?'active':''}" data-val="${esc(lp)}" onmousedown="event.preventDefault()" onclick="applyLotPrefix(${lineNum},${idx},this.dataset.val)">${esc(lp)}</button>`).join('')}
       </div>
-      <input type="text" id="lot-${lineNum}-${idx}" value="${esc(wo.lotNo)}" placeholder="REG11899"
-        oninput="updateWO(${lineNum},${idx},'lotNo',this.value); refreshBatchPreview(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
+      <div class="kb-wrap">
+        <input type="text" id="lot-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="next" value="${esc(wo.lotNo)}" placeholder="REG11899"
+          oninput="updateWO(${lineNum},${idx},'lotNo',this.value); syncLotChipsUI(${lineNum},${idx}); refreshBatchPreview(${lineNum},${idx}); updateWOTabLabel(${lineNum},${idx});">
+        <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('lot-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+      </div>
 
       <label class="lbl">FG Sample Batch Ranges (enter numbers only, e.g. 1 → B001)</label>
       <div id="batches-${lineNum}-${idx}">
         ${buildBatchRowsHTML(lineNum, idx, wo)}
       </div>
-      <button type="button" class="btn-add-sm" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="addBatchRange(${lineNum},${idx})">+ Add Batch Range</button>
+      <button type="button" class="btn-add-sm" onmousedown="event.preventDefault()" onclick="addBatchRange(${lineNum},${idx})">+ Add Batch Range</button>
       <div class="batch-preview" id="bprev-${lineNum}-${idx}">FG Sample: ${esc(formatFGSampleLine(wo) || 'Enter Lot & Batch numbers...')}</div>
 
       <div class="row-2">
         <div>
           <label class="lbl">FG Sample Remark</label>
-          <input type="text" value="${esc(wo.fgRemark)}" oninput="updateWO(${lineNum},${idx},'fgRemark',this.value); refreshBatchPreview(${lineNum},${idx});">
+          <input type="text" inputmode="text" enterkeyhint="next" value="${esc(wo.fgRemark)}" oninput="updateWO(${lineNum},${idx},'fgRemark',this.value); refreshBatchPreview(${lineNum},${idx});">
         </div>
         <div>
           <label class="lbl">Net Weight</label>
-          <input type="text" id="wt-${lineNum}-${idx}" value="${esc(wo.weight)}" oninput="updateWO(${lineNum},${idx},'weight',this.value); syncWeightChipsUI(${lineNum},${idx});">
+          <div class="kb-wrap sm">
+            <input type="text" id="wt-${lineNum}-${idx}" inputmode="numeric" enterkeyhint="done" value="${esc(wo.weight)}" oninput="updateWO(${lineNum},${idx},'weight',this.value); syncWeightChipsUI(${lineNum},${idx});">
+            <button type="button" tabindex="-1" class="kb-toggle" onmousedown="event.preventDefault()" onclick="toggleInputMode('wt-${lineNum}-${idx}', this)" title="Switch between Numeric and Alphabet keyboard">ABC</button>
+          </div>
         </div>
       </div>
       <div class="chips" id="wtChips-${lineNum}-${idx}" style="margin-top:6px;">
-        ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button type="button" tabindex="-1" class="chip ${wo.weight===w?'active':''}" data-val="${w}" onmousedown="event.preventDefault()" onpointerdown="event.preventDefault()" onclick="setWOWeight(${lineNum},${idx},'${w}')">${w}</button>`).join('')}
+        ${['25 kgs','20 kgs','15 kgs','10 kgs'].map(w => `<button type="button" tabindex="-1" class="chip ${wo.weight===w?'active':''}" data-val="${w}" onmousedown="event.preventDefault()" onclick="setWOWeight(${lineNum},${idx},this.dataset.val)">${w}</button>`).join('')}
       </div>
 
       <button type="button" class="btn-oneshot" onclick="openPhotoOrganizer(${lineNum},${idx}, ${wo.tray.length===0})">
@@ -1849,8 +2043,10 @@ function renderLine(lineNum) {
     </div>`;
 
   container.innerHTML = tabsHtml + cardHtml;
-  const activeTabBtn = document.getElementById(`wo-tab-${lineNum}-${idx}`);
-  if (activeTabBtn) activeTabBtn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'nearest' });
+  scrollWOTabBarHorizontally(lineNum, idx);
+  if (isCurrentPane && prevScrollY > 0 && activeModalStack.length === 0) {
+    window.scrollTo(0, prevScrollY);
+  }
   updateOrientationUI();
 }
 
@@ -2200,26 +2396,149 @@ function viewerDeletePhoto() {
   requestCloseModal('viewer');
 }
 
-// ================= W/O FIELD HELPERS (ZERO KEYBOARD DISMISSAL) =================
+// ================= KEYBOARD, FOCUS & W/O FIELD HELPERS =================
+function isTextEditable(el) {
+  if (!el) return false;
+  if (el.tagName === 'TEXTAREA') return true;
+  if (el.tagName === 'INPUT') {
+    const t = (el.type || 'text').toLowerCase();
+    return ['text', 'email', 'number', 'tel', 'search', 'url', 'password'].includes(t);
+  }
+  return false;
+}
+
+function placeCaretAtEnd(inp) {
+  if (!inp) return;
+  try {
+    const len = (inp.value || '').length;
+    if (typeof inp.setSelectionRange === 'function') {
+      inp.setSelectionRange(len, len);
+    }
+  } catch {}
+}
+
+function focusInputAtEnd(inp, { preventScroll = false } = {}) {
+  if (!inp) return;
+  try { inp.focus({ preventScroll }); } catch { try { inp.focus(); } catch {} }
+  placeCaretAtEnd(inp);
+  requestAnimationFrame(() => placeCaretAtEnd(inp));
+  setTimeout(() => placeCaretAtEnd(inp), 25);
+}
+
 function keepInputFocusWithCaret(inp, pos) {
   if (!inp) return;
   try {
     inp.focus({ preventScroll: true });
-    const p = Math.max(0, Math.min(pos, inp.value.length));
-    inp.setSelectionRange(p, p);
+    const p = Math.max(0, Math.min(pos, (inp.value || '').length));
+    if (typeof inp.setSelectionRange === 'function') {
+      inp.setSelectionRange(p, p);
+    }
   } catch {}
 }
 
-function insertTextAtCursor(inp, text) {
-  const val = inp.value || '';
-  const start = typeof inp.selectionStart === 'number' ? inp.selectionStart : val.length;
-  const end = typeof inp.selectionEnd === 'number' ? inp.selectionEnd : val.length;
-  const nextVal = val.slice(0, start) + text + val.slice(end);
-  const nextPos = start + text.length;
-  inp.value = nextVal;
-  keepInputFocusWithCaret(inp, nextPos);
-  return nextVal;
+function toggleInputMode(inputId, btn) {
+  const inp = document.getElementById(inputId);
+  if (!inp) return;
+  const cur = (inp.getAttribute('inputmode') || 'numeric').toLowerCase();
+  const next = cur === 'text' ? 'numeric' : 'text';
+  inp.setAttribute('inputmode', next);
+  if (btn) {
+    btn.textContent = next === 'text' ? '123' : 'ABC';
+    btn.classList.toggle('abc-mode', next === 'text');
+  }
+  const pos = (document.activeElement === inp && typeof inp.selectionStart === 'number')
+    ? inp.selectionStart
+    : (inp.value || '').length;
+  const wasFocused = document.activeElement === inp;
+  if (wasFocused) {
+    inp.blur();
+    setTimeout(() => keepInputFocusWithCaret(inp, pos), 35);
+  } else {
+    focusInputAtEnd(inp, { preventScroll: true });
+  }
 }
+
+function isBarePrefilledValue(val) {
+  const s = (val || '').trim();
+  if (!s) return false;
+  const woPref = (settings.woPrefix || 'PRD26-0').trim();
+  if (woPref && s.toUpperCase() === woPref.toUpperCase()) return true;
+  if ((settings.lotPrefixes || []).some(lp => s.toUpperCase() === String(lp || '').trim().toUpperCase())) return true;
+  return false;
+}
+
+(function initKeyboardAndFocusUX() {
+  let downTarget = null;
+  let downX = 0, downY = 0, downAt = 0;
+
+  document.addEventListener('pointerdown', (e) => {
+    downTarget = e.target;
+    downX = e.clientX;
+    downY = e.clientY;
+    downAt = Date.now();
+  }, true);
+
+  // Tap blank/non-input areas to cleanly dismiss mobile keyboard (without breaking scrolls or chips)
+  document.addEventListener('pointerup', (e) => {
+    const active = document.activeElement;
+    if (!isTextEditable(active)) return;
+    if (Math.hypot(e.clientX - downX, e.clientY - downY) > 10) return;
+    const t = e.target;
+    if (!t || t === active) return;
+    if (t.closest && t.closest('input, textarea, select, .chip, .kb-toggle, .btn-add-sm')) return;
+    try { active.blur(); } catch {}
+  }, true);
+
+  // When an input receives focus via Enter / Tab / mobile keyboard Next arrow (not direct tap),
+  // place caret AFTER prefilled text instead of in front of it.
+  document.addEventListener('focusin', (e) => {
+    const inp = e.target;
+    if (!inp || inp.tagName !== 'INPUT') return;
+    const t = (inp.type || 'text').toLowerCase();
+    if (!['text', 'email', 'tel', 'search', 'url'].includes(t)) return;
+    const directTap = (downTarget === inp) && (Date.now() - downAt < 650);
+    if (!directTap) {
+      placeCaretAtEnd(inp);
+      requestAnimationFrame(() => placeCaretAtEnd(inp));
+      setTimeout(() => placeCaretAtEnd(inp), 25);
+    } else if (isBarePrefilledValue(inp.value)) {
+      // If user tapped a bare prefilled prefix (like PRD26-0 or REG) and caret landed at 0, move to end
+      requestAnimationFrame(() => {
+        try {
+          if (document.activeElement === inp && inp.selectionStart === 0 && inp.selectionEnd === 0) {
+            placeCaretAtEnd(inp);
+          }
+        } catch {}
+      });
+    }
+  });
+
+  // Pressing Enter on single-line inputs jumps to the next visible input with caret AFTER prefilled text
+  document.addEventListener('keydown', (e) => {
+    if (e.key !== 'Enter') return;
+    const cur = e.target;
+    if (!cur || cur.tagName !== 'INPUT') return;
+    const t = (cur.type || 'text').toLowerCase();
+    if (!['text', 'email', 'number', 'tel', 'search', 'url'].includes(t)) return;
+
+    const scope = cur.closest('.modal-bg.open') || cur.closest('.tab-pane.active') || document;
+    const candidates = Array.from(scope.querySelectorAll('input')).filter(el => {
+      if (el.disabled || el.readOnly) return false;
+      const et = (el.type || 'text').toLowerCase();
+      if (!['text', 'email', 'number', 'tel', 'search', 'url'].includes(et)) return false;
+      return el.offsetParent !== null;
+    });
+    const idx = candidates.indexOf(cur);
+    if (idx === -1) return;
+    e.preventDefault();
+    const nextInp = candidates[idx + 1];
+    if (nextInp) {
+      focusInputAtEnd(nextInp, { preventScroll: false });
+    } else {
+      try { cur.blur(); } catch {}
+    }
+  });
+})();
 
 function syncCodeChipsUI(lineNum, idx) {
   const wo = state['line' + lineNum][idx];
@@ -2230,6 +2549,28 @@ function syncCodeChipsUI(lineNum, idx) {
   });
   const clr = document.getElementById(`codeClear-${lineNum}-${idx}`);
   if (clr) clr.style.display = wo.code ? '' : 'none';
+}
+
+function syncProdChipsUI(lineNum, idx) {
+  const wo = state['line' + lineNum][idx];
+  const wrap = document.getElementById(`prodChips-${lineNum}-${idx}`);
+  if (!wrap) return;
+  const prodTrim = (wo.prodLeft || '').trim();
+  wrap.querySelectorAll('.chip[data-val]').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.val === prodTrim);
+  });
+  const clr = document.getElementById(`prodClear-${lineNum}-${idx}`);
+  if (clr) clr.style.display = prodTrim ? '' : 'none';
+}
+
+function syncLotChipsUI(lineNum, idx) {
+  const wo = state['line' + lineNum][idx];
+  const wrap = document.getElementById(`lotChips-${lineNum}-${idx}`);
+  if (!wrap) return;
+  const lotUp = (wo.lotNo || '').toUpperCase();
+  wrap.querySelectorAll('.chip[data-val]').forEach(btn => {
+    btn.classList.toggle('active', lotUp.startsWith((btn.dataset.val || '').toUpperCase()));
+  });
 }
 
 function syncWeightChipsUI(lineNum, idx) {
@@ -2246,57 +2587,34 @@ function updateWO(lineNum, idx, key, val) { state['line'+lineNum][idx][key] = va
 function setWOCode(lineNum, idx, code) {
   const wo = state['line'+lineNum][idx];
   const inp = document.getElementById(`code-${lineNum}-${idx}`);
-  if (!inp) {
-    wo.code = code;
-    syncCodeChipsUI(lineNum, idx);
-    updateWOTabLabel(lineNum, idx);
-    saveState();
-    return;
-  }
-  if (!code) {
-    inp.value = '';
-    wo.code = '';
-    keepInputFocusWithCaret(inp, 0);
-  } else if (document.activeElement === inp && inp.value && !settings.codes.includes(inp.value)) {
-    wo.code = insertTextAtCursor(inp, code);
-  } else {
+  const wasFocused = inp && document.activeElement === inp;
+  wo.code = code;
+  if (inp) {
     inp.value = code;
-    wo.code = code;
-    keepInputFocusWithCaret(inp, code.length);
+    if (wasFocused) keepInputFocusWithCaret(inp, code.length);
   }
   syncCodeChipsUI(lineNum, idx);
   updateWOTabLabel(lineNum, idx);
   saveState();
 }
 
-function applyProdPrefix(lineNum, idx, pref) {
+function setWOProduct(lineNum, idx, prod) {
   const wo = state['line'+lineNum][idx];
   const inp = document.getElementById(`prodL-${lineNum}-${idx}`);
-  let nextVal = '';
-  let nextCaret = 0;
-
-  if (inp && document.activeElement === inp && typeof inp.selectionStart === 'number' && inp.selectionStart > 0) {
-    const insertStr = pref + ' ';
-    nextVal = insertTextAtCursor(inp, insertStr);
-    nextCaret = inp.selectionStart;
-  } else {
-    const rest = (wo.prodLeft || '').replace(new RegExp('^(' + settings.prodPrefixes.map(p=>p.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|') + ')\\s*', 'i'), '');
-    nextVal = pref + ' ' + rest;
-    nextCaret = pref.length + 1;
-    if (inp) {
-      inp.value = nextVal;
-      keepInputFocusWithCaret(inp, nextCaret);
-    }
+  const wasFocused = inp && document.activeElement === inp;
+  wo.prodLeft = prod;
+  if (inp) {
+    inp.value = prod;
+    if (wasFocused) keepInputFocusWithCaret(inp, prod.length);
   }
-
-  wo.prodLeft = nextVal;
   if (!wo.rightEdited) {
-    wo.prodRight = nextVal;
+    wo.prodRight = prod;
     const rEl = document.getElementById(`prodR-${lineNum}-${idx}`);
-    if (rEl) rEl.value = nextVal;
+    if (rEl) rEl.value = prod;
     const pEl = document.getElementById(`remPrev-${lineNum}-${idx}`);
-    if (pEl) pEl.textContent = nextVal || '...';
+    if (pEl) pEl.textContent = prod || '...';
   }
+  syncProdChipsUI(lineNum, idx);
   saveState();
 }
 
@@ -2310,6 +2628,7 @@ function onProdLeftInput(lineNum, idx, val) {
     const pEl = document.getElementById(`remPrev-${lineNum}-${idx}`);
     if (pEl) pEl.textContent = val || '...';
   }
+  syncProdChipsUI(lineNum, idx);
   saveState();
 }
 
@@ -2325,16 +2644,14 @@ function onProdRightInput(lineNum, idx, val) {
 function applyLotPrefix(lineNum, idx, lp) {
   const wo = state['line'+lineNum][idx];
   const inp = document.getElementById(`lot-${lineNum}-${idx}`);
-  if (inp && document.activeElement === inp && typeof inp.selectionStart === 'number' && inp.selectionStart > 0) {
-    wo.lotNo = insertTextAtCursor(inp, lp);
-  } else {
-    const digits = (wo.lotNo || '').replace(/^[A-Z]+/i, '');
-    wo.lotNo = lp + digits;
-    if (inp) {
-      inp.value = wo.lotNo;
-      keepInputFocusWithCaret(inp, lp.length + digits.length);
-    }
+  const wasFocused = inp && document.activeElement === inp;
+  const digits = (wo.lotNo || '').replace(/^[A-Z]+/i, '');
+  wo.lotNo = lp + digits;
+  if (inp) {
+    inp.value = wo.lotNo;
+    if (wasFocused) keepInputFocusWithCaret(inp, wo.lotNo.length);
   }
+  syncLotChipsUI(lineNum, idx);
   refreshBatchPreview(lineNum, idx);
   updateWOTabLabel(lineNum, idx);
   saveState();
@@ -2343,10 +2660,11 @@ function applyLotPrefix(lineNum, idx, lp) {
 function setWOWeight(lineNum, idx, w) {
   const wo = state['line'+lineNum][idx];
   const inp = document.getElementById(`wt-${lineNum}-${idx}`);
+  const wasFocused = inp && document.activeElement === inp;
   wo.weight = w;
   if (inp) {
     inp.value = w;
-    keepInputFocusWithCaret(inp, w.length);
+    if (wasFocused) keepInputFocusWithCaret(inp, w.length);
   }
   syncWeightChipsUI(lineNum, idx);
   saveState();
@@ -2360,7 +2678,7 @@ function addBatchRange(lineNum, idx) {
   if (wrap) {
     wrap.innerHTML = buildBatchRowsHTML(lineNum, idx, wo);
     const newStart = document.getElementById(`bstart-${lineNum}-${idx}-${wo.batches.length - 1}`);
-    if (newStart) newStart.focus();
+    if (newStart) focusInputAtEnd(newStart);
   }
   refreshBatchPreview(lineNum, idx); saveState();
 }
@@ -2829,16 +3147,67 @@ function esc(s) {
   return String(s == null ? '' : s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
+function escNoWrap(s) {
+  return esc(s)
+    .replace(/ /g, '&nbsp;')
+    .replace(/-/g, '&#8209;')
+    .replace(/\//g, '/&#8288;');
+}
+
 function fmtDateDot(iso) {
   if (!iso) return '';
   const [y,m,d] = iso.split('-');
   return `${d}.${m}.${y}`;
 }
 
+function hasValidShift() {
+  return state.shift === 'DAY' || state.shift === 'NIGHT';
+}
+
+let pendingShiftAction = null;
+
+function openShiftWarnModal(actionName) {
+  pendingShiftAction = actionName;
+  const label = actionName === 'outlook' ? 'sending to Outlook' : 'downloading the .eml report';
+  const msgEl = document.getElementById('shiftWarnMsg');
+  if (msgEl) {
+    msgEl.innerHTML = `You haven't selected a shift yet. Please choose <strong>Day Shift</strong> or <strong>Night Shift</strong> before ${label}.`;
+  }
+  highlightShiftSelector();
+  const modal = document.getElementById('shiftWarnModal');
+  if (modal && !modal.classList.contains('open')) {
+    modal.classList.add('open');
+    pushModalState('shiftWarn');
+  }
+}
+
+function closeShiftWarnModal(cancelled = false) {
+  pendingShiftAction = null;
+  requestCloseModal('shiftWarn');
+  if (cancelled) {
+    highlightShiftSelector();
+    showToast('⚠️ Please select Day or Night shift');
+  }
+}
+
+function pickShiftFromWarn(sh) {
+  const action = pendingShiftAction;
+  pendingShiftAction = null;
+  setShift(sh);
+  requestCloseModal('shiftWarn');
+  if (document.getElementById('previewModal').classList.contains('open')) {
+    refreshPreviewContent();
+  }
+  setTimeout(() => {
+    if (action === 'download') downloadEML();
+    else if (action === 'outlook') sendToOutlook();
+  }, 60);
+}
+
 function buildReport(forEML = false) {
   const dateDot = fmtDateDot(state.date);
-  const shiftWord = state.shift === 'DAY' ? 'Day' : 'Night';
-  const shiftUpper = state.shift === 'DAY' ? 'DAY SHIFT' : 'NIGHT SHIFT';
+  const shiftWord = state.shift === 'DAY' ? 'Day' : (state.shift === 'NIGHT' ? 'Night' : '[SELECT SHIFT]');
+  const shiftUpper = state.shift === 'DAY' ? 'DAY SHIFT' : (state.shift === 'NIGHT' ? 'NIGHT SHIFT' : 'SHIFT NOT SELECTED');
   const subject = `QC DAILY SUMMARY REPORT (${shiftUpper}) - (${dateDot}) OPRP & CCP VERIFICATION`;
   const toStr = (state.to ?? settings.to ?? '').trim();
   const ccStr = (state.cc ?? settings.cc ?? '').trim();
@@ -2899,29 +3268,36 @@ function buildReport(forEML = false) {
       <td style="${TD} font-weight:bold;">${esc(state.sealing.limit)}</td>
     </tr>`).join('');
 
-  // 4b. Sealing Description table
+  // 4b. Sealing Description table — strictly 3 non-wrapping lines:
+  // Line 1: W/O: <woNo> (<code>)
+  // Line 2: <productName>
+  // Line 3: <lotNo>B ...
   const sealDescRows = actList.map(n => {
     const wos = state['line'+n];
     if (!wos.length) return '';
     return wos.map((wo, wi) => {
-      const codeStr = wo.code.trim() ? ` (${esc(wo.code.trim())})` : '';
-      const lotStr = wo.lotNo.trim() ? `${esc(wo.lotNo.trim())}B ...` : '';
-      const descHtml = `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%; white-space:nowrap;">W/O: ${esc(wo.woNo.trim())}${codeStr}</p>`
-        + `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%;">${esc(wo.prodLeft.trim())}</p>`
-        + (lotStr ? `<p style="margin:0pt; text-align:left; ${F_BASE} line-height:130%; white-space:nowrap;">${lotStr}</p>` : '');
+      const woNoClean = (wo.woNo || '').trim();
+      const codeClean = (wo.code || '').trim();
+      const prodClean = (wo.prodLeft || '').trim();
+      const lotClean = (wo.lotNo || '').trim();
+      const line1Html = `W/O:&nbsp;${escNoWrap(woNoClean)}${codeClean ? `&nbsp;(${escNoWrap(codeClean)})` : ''}`;
+      const line2Html = prodClean ? escNoWrap(prodClean) : '';
+      const line3Html = lotClean ? `${escNoWrap(lotClean)}B&nbsp;...` : '';
+      const descLines = [line1Html, line2Html, line3Html].filter(Boolean);
+      const descHtml = `<div style="margin:0pt; text-align:left; ${F_BASE} line-height:135%; white-space:nowrap;">${descLines.join('<br>')}</div>`;
       const photoHtml = (wo.photos.sealing || []).map(p =>
-        `<div style="margin:3pt 0pt; text-align:center;"><img src="${imgSrc(p.dataUrl)}" width="320" style="max-width:320px; width:100%; height:auto; display:block; margin:0 auto;"></div>`
+        `<div style="margin:3pt 0pt; text-align:center;"><img src="${imgSrc(p.dataUrl)}" width="305" style="max-width:305px; width:100%; height:auto; display:block; margin:0 auto;"></div>`
       ).join('') || '&nbsp;';
       const pr = (wo.prodRight || wo.prodLeft || '').trim();
       const remHtml = `<div style="margin:0pt; text-align:left; ${F_BASE} line-height:130%;">Sealing machine and seal condition during <b>${esc(pr)}</b> production is good.</div>`;
       const lineCell = wi === 0
-        ? `<td rowspan="${wos.length}" nowrap style="${TD} font-weight:bold; vertical-align:middle; white-space:nowrap; padding:4pt 10pt;">LINE&nbsp;${n}</td>`
+        ? `<td rowspan="${wos.length}" nowrap width="78" style="${TD} font-weight:bold; vertical-align:middle; white-space:nowrap; width:78px; padding:4pt 8pt;">LINE&nbsp;${n}</td>`
         : '';
       return `<tr>
         ${lineCell}
-        <td style="${TD} text-align:left; vertical-align:middle; padding:4pt 8pt;">${descHtml}</td>
-        <td style="${TD} text-align:center; vertical-align:middle; padding:4pt 6pt;">${photoHtml}</td>
-        <td style="${TD} text-align:left; vertical-align:middle; padding:4pt 8pt;">${remHtml}</td>
+        <td nowrap width="275" style="${TD} text-align:left; vertical-align:middle; width:275px; min-width:265px; white-space:nowrap; padding:4pt 8pt;">${descHtml}</td>
+        <td width="320" style="${TD} text-align:center; vertical-align:middle; width:320px; padding:4pt 6pt;">${photoHtml}</td>
+        <td width="247" style="${TD} text-align:left; vertical-align:middle; width:247px; padding:4pt 8pt;">${remHtml}</td>
       </tr>`;
     }).join('');
   }).join('');
@@ -3069,11 +3445,11 @@ function buildReport(forEML = false) {
     ${sealTempRows}
   </table>
   ${SPACER_P}
-  <table border="1" cellspacing="0" cellpadding="4" style="border-collapse:collapse; margin:0pt 0pt 6pt 36pt; width:95%; max-width:920px; table-layout:auto;">
+  <table border="1" cellspacing="0" cellpadding="4" width="920" style="border-collapse:collapse; margin:0pt 0pt 6pt 36pt; width:920px; max-width:95%; table-layout:auto;">
     <tr>
       <th colspan="2" style="${TH}">DESCRIPTION</th>
-      <th style="${TH}">SEALING DESCRIPTIONS</th>
-      <th style="${TH}">REMARKS</th>
+      <th width="320" style="${TH} width:320px;">SEALING DESCRIPTIONS</th>
+      <th width="247" style="${TH} width:247px;">REMARKS</th>
     </tr>
     ${sealDescRows}
   </table>
@@ -3143,8 +3519,8 @@ function buildEMLString() {
   });
 
   eml += `--${boundary}--\r\n`;
-  const fileName = `QC_Summary_${state.shift}_${fmtDateDot(state.date)}.eml`;
-  return { eml, fileName };
+  const fileName = `QC_Summary_${state.shift || 'UNSELECTED'}_${fmtDateDot(state.date)}.eml`;
+  return { eml, fileName, subject };
 }
 
 function updateEMLSizeBadge() {
@@ -3181,13 +3557,21 @@ function fitPreviewWidth() {
 
 function stepPreviewZoom(delta) { applyPreviewScale(previewScale + delta); }
 
-function openPreview() {
+function refreshPreviewContent() {
   const { subject, toStr, ccStr, bodyInner } = buildReport(false);
-  let hdr = `<div><strong>Subject:</strong> ${esc(subject)}</div>`;
+  let hdr = '';
+  if (!hasValidShift()) {
+    hdr += `<div style="background:#fef2f2; color:#b91c1c; border:1px solid #fecaca; padding:6px 10px; border-radius:6px; font-weight:700; margin-bottom:6px;">⚠️ Shift not selected yet — please pick Day or Night before downloading or sending.</div>`;
+  }
+  hdr += `<div><strong>Subject:</strong> ${esc(subject)}</div>`;
   if (toStr) hdr += `<div><strong>To:</strong> ${esc(toStr)}</div>`;
   if (ccStr) hdr += `<div><strong>Cc:</strong> ${esc(ccStr)}</div>`;
   document.getElementById('previewSubject').innerHTML = hdr;
   document.getElementById('previewBody').innerHTML = bodyInner;
+}
+
+function openPreview() {
+  refreshPreviewContent();
   const modal = document.getElementById('previewModal');
   if (!modal.classList.contains('open')) { modal.classList.add('open'); pushModalState('preview'); }
   requestAnimationFrame(() => {
@@ -3231,6 +3615,10 @@ function openPreview() {
 })();
 
 function downloadEML() {
+  if (!hasValidShift()) {
+    openShiftWarnModal('download');
+    return;
+  }
   const { eml, fileName } = buildEMLString();
   const blob = new Blob([eml], { type: 'message/rfc822' });
   const a = document.createElement('a');
@@ -3252,6 +3640,10 @@ function parseEmailList(raw) {
 let isSendingOutlook = false;
 async function sendToOutlook() {
   if (isSendingOutlook) return;
+  if (!hasValidShift()) {
+    openShiftWarnModal('outlook');
+    return;
+  }
   const scriptUrl = (settings.appsScriptUrl || BUILTIN_APPS_SCRIPT_URL || '').trim();
   const toList = parseEmailList(settings.outlookEmail);
   const ccList = parseEmailList(settings.outlookCc);
